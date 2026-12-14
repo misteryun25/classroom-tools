@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 7 家事拔河大作戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0b1626);--card:light-dark(#fff,#13233a);--ink:light-dark(#0f1b2d,#eef4ff);--mute:light-dark(#5a6a80,#9fb2cc);--a:#1456b8;--aL:light-dark(#dce8fb,#18345c);--b:#e8553d;--bL:light-dark(#fde3dd,#4a2019);--sun:#ffc83d;--ok:#1f9d55;--line:light-dark(#d6e0ee,#25395a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","Fredoka",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:"Fredoka","Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--a);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05}
+header p{margin:0;opacity:.85;font-size:15px}
+header .tag{background:var(--sun);color:#2a1d00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:16px}
+</style>
+<header>
+  <span class="tag f">Unit 7</span>
+  <div><h1>家事拔河大作戰</h1><p>Gynaikratia: The Day Women ‘Rule’ ｜ 課文・單字片語・文法 雙隊對戰</p></div>
+</header>
+
+<main>
+<style>
+.arena{background:linear-gradient(light-dark(#bfe0ff,#10284a) 0 62%,light-dark(#f6efe0,#2a2418) 62%);border-radius:22px;overflow:hidden;position:relative}
+.arena svg{display:block;width:100%;height:auto}
+.wall{fill:light-dark(#fff,#c9d6e8)}.zt{fill:light-dark(#5a6a80,#c9b991)}
+#rope{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:14px 0}
+.team{border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;border:3px solid transparent;transition:border-color .2s,transform .2s}
+.team.A{background:var(--aL)}.team.B{background:var(--bL);text-align:right}
+.team.on.A{border-color:var(--a);transform:translateY(-3px)}.team.on.B{border-color:var(--b);transform:translateY(-3px)}
+.team .nm{font-weight:900;font-size:clamp(18px,2.4vw,24px);line-height:1.1}
+.team.A .nm{color:var(--a)}.team.B .nm{color:var(--b)}
+.team .pts{font-size:14px;color:var(--mute)}
+.pw{display:flex;gap:8px;flex-wrap:wrap}.team.B .pw{justify-content:flex-end}
+.pw button{background:var(--card);color:var(--ink);font-size:14px;padding:6px 12px;border:2px solid var(--line)}
+.pw button.armed{background:var(--sun);border-color:var(--sun);color:#2a1d00}
+.pw button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+.mid .rd{font-weight:700;font-size:15px;color:var(--mute)}
+.timer{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 24px "Fredoka";background:conic-gradient(var(--sun) var(--p,100%),var(--line) 0);position:relative}
+.timer span{background:var(--card);width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+@media(max-width:600px){.team .pts{display:none}.pw button{font-size:13px;padding:4px 8px}.timer{width:52px;height:52px;font-size:19px}.timer span{width:40px;height:40px}}
+</style>
+<section class="arena" aria-label="拔河場地">
+<svg viewBox="0 0 1000 240" role="img" aria-label="兩隊拔河，繩結位置代表目前比分">
+  <!-- sky deco: greek houses -->
+  <g opacity=".9">
+    <rect x="40" y="70" width="90" height="80" class="wall"/><path d="M40 70 q45 -40 90 0z" fill="#1456b8"/>
+    <rect x="140" y="95" width="60" height="55" class="wall"/><rect x="160" y="115" width="18" height="35" fill="#1456b8"/>
+    <rect x="800" y="80" width="80" height="70" class="wall"/><path d="M800 80 q40 -36 80 0z" fill="#1456b8"/>
+    <rect x="890" y="100" width="70" height="50" class="wall"/><rect x="915" y="118" width="16" height="32" fill="#1456b8"/>
+    <circle cx="500" cy="42" r="26" fill="#ffc83d"/>
+  </g>
+  <!-- zones -->
+  <rect x="0" y="149" width="1000" height="91" fill="none"/>
+  <g font-family="Fredoka" font-weight="700" font-size="15" text-anchor="middle" class="zt">
+    <line x1="500" y1="150" x2="500" y2="235" stroke="#ffc83d" stroke-width="5" stroke-dasharray="10 7"/>
+    <line x1="250" y1="34" x2="250" y2="235" stroke="#1456b8" stroke-width="3" stroke-dasharray="4 6"/>
+    <line x1="750" y1="34" x2="750" y2="235" stroke="#e8553d" stroke-width="3" stroke-dasharray="4 6"/>
+    <text x="250" y="24" id="zA">勝利線</text><text x="750" y="24" id="zB">勝利線</text>
+  </g>
+  <g id="rope">
+    <line x1="150" y1="172" x2="850" y2="172" stroke="#a5743a" stroke-width="7" stroke-linecap="round"/>
+    <line x1="150" y1="172" x2="850" y2="172" stroke="#d8a565" stroke-width="3" stroke-dasharray="6 8"/>
+    <path d="M500 160 l-12 -22 h24z" fill="#ffc83d" stroke="#8a5d00" stroke-width="2"/>
+    <circle cx="500" cy="172" r="9" fill="#ffc83d" stroke="#8a5d00" stroke-width="2"/>
+    <!-- Team A: man in apron + headscarf -->
+    <g transform="translate(205 0)">
+      <ellipse cx="0" cy="232" rx="34" ry="5" fill="#0003"/>
+      <path d="M-22 228 l10 -40 h22 l8 40" stroke="#1d2a44" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <rect x="-24" y="118" width="40" height="74" rx="16" fill="#1456b8" transform="rotate(-14 -4 155)"/>
+      <path d="M-12 128 h26 l4 56 h-34z" fill="#fff" stroke="#9cc0f0" stroke-width="2" transform="rotate(-14 -4 155)"/>
+      <circle cx="-16" cy="104" r="19" fill="#f1c7a1"/>
+      <path d="M-36 104 q20 -40 40 -2 q-20 -10 -40 2z" fill="#e8553d"/>
+      <circle cx="-8" cy="104" r="2.6" fill="#1d2a44"/>
+      <path d="M4 150 L46 170" stroke="#f1c7a1" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- Team B: woman relaxing, pulling -->
+    <g transform="translate(795 0)">
+      <ellipse cx="0" cy="232" rx="34" ry="5" fill="#0003"/>
+      <path d="M22 228 l-10 -40 h-22 l-8 40" stroke="#1d2a44" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <rect x="-16" y="118" width="40" height="74" rx="16" fill="#e8553d" transform="rotate(14 4 155)"/>
+      <circle cx="16" cy="104" r="19" fill="#c99671"/>
+      <path d="M-2 100 q18 -36 40 0 q4 22 -6 34 q0 -22 -8 -30 q-14 2 -26 -4z" fill="#3b2416"/>
+      <rect x="0" y="99" width="16" height="7" rx="3" fill="#1d2a44"/>
+      <path d="M-4 150 L-46 170" stroke="#c99671" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
+</section>
+
+<section class="score">
+  <div class="team A" id="tA">
+    <div class="nm" id="nA">圍裙隊</div>
+    <div class="pts" id="pA">答對 0 題</div>
+    <div class="pw"><button data-t="A" data-p="x2" title="本題答對拉 2 格">雙倍拉力 ×2</button><button data-t="A" data-p="ff" title="刪去兩個錯誤選項">50 / 50</button></div>
+  </div>
+  <div class="mid"><div class="timer" id="timer"><span id="tm">--</span></div><div class="rd" id="rd">第 0 / 0 題</div></div>
+  <div class="team B" id="tB">
+    <div class="nm" id="nB">咖啡隊</div>
+    <div class="pts" id="pB">答對 0 題</div>
+    <div class="pw"><button data-t="B" data-p="x2" title="本題答對拉 2 格">雙倍拉力 ×2</button><button data-t="B" data-p="ff" title="刪去兩個錯誤選項">50 / 50</button></div>
+  </div>
+</section>
+
+<style>
+.panel{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 6px 24px #0f1b2d14}
+.setup h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}
+.setup p{margin:0 0 16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:6px 14px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.go{background:var(--sun);color:#2a1d00;font:700 20px "Fredoka","Noto Sans TC";padding:12px 30px;margin-top:20px}
+.rules{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;font-size:15px}
+.rules div{background:var(--bg);border-radius:14px;padding:10px 14px}
+.rules b{color:var(--a)}
+</style>
+<section class="panel setup" id="setup">
+  <h2>開戰設定</h2>
+  <p>兩隊輪流作答，答對就把繩子往自己這邊拉一格；先拉過勝利線（5 格）或題目結束時領先的隊伍獲勝。</p>
+  <div class="grid">
+    <label>左隊名稱<input id="iA" value="圍裙隊" maxlength="12"></label>
+    <label>右隊名稱<input id="iB" value="咖啡隊" maxlength="12"></label>
+    <label>題數<select id="iN"><option>10</option><option selected>16</option><option>20</option><option>30</option></select></label>
+    <label>每題時間<select id="iT"><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="0">不限時</option></select></label>
+  </div>
+  <div style="margin-top:16px"><label>題目範圍（可複選）</label>
+    <div class="chips" id="cats" style="margin-top:6px">
+      <button aria-pressed="true" data-c="C">課文理解</button>
+      <button aria-pressed="true" data-c="V">單字</button>
+      <button aria-pressed="true" data-c="P">片語</button>
+      <button aria-pressed="true" data-c="G">文法句型</button>
+    </div>
+  </div>
+  <div class="rules">
+    <div><b>輪流作答</b>　輪到的隊伍答對 → 拉 1 格。</div>
+    <div><b>搶答反擊</b>　答錯或超時 → 對手可從剩下選項搶答，答對也拉 1 格。</div>
+    <div><b>道具卡</b>　每隊各一次：「雙倍拉力」答對拉 2 格、「50 / 50」刪去兩個錯誤選項。</div>
+    <div><b>快捷鍵</b>　1–4 或 A–D 作答，空白鍵下一題。</div>
+  </div>
+  <button class="go" id="go">開始對戰</button>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:var(--bg);color:var(--mute)}
+.turn{font-weight:900;font-size:18px}
+.q{font-size:clamp(20px,2.6vw,28px);line-height:1.4;margin:6px 0 18px;font-weight:500}
+.q u{text-decoration:none;border-bottom:3px solid var(--sun);padding:0 .6em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.opts button{background:var(--bg);color:var(--ink);border:3px solid var(--line);text-align:left;padding:12px 16px;font-size:clamp(17px,2vw,20px);display:flex;gap:12px;align-items:center;transition:transform .12s}
+.opts button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opts button .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);font:700 17px "Fredoka"}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:light-dark(#ffe1dc,#4a2019);border-color:var(--b);opacity:.7}
+.opts button.gone{display:none}
+.opts button:disabled{cursor:default}
+.msg{margin-top:16px;border-radius:16px;padding:12px 16px;font-size:16px;background:var(--bg)}
+.msg strong{font-size:18px}
+.next{background:var(--a);color:#fff;font-weight:700;padding:10px 22px;margin-top:14px;float:right}
+.steal{background:var(--sun);color:#2a1d00;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px}
+</style>
+<section class="panel hide" id="play" aria-live="polite">
+  <div class="qhead"><span class="turn" id="turn"></span><span class="badge" id="cat"></span></div>
+  <div class="steal hide" id="steal"></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="msg hide" id="msg"></div>
+  <button class="next hide" id="next">下一題 ▶</button>
+  <div style="clear:both"></div>
+</section>
+
+<style>
+.end{text-align:center}
+.end h2{font-size:clamp(30px,5vw,48px);margin:0;line-height:1.1}
+.end .sub{color:var(--mute);margin:8px 0 18px}
+.rev{text-align:left;margin-top:18px}
+.rev h3{margin:0 0 8px}
+.rev li{margin-bottom:10px}
+.rev .ans{color:var(--ok);font-weight:700}
+.rev .ex{color:var(--mute);font-size:15px}
+.again{background:var(--sun);color:#2a1d00;font-weight:700;padding:10px 24px;margin:6px}
+.again.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+</style>
+<section class="panel end hide" id="end">
+  <h2 id="win"></h2>
+  <p class="sub" id="sum"></p>
+  <button class="again" id="again">同設定再玩一局</button><button class="again alt" id="reset">回到設定</button>
+  <div class="rev" id="rev"></div>
+</section>
+</main>
+
+<script>
+{
+// c: C 課文理解 / V 單字 / P 片語 / G 文法 ; o[0] is the correct answer ; e: 解析
+const Q=[
+// ---------- 課文理解 ----------
+{c:'C',q:'When is Gynaikratia celebrated every year?',o:['On January 8','On March 8','On May 8','On December 8'],e:'課文：in northern Greece each year on January 8.'},
+{c:'C',q:'Where does the festival Gynaikratia take place?',o:['In northern Greece','In Athens only','In southern Italy','On a Greek island'],e:'This happens in northern Greece each year.'},
+{c:'C',q:'What is the purpose of Gynaikratia?',o:['To praise women for their hard work','To let men take a long vacation','To teach children how to cook','To celebrate the Greek New Year'],e:'It is held to praise women on the basis of their hard work.'},
+{c:'C',q:'What do women do on Gynaikratia?',o:['Put aside their chores and socialize in cafés','Stay home and clean the house','Work in their husbands’ offices','Cook a big dinner for the village'],e:'Women put aside all of their chores and spend their time socializing in cafés.'},
+{c:'C',q:'Which attitude is NOT mentioned among Greek men on this day?',o:['Feeling angry','Feeling embarrassed','Appearing relaxed','Being open-minded'],e:'三種態度：embarrassed、relaxed、open-minded。'},
+{c:'C',q:'Why does Nikos think chores are not his job?',o:['He believes he is the breadwinner of the household.','He is too old to do housework.','His wife never asks for help.','He works on January 8.'],e:'He believes that … he is the breadwinner of the household.'},
+{c:'C',q:'How does Nikos start the day of the festival?',o:['By putting on his wife’s apron and headscarf','By sweeping the floor','By going to a café','By feeding his granddaughter'],e:'He starts the day by putting on the apron and headscarf that his wife Dina usually wears.'},
+{c:'C',q:'What does Dina do while Nikos fetches coffee for her?',o:['She lies on the sofa and switches TV channels.','She goes shopping with friends.','She cooks lunch.','She folds the clothes.'],e:'She lies on the sofa, switches TV channels, and takes the supervisory role.'},
+{c:'C',q:'Why does Nikos nervously look out from behind the curtains?',o:['He hopes no one sees him being “dominated” by his wife.','He is waiting for the mailman.','He wants to check the weather.','He is looking for his wife.'],e:'Hoping that no one sees him appearing to be “dominated” by his wife.'},
+{c:'C',q:'What makes Dimos anxious on the festival day?',o:['Spooning baby food into his granddaughter’s mouth','Dumping the garbage','Folding the clothes','Talking to his neighbors'],e:'He is anxious about looking after his granddaughter as he tries to spoon baby food into her mouth.'},
+{c:'C',q:'Which job does Dimos absolutely refuse to do?',o:['Changing the baby’s diaper','Doing the dishes','Taking out the garbage','Making coffee'],e:'There is one job that he absolutely refuses to do—changing the baby’s diaper.'},
+{c:'C',q:'Why does Marina giggle?',o:['She watches Dimos unskillfully caring for the baby and the house.','Dimos tells her a joke.','She is watching a funny TV show.','Her friends visit her.'],e:'Marina giggles as she watches Dimos unskillfully caring for the baby and the house.'},
+{c:'C',q:'According to Dimos, why do his son and daughter-in-law share housework?',o:['Because of the different lifestyle in Athens','Because of the festival','Because they have no children','Because his son likes cooking'],e:'Dimos claims that they share housework because of the different lifestyle in Athens.'},
+{c:'C',q:'What does Niki, the young single lady, insist on?',o:['Her future husband must share the housework.','She will never get married.','She will move to Athens.','Women should do all the chores.'],e:'She insists that her future husband share the housework.'},
+{c:'C',q:'What lesson does the festival teach?',o:['You can’t fully understand a person’s job unless you try it yourself.','Men are better at housework than women.','Women should stay at home.','Festivals should be serious.'],e:'One lesson is that you can’t fully understand a person’s job unless you try doing the work yourself.'},
+{c:'C',q:'What can we infer from the passage?',o:['More men in Greece are willing to share domestic chores.','All men in Greece love Gynaikratia.','Gynaikratia is a national holiday.','Cafés are closed on Gynaikratia.'],e:'Comprehension Check 第 3 題答案 (C)。'},
+{c:'C',q:'Reading Strategy “Questioning”: when should readers ask questions?',o:['Before, during, and after reading','Only after reading','Only before reading','Only when the teacher asks'],e:'Questions can be asked before, during, or after reading.'},
+{c:'C',q:'The paragraph “Some feel embarrassed, others appear relaxed, and the younger generation are open-minded…” is organized by ____.',o:['the exposition of a split rheme','a time order','a cause and effect chain','a list of statistics'],e:'Learn About Discourse：主題句的述題 (rheme) 拆成三部分，後文分別展開。'},
+// ---------- 單字 ----------
+{c:'V',q:'A person who earns the money to support his or her family is a ____.',o:['breadwinner','supervisor','villager','daughter-in-law'],e:'breadwinner n. 養家糊口的人'},
+{c:'V',q:'An ordinary job that someone has to do regularly, like washing dishes, is a ____.',o:['chore','channel','curtain','basis'],e:'chore n. 日常瑣事，雜務'},
+{c:'V',q:'Nikos puts on an ____ to keep his clothes clean while cooking.',o:['apron','diaper','headscarf','attitude'],e:'apron n. 圍裙'},
+{c:'V',q:'He ____ coffee for his wife from the kitchen.',o:['fetches','dumps','glimpses','sweeps'],e:'fetch vt. 去拿來'},
+{c:'V',q:'Dimos ____ the garbage and folds the clothes.',o:['dumps','praises','claims','awaits'],e:'dump vt. 丟棄'},
+{c:'V',q:'His fans only caught a ____ of the movie star.',o:['glimpse','switch','sweep','claim'],e:'glimpse n. 一瞥；vt. 瞥見'},
+{c:'V',q:'People should ____ their phones to flight mode on a plane.',o:['switch','reverse','fold','fetch'],e:'switch vt. 轉換'},
+{c:'V',q:'The festival ____ the traditional roles that men and women play.',o:['reverses','dominates','supervises','awaits'],e:'reverse vt. 徹底改變，顛倒'},
+{c:'V',q:'“Domestic chores” are chores relating to ____.',o:['the home','the country’s economy','the school','the office'],e:'domestic adj. 家庭的'},
+{c:'V',q:'A long list of chores ____ Nikos. (= is going to happen to him)',o:['awaits','amuses','insists','sweeps'],e:'await vt. 將發生在…，等待'},
+{c:'V',q:'Sophie was cooking. ____, her husband was setting the table.',o:['Meanwhile','Unless','Thus','However'],e:'meanwhile adv. 同時'},
+{c:'V',q:'The coach ____ the player for her outstanding performance.',o:['praised','dominated','dumped','reversed'],e:'praise vt. 稱讚'},
+{c:'V',q:'Which word means “funny and making people feel happy”?',o:['amusing','anxious','reluctant','domestic'],e:'amusing adj. 有趣的'},
+{c:'V',q:'Dimos ____ that they share housework because of the lifestyle in Athens. (= says it is true)',o:['claims','glimpses','folds','fetches'],e:'claim vt. 聲稱'},
+{c:'V',q:'Everyone should be treated equally regardless of ____.',o:['gender','apron','channel','curtain'],e:'gender n. 性別 → gender equality 性別平等'},
+{c:'V',q:'“Supervisory” comes from “supervise” + the suffix ____, meaning “related to”.',o:['-ory','-ment','-ness','-ly'],e:'Explore More：動詞 + -ory → 形容詞，例 supervise → supervisory。'},
+{c:'V',q:'What is the plural form of “daughter-in-law”?',o:['daughters-in-law','daughter-in-laws','daughters-in-laws','daughter-ins-law'],e:'N + prep. + N 複合名詞，複數加在第一個名詞。'},
+// ---------- 片語 ----------
+{c:'P',q:'How would you feel if you were asked to ____ the traditional role of the opposite sex? (= accept a job)',o:['take on','take off','put on','work on'],e:'take on 接受 (工作)、承擔 (責任)'},
+{c:'P',q:'The Christmas party will ____ at six o’clock this Friday.',o:['take place','take part','take over','look after'],e:'take place 發生、舉行 (= be held)'},
+{c:'P',q:'Women ____ all of their chores and socialize in cafés.',o:['put aside','put on','help out','take over'],e:'put aside sth 擱置、不理會某事'},
+{c:'P',q:'He is reluctant to ____ his wife during the festival.',o:['help out','take over','put aside','work on'],e:'help out sb 幫助某人'},
+{c:'P',q:'Dimos is willing to ____ this annual event. (= participate in)',o:['take part in','take care','take place','take seriously'],e:'take part in = participate in 參與'},
+{c:'P',q:'As a stay-at-home dad, Michael’s job is to ____ the children.',o:['look after','look at','take off','put aside'],e:'look after = take care of 照顧'},
+{c:'P',q:'Dimos ____ himself to the festival.',o:['devotes','takes','puts','helps'],e:'devote oneself to sth 奉獻、投入於…'},
+{c:'P',q:'Men ____ the roles of women on this day. (= start doing what someone else did)',o:['take over','take off','put on','help out'],e:'take over sth 接手'},
+{c:'P',q:'The chores inside the home shouldn’t rest squarely on the ____ of women.',o:['shoulders','hands','heads','backs'],e:'rest squarely on one’s shoulders 完全落在某人肩上'},
+{c:'P',q:'Sharing the chores is a basic aspect of gender equality, and people should ____.',o:['take it seriously','take it over','take it off','take it place'],e:'take … seriously 認真看待…'},
+{c:'P',q:'Which phrase means “sometimes”?',o:['at times','at once','at last','at all'],e:'at times = sometimes / occasionally / from time to time'},
+{c:'P',q:'Nikos then begins ____ the long list of chores.',o:['working on','working out','working off','working at home'],e:'work on sth 致力於、著手處理某事'},
+// ---------- 文法 ----------
+{c:'G',q:'You can’t fully understand a person’s job <u></u> you try doing the work yourself.',o:['unless','if','because','so that'],e:'unless = if … not「除非，若不」。'},
+{c:'G',q:'Susie may fail the course unless she <u></u> the term paper.',o:['hands in','will hand in','doesn’t hand in','handed in'],e:'unless 子句表未來時用現在式；且 unless 已含否定，不再加 not。'},
+{c:'G',q:'We will not cancel the game tomorrow unless it <u></u>.',o:['rains','will rain','doesn’t rain','rained'],e:'條件子句用現在式代替未來式。'},
+{c:'G',q:'Which sentence is correct?',o:['Unless Kevin admits his fault, I will never forgive him.','Unless Kevin does not admit his fault, I will never forgive him.','Unless Kevin admits his fault, or I will never forgive him.','Unless Kevin will admit his fault, I will never forgive him.'],e:'unless 後接肯定；unless 與 or 不能同句使用 (兩個連接詞)。'},
+{c:'G',q:'“Rita won’t talk to you if you don’t apologize to her first.” = Rita won’t talk to you <u></u>.',o:['unless you apologize to her first','unless you don’t apologize to her first','if you apologize to her first','or you apologize to her first'],e:'if + 否定 → unless + 肯定。'},
+{c:'G',q:'The fact <u></u> Dimos devotes himself to the festival doesn’t mean he is willing to do every chore.',o:['that','which','what','who'],e:'that 子句當 the fact 的同位語，不可省略，也不可換成 which。'},
+{c:'G',q:'In which sentence is the that-clause an appositive (同位語)?',o:['The idea that men take over women’s roles teaches lessons.','The chores that women normally do are many.','There is one job that he refuses to do.','He put on the apron that his wife wears.'],e:'同位語 that 後接「完整子句」；關代 that 後接「不完整子句」(缺受詞)。'},
+{c:'G',q:'The secret <u></u> the actor had got married was finally revealed.',o:['that','which','where','when'],e:'the secret + that 完整子句 → 同位語。常見名詞：fact、idea、news、belief、possibility…'},
+{c:'G',q:'This happens on January 8, the day <u></u> the festival called Gynaikratia takes place.',o:['when','where','which','what'],e:'先行詞為時間 the day → 關係副詞 when (= on which)。'},
+{c:'G',q:'I can still remember the day <u></u> I first met Michael.',o:['on which','in where','at what','which'],e:'when = on which。'},
+{c:'G',q:'<u></u> as “The Rule of Women,” this festival honors women.',o:['Known','Knowing','To know','Knew'],e:'分詞構句：As this festival is known as … → Known as …'},
+{c:'G',q:'This movie director is known <u></u> his realistic style.',o:['for','as','to','by'],e:'be known for + 特色；be known as + 別名/身分；be known to + 人 / V。'},
+{c:'G',q:'Todd is known <u></u> the police because of his criminal record.',o:['to','for','as','with'],e:'be known to sb 對某人來說是出名的。'},
+{c:'G',q:'Women spend their time <u></u> in cafés.',o:['socializing','to socialize','socialize','socialized'],e:'spend time (in) V-ing。'},
+{c:'G',q:'Sweeping the floor and doing other chores <u></u> not his job.',o:['are','is','be','being'],e:'兩個動名詞當主詞 → 複數動詞。'},
+{c:'G',q:'Changing the baby’s diaper <u></u> the one job Dimos refuses to do.',o:['is','are','be','were'],e:'單一動名詞當主詞 → 第三人稱單數動詞。'},
+{c:'G',q:'Nikos is reluctant <u></u> his wife during the festival.',o:['to help out','helping out','help out','helped out'],e:'be reluctant to V 不情願做…；be willing to V 願意做…'},
+{c:'G',q:'Marina watches Dimos unskillfully <u></u> for the baby.',o:['caring','to care','cared','cares'],e:'感官動詞 watch + O + V / V-ing (主動)。'},
+{c:'G',q:'I like to see gifts <u></u> in front of me.',o:['opened','open','to open','opens'],e:'感官動詞 + O + p.p. (被動：禮物被打開)。'},
+{c:'G',q:'Dimos’s son does <u></u> more chores than Dimos does.',o:['a lot','very','so','too'],e:'修飾比較級：a lot、much、far、even、still；不可用 very。'},
+{c:'G',q:'They don’t follow traditional roles as much <u></u> their parents do.',o:['as','than','so','like'],e:'同級比較 as … as …。'},
+{c:'G',q:'The festival is amusing, but the idea <u></u> teach valuable lessons. (強調動詞)',o:['does','do','is','did'],e:'does + 原形動詞 表強調；主詞 the idea 單數現在式 → does。'},
+{c:'G',q:'How would you feel if you <u></u> asked to take on the role of the opposite sex?',o:['were','are','will be','have been'],e:'與現在事實相反的假設：S + would + V … if + S + were / V-ed。'},
+{c:'G',q:'Another example is Dimos’s fellow villager, a young lady, <u></u> Niki.',o:['named','naming','to name','names'],e:'named Niki = who is named Niki (過去分詞片語)。'},
+{c:'G',q:'Dimos devotes himself to the festival. Which is correct?',o:['devote oneself to + N / V-ing','devote oneself to + V','devote oneself for + N','devote oneself + V-ing'],e:'to 是介系詞，後接名詞或動名詞。'}
+];
+const CN={C:'課文理解',V:'單字',P:'片語',G:'文法句型'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WIN=5,STEP=50;
+let S=null,ac=null;
+function beep(f,d,t='sine'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const sGood=()=>{beep(660,.12);setTimeout(()=>beep(880,.2),110)},sBad=()=>beep(180,.35,'square'),sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*140));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function cats(){return [...document.querySelectorAll('#cats button')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.c)}
+document.querySelectorAll('#cats button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');if(!cats().length)b.setAttribute('aria-pressed','true')}));
+
+function start(){
+  const cs=cats(),n=+$('iN').value;
+  // balance categories
+  const pools=cs.map(c=>shuffle(Q.filter(q=>q.c===c)));let list=[];
+  while(list.length<n&&pools.some(p=>p.length))for(const p of pools){if(p.length&&list.length<n)list.push(p.pop())}
+  list=shuffle(list).map(q=>{const o=shuffle(q.o.map((t,i)=>({t,ok:i===0})));return {...q,opts:o}});
+  S={n:{A:$('iA').value.trim()||'左隊',B:$('iB').value.trim()||'右隊'},list,i:-1,pos:0,turn:Math.random()<.5?'A':'B',ok:{A:0,B:0},pw:{A:{x2:1,ff:1},B:{x2:1,ff:1}},armed:null,T:+$('iT').value,miss:[]};
+  $('nA').textContent=S.n.A;$('nB').textContent=S.n.B;$('zA').textContent=S.n.A+' 勝利線';$('zB').textContent=S.n.B+' 勝利線';
+  document.querySelectorAll('.pw button').forEach(b=>{b.disabled=false;delete b.dataset.used;b.classList.remove('armed')});
+  $('setup').classList.add('hide');$('end').classList.add('hide');$('play').classList.remove('hide');
+  move();score();next();
+}
+function move(){$('rope').style.transform=`translateX(${-S.pos*STEP}px)`}
+function score(){$('pA').textContent=`答對 ${S.ok.A} 題`;$('pB').textContent=`答對 ${S.ok.B} 題`;$('tA').classList.toggle('on',S.turn==='A');$('tB').classList.toggle('on',S.turn==='B')}
+let tid=null,left=0,phase='';
+function clock(on){clearInterval(tid);if(!S.T||!on){$('tm').textContent=S.T?'':'∞';$('timer').style.setProperty('--p','100%');return}
+  left=S.T;draw();tid=setInterval(()=>{left--;draw();if(left<=5&&left>0)beep(440,.06);if(left<=0){clearInterval(tid);timeout()}},1000)}
+function draw(){$('tm').textContent=left;$('timer').style.setProperty('--p',(left/S.T*100)+'%')}
+function next(){
+  S.i++;S.armed=null;document.querySelectorAll('.pw button').forEach(b=>{b.classList.remove('armed');if(b.dataset.used)b.disabled=true});
+  if(S.i>=S.list.length)return finish();
+  const q=S.list[S.i];phase='main';S.tried=[];
+  $('rd').textContent=`第 ${S.i+1} / ${S.list.length} 題`;
+  $('turn').textContent=`輪到：${S.n[S.turn]}`;$('turn').style.color=S.turn==='A'?'var(--a)':'var(--b)';
+  $('cat').textContent=CN[q.c];
+  $('q').innerHTML=q.q.includes('<u></u>')?q.q.split('<u></u>').map(esc).join('<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>'):esc(q.q).replace(/____/g,'<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>');
+  $('opts').innerHTML=q.opts.map((o,k)=>`<button data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`).join('');
+  $('msg').classList.add('hide');$('next').classList.add('hide');$('steal').classList.add('hide');
+  score();clock(true);
+}
+function pick(k){
+  if(phase!=='main'&&phase!=='steal')return;
+  const q=S.list[S.i],b=$('opts').children[k];if(!b||b.disabled||b.classList.contains('gone'))return;
+  const team=phase==='main'?S.turn:other(S.turn);
+  if(q.opts[k].ok){
+    b.classList.add('right');lock();sGood();
+    const pull=(phase==='main'&&S.armed==='x2')?2:1;
+    S.ok[team]++;S.pos+=team==='A'?-pull:pull;S.pos=Math.max(-WIN,Math.min(WIN,S.pos));move();
+    show(`<strong style="color:var(--ok)">${esc(S.n[team])} 答對！拉 ${pull} 格</strong>${phase==='steal'?'（搶答成功）':''}<br>${esc(q.e)}`);
+    end();
+  }else{
+    b.classList.add('wrong');b.disabled=true;sBad();S.tried.push(k);
+    if(phase==='main')steal(`${S.n[S.turn]} 答錯了！`);
+    else{lock();reveal();S.miss.push(q);show(`<strong>兩隊都沒答對，繩子不動。</strong><br>正解：${esc(q.opts.find(o=>o.ok).t)}<br>${esc(q.e)}`);end()}
+  }
+}
+function timeout(){if(phase==='main'){sBad();steal(`${S.n[S.turn]} 時間到！`)}else if(phase==='steal'){lock();reveal();const q=S.list[S.i];S.miss.push(q);show(`<strong>搶答時間到，繩子不動。</strong><br>正解：${esc(q.opts.find(o=>o.ok).t)}<br>${esc(q.e)}`);end()}}
+function steal(why){phase='steal';const o=other(S.turn);$('steal').textContent=`${why}　${S.n[o]} 可以搶答！`;$('steal').classList.remove('hide');$('turn').textContent=`搶答：${S.n[o]}`;$('turn').style.color=o==='A'?'var(--a)':'var(--b)';$('tA').classList.toggle('on',o==='A');$('tB').classList.toggle('on',o==='B');clock(true)}
+const other=t=>t==='A'?'B':'A';
+function lock(){[...$('opts').children].forEach(b=>b.disabled=true)}
+function reveal(){const q=S.list[S.i];q.opts.forEach((o,k)=>{if(o.ok)$('opts').children[k].classList.add('right')})}
+function show(h){$('msg').innerHTML=h;$('msg').classList.remove('hide')}
+function end(){phase='done';clock(false);$('steal').classList.add('hide');
+  if(Math.abs(S.pos)>=WIN){$('next').textContent='看結果 ▶';S.i=S.list.length-1}else $('next').textContent=S.i===S.list.length-1?'看結果 ▶':'下一題 ▶';
+  $('next').classList.remove('hide');$('next').focus({preventScroll:true});S.turn=other(S.turn)}
+function finish(){
+  clock(false);$('play').classList.add('hide');$('end').classList.remove('hide');
+  const w=S.pos<0?'A':S.pos>0?'B':null;
+  $('win').textContent=w?`${S.n[w]} 獲勝！`:'平手！';$('win').style.color=w==='A'?'var(--a)':w==='B'?'var(--b)':'var(--ink)';
+  $('sum').textContent=`${S.n.A} 答對 ${S.ok.A} 題 ｜ ${S.n.B} 答對 ${S.ok.B} 題${Math.abs(S.pos)>=WIN?'（拉過勝利線提前獲勝）':''}`;
+  $('rev').innerHTML=S.miss.length?`<h3>兩隊都沒答對的題目（全班一起複習）</h3><ol>${S.miss.map(q=>`<li>${esc(q.q.replace('<u></u>','____'))}<br><span class="ans">${esc(q.o[0])}</span>　<span class="ex">${esc(q.e)}</span></li>`).join('')}</ol>`:'<h3>沒有兩隊都答錯的題目，太厲害了！</h3>';
+  if(w)sWin();
+}
+document.querySelectorAll('.pw button').forEach(b=>b.addEventListener('click',()=>{
+  if(!S||phase!=='main'||b.dataset.t!==S.turn||!S.pw[S.turn][b.dataset.p])return;
+  const p=b.dataset.p;S.pw[S.turn][p]=0;b.dataset.used='1';
+  if(p==='x2'){S.armed='x2';b.classList.add('armed')}
+  else{b.disabled=true;const q=S.list[S.i];shuffle(q.opts.map((o,k)=>k).filter(k=>!q.opts[k].ok&&!S.tried.includes(k))).slice(0,2).forEach(k=>$('opts').children[k].classList.add('gone'))}
+  beep(520,.15,'triangle');
+}));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k)});
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('reset').addEventListener('click',()=>{$('end').classList.add('hide');$('setup').classList.remove('hide');S.pos=0;move()});
+$('next').addEventListener('click',next);
+document.addEventListener('keydown',e=>{if(!S||$('play').classList.contains('hide')||e.target.tagName==='INPUT')return;
+  const m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+  if(m!==undefined&&phase!=='done'){pick(m)}
+  else if((e.key===' '||e.key==='Enter')&&phase==='done'){e.preventDefault();next()}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Does the Chores? 性別平等寫作課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--soft:light-dark(#f1f6ff,#12233c);--card:light-dark(#ffffff,#13243d);--ink:light-dark(#0f1b2d,#eef4ff);--mute:light-dark(#52627a,#a3b5cf);--a:#1456b8;--aT:light-dark(#1456b8,#7fb0ff);--b:#e8553d;--bT:light-dark(#c2402a,#ff8c78);--sun:#ffc83d;--ok:#1f9d55;--line:light-dark(#d9e3f1,#27405f);
+--p1:light-dark(#dce8fb,#1b3a66);--p2:light-dark(#fff0c2,#4a3a10);--p3:light-dark(#fde0d9,#4f241b);--p4:light-dark(#d9f2e3,#14422a);--k1:light-dark(#1456b8,#8db8ff);--k2:light-dark(#8a6300,#ffd76a);--k3:light-dark(#c2402a,#ff9a87);--k4:light-dark(#157a43,#7fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans","Segoe UI",Arial,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fredoka","Noto Sans TC",sans-serif;line-height:1.12;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:21px}
+a{color:var(--aT)}button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--a);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.top b{font:700 19px "Fredoka","Noto Sans TC"}
+.top span{font-size:14px;opacity:.85}@media(max-width:600px){.top span{display:none}}
+nav{background:light-dark(#0e3f88,#0a2a5c);position:relative;z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .scroll{display:flex;gap:4px;padding:8px 18px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav a{flex:none;color:#dfe9ff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500}
+nav a.on{background:var(--sun);color:#2a1d00;font-weight:700}
+</style>
+<div class="top"><div class="wrap"><b>Who Does the Chores?</b><span>高中英文寫作 · 性別平等系列課程 · 6 lessons</span></div></div>
+<nav aria-label="課程導覽"><div class="scroll" id="nav">
+<a href="../">← 工具箱</a><a href="#home">總覽</a><a href="#lesson-1">L1 想法與單字</a><a href="#lesson-2">L2 讀懂版型</a><a href="#lesson-3">L3 段落寫法</a><a href="#lesson-4">L4 句型工具箱</a><a href="#models">L5 範文</a><a href="#studio">L6 寫作工作室</a><a href="#rubric">評分</a><a href="#resources">資源</a>
+</div></nav>
+
+<!-- ================= HOME ================= -->
+<style>
+.hero{background:var(--soft);padding:34px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5.2vw,52px);margin-bottom:14px}
+.hero p.lead{font-size:18px;color:var(--mute);margin:0 0 18px;max-width:58ch}
+.go{display:inline-block;background:var(--sun);color:#2a1d00;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 22px;margin-right:8px}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.frame{display:flex;flex-direction:column;gap:8px}
+.frame div{border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.frame b{font:700 26px "Fredoka";text-align:center}
+.frame strong{display:block;font-family:"Fredoka","Noto Sans TC";font-size:18px}
+.frame span{font-size:14.5px;color:var(--mute)}
+.f1{background:var(--p1)}.f1 b{color:var(--k1)}.f2{background:var(--p2)}.f2 b{color:var(--k2)}.f3{background:var(--p3)}.f3 b{color:var(--k3)}.f4{background:var(--p4)}.f4 b{color:var(--k4)}
+.sec{padding:34px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card .n{font:700 15px "Fredoka";color:var(--bT)}
+.card h3{margin:0;font-size:20px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .out{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--aT)}
+</style>
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>家事該誰做？學會一個版型，寫出你的文章</h1>
+    <p class="lead">從 B1 Unit 7〈Gynaikratia: The Day Women ‘Rule’〉學會文章的四段版型，再參考三篇範文，寫出一篇談家務分工與性別平等的英文文章（150–250 字）。</p>
+    <a class="go" href="#lesson-2">看懂版型</a><a class="go alt" href="#studio">直接開始寫</a>
+  </div>
+  <div class="frame" aria-label="四段版型">
+    <div class="f1"><b>1</b><div><strong>Introduction 開頭</strong><span>用一個問題吸引讀者，說出主題是什麼。</span></div></div>
+    <div class="f2"><b>2</b><div><strong>Supporting details 支持細節</strong><span>舉例：誰、做了什麼、有什麼不同的態度。</span></div></div>
+    <div class="f3"><b>3</b><div><strong>More supporting details 更多細節</strong><span>換一個角度：對比、轉折或另一組例子。</span></div></div>
+    <div class="f4"><b>4</b><div><strong>Conclusion 結論</strong><span>說出學到的道理，回應開頭的問題。</span></div></div>
+  </div>
+</div></div>
+
+<div class="sec"><div class="wrap">
+  <h2>六堂課，一篇文章</h2>
+  <p style="color:var(--mute);margin-top:-6px">每堂 45 分鐘，每堂完成文章的一部分；第 6 堂把前面的成果組成完整文章。</p>
+  <div class="cards">
+    <a class="card" href="#lesson-1"><span class="n">Lesson 1</span><h3>想法與單字</h3><p>家事單字、家庭家事調查，找到自己的寫作素材。</p><span class="out">產出：我家的家事調查</span></a>
+    <a class="card" href="#lesson-2"><span class="n">Lesson 2</span><h3>讀懂版型</h3><p>點課文每一段，看它在四段版型裡負責什麼。</p><span class="out">產出：課文版型分析</span></a>
+    <a class="card" href="#lesson-3"><span class="n">Lesson 3</span><h3>段落寫法</h3><p>主題句先列出三個重點，後面再逐一展開。</p><span class="out">產出：一個支持段落</span></a>
+    <a class="card" href="#lesson-4"><span class="n">Lesson 4</span><h3>句型工具箱</h3><p>課文中好用的 8 個句型，每個都能直接套進文章。</p><span class="out">產出：6 個自己的句子</span></a>
+    <a class="card" href="#models"><span class="n">Lesson 5</span><h3>範文</h3><p>三篇範文：家庭紀實、班級調查、看法文章，四段顏色標示。</p><span class="out">產出：選好題目與大綱</span></a>
+    <a class="card" href="#studio"><span class="n">Lesson 6</span><h3>寫作工作室</h3><p>四格大綱、句型提示、即時預覽與字數，寫完直接複製交出。</p><span class="out">產出：完整文章</span></a>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= LESSON shared ================= -->
+<style>
+.lh{background:var(--a);color:#fff;padding:28px 0 24px}
+.lh .k{font:700 15px "Fredoka";color:var(--sun)}
+.lh h2{margin:4px 0 8px;color:#fff}
+.lh p{margin:0;opacity:.9;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin-bottom:10px}.box h3 small{font:500 14px "Noto Sans TC";color:var(--mute);margin-left:6px}
+ul.can{margin:0;padding-left:1.2em}ul.can li{margin-bottom:4px}
+.plan{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.plan div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.plan b{font:700 14px "Fredoka";background:var(--soft);color:var(--aT);border-radius:10px;text-align:center;padding:4px 0}
+.note{margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--p2);font-size:15.5px}
+.note strong{color:var(--k2)}
+.ho{display:inline-block;margin-top:10px;font-weight:700}
+.btn{background:var(--a);color:#fff;font-weight:700;padding:8px 18px}
+.btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:4px 12px;font-size:15px;min-height:40px}
+.chips button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.chips button.no{background:light-dark(#ffe1dc,#4a2019);border-color:var(--b)}
+</style>
+
+<!-- ================= LESSON 1 ================= -->
+<style>
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flash button{background:var(--soft);border:2px solid var(--line);color:var(--ink);padding:12px 10px;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.flash button .zh{display:none;color:var(--bT);font-weight:700}
+.flash button.f{background:var(--p2);border-color:var(--sun)}
+.flash button.f .zh{display:block}
+.flash svg{width:34px;height:34px}
+.dlg{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:15.5px}
+.dlg p{margin:2px 0}
+</style>
+<section class="view" id="v-lesson-1">
+<div class="lh"><div class="wrap"><span class="k">Lesson 1 · 找素材</span><h2>Who Does What at Home?</h2><p>寫作前先有內容：學會家事單字，再調查自己家裡誰做哪些家事，這就是你文章的素材。</p></div></div>
+<div class="sec"><div class="wrap grid2">
+  <div class="box">
+    <h3>Today I can 今天我能夠</h3>
+    <ul class="can"><li>name 12 household chores in English</li><li>say who does them in my family</li><li>ask: “Who usually ___ in your family?”</li></ul>
+    <h3 style="margin-top:16px">45-minute plan</h3>
+    <div class="plan">
+      <div><b>5'</b><span>Warm-up：看角色對調的圖片，猜發生什麼事</span></div>
+      <div><b>10'</b><span>家事字卡翻卡（右側）</span></div>
+      <div><b>10'</b><span>講義第 1 頁：勾選家裡誰做哪些家事</span></div>
+      <div><b>15'</b><span>兩人對話：用頻率副詞問三位同學</span></div>
+      <div><b>5'</b><span>寫下三句「我的發現」</span></div>
+    </div>
+    <div class="note"><strong>寫作連結：</strong>今天的調查和三句發現，會用在文章的第 2、3 段。</div>
+    <a class="ho" href="#resources">講義第 1 頁 →</a>
+  </div>
+  <div class="box">
+    <h3>Chore flashcards<small>點卡片看中文</small></h3>
+    <div class="flash" id="flash"></div>
+    <p id="flashN" style="color:var(--mute);font-size:14px;margin:10px 0 0">已翻開 0 / 12</p>
+    <div class="dlg"><p><b>A:</b> Who usually <u>cooks the meals</u> in your family?</p><p><b>B:</b> My <u>dad</u> usually cooks. My mum sometimes helps.</p><p><b>A:</b> Do you help at home?</p><p><b>B:</b> Yes, I <u>take out the garbage</u> every day.</p><p style="color:var(--mute);font-size:14px;margin-top:6px">always · usually · often · sometimes · never</p></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<style>
+.txt p{margin:0 0 10px;padding:10px 12px;border-radius:12px;cursor:pointer;border:2px solid transparent;transition:background .2s}
+.txt p:hover{border-color:var(--line)}
+.txt p .pn{font:700 14px "Fredoka";color:var(--mute);margin-right:4px}
+.txt.show p[data-p="1"]{background:var(--p1)}.txt.show p[data-p="2"]{background:var(--p2)}.txt.show p[data-p="3"]{background:var(--p3)}.txt.show p[data-p="4"]{background:var(--p4)}
+.guess{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.role{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15.5px;min-height:96px}
+.role b{font-family:"Fredoka","Noto Sans TC"}
+</style>
+<section class="view" id="v-lesson-2">
+<div class="lh"><div class="wrap"><span class="k">Lesson 2 · 讀懂版型</span><h2>How Is the Text Built?</h2><p>課文用了四段版型：開頭、支持細節、更多細節、結論。先讀懂它，等一下才能照著寫。</p></div></div>
+<div class="sec"><div class="wrap grid2">
+  <div class="box">
+    <h3>Today I can 今天我能夠</h3>
+    <ul class="can"><li>find the four parts of the text</li><li>say what each part does</li><li>use the four parts to plan my own article</li></ul>
+    <h3 style="margin-top:16px">45-minute plan</h3>
+    <div class="plan">
+      <div><b>10'</b><span>讀課文（改寫版），先猜每段的角色</span></div>
+      <div><b>15'</b><span>點段落看答案，討論「為什麼這段放這裡」</span></div>
+      <div><b>10'</b><span>講義第 2 頁：填版型分析表</span></div>
+      <div><b>10'</b><span>把版型套到自己的題目：每段寫一句話</span></div>
+    </div>
+    <h3 style="margin-top:16px">這一段在做什麼？</h3>
+    <div class="role" id="role">先選右邊的段落，再猜它是四段版型的哪一段。</div>
+    <div class="guess chips" id="guess" style="margin-top:10px"><button data-g="1">1 Introduction</button><button data-g="2">2 Supporting details</button><button data-g="3">3 More details</button><button data-g="4">4 Conclusion</button></div>
+    <button class="btn alt" id="showAll">顯示全部顏色</button>
+  </div>
+  <div class="box">
+    <h3>A Day When Men Stay Home<small>改寫自 B1 Unit 7</small></h3>
+    <div class="txt" id="txt">
+      <p data-p="1"><span class="pn">①</span>How would you feel if you had to do the work of the opposite sex for one day? In some villages in northern Greece, January 8 is a special day called <b>Gynaikratia</b>. On this day, women stop doing housework and meet their friends in cafés. Meanwhile, men stay at home and do the chores. The festival is held to praise women for their hard work.</p>
+      <p data-p="2"><span class="pn">②</span>Greek men have different attitudes about this day: some feel embarrassed, some appear relaxed, and young people are open-minded. <b>Nikos</b> feels embarrassed. He believes he is the breadwinner, so housework is not his job. He puts on his wife’s apron and fetches coffee for her while she lies on the sofa. <b>Dimos</b> is relaxed. He takes out the garbage and folds the clothes, but he refuses to change the baby’s diaper.</p>
+      <p data-p="3"><span class="pn">③</span>Young people are different from their parents. Dimos’s son shares the housework with his wife every day. <b>Niki</b>, a young woman in the village, insists that her future husband share the chores too. For them, sharing housework is not only for one day.</p>
+      <p data-p="4"><span class="pn">④</span>The festival is done in an amusing way, but it teaches a valuable lesson: you can’t fully understand a person’s job unless you try it yourself. In brief, sharing the chores is a basic part of gender equality, and we should take it seriously.</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ts{background:var(--soft);border-radius:14px;padding:14px;font-size:16.5px}
+.ts mark{background:none;font-weight:700;border-bottom:3px solid}
+.m1{color:var(--k1);border-color:var(--k1)}.m2{color:var(--k3);border-color:var(--k3)}.m3{color:var(--k4);border-color:var(--k4)}
+.arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.arrows{grid-template-columns:minmax(0,1fr)}}
+.arrows div{border-radius:12px;padding:10px 12px;font-size:15px;border-top:5px solid}
+.order{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.order button{text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px}
+.order button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.order button.no{animation:shake .3s;border-color:var(--b)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+<section class="view" id="v-lesson-3">
+<div class="lh"><div class="wrap"><span class="k">Lesson 3 · 段落寫法</span><h2>One Sentence, Three Ideas</h2><p>課文第②段的寫法：主題句先列出三個重點，後面的句子依序展開。這種寫法讓讀者一看就知道段落要談什麼。</p></div></div>
+<div class="sec"><div class="wrap grid2">
+  <div class="box">
+    <h3>Today I can 今天我能夠</h3>
+    <ul class="can"><li>write a topic sentence with three ideas</li><li>develop each idea in order</li><li>write one supporting paragraph</li></ul>
+    <h3 style="margin-top:16px">45-minute plan</h3>
+    <div class="plan">
+      <div><b>10'</b><span>看課文主題句如何「一句分三路」（右側）</span></div>
+      <div><b>10'</b><span>排序練習：把打散的句子排回正確順序</span></div>
+      <div><b>20'</b><span>講義第 2 頁：用自己家的例子寫一個支持段落</span></div>
+      <div><b>5'</b><span>兩人互看：三個重點有沒有依序展開？</span></div>
+    </div>
+    <div class="note"><strong>公式：</strong>Topic sentence（A, B, and C）→ A 的例子 → B 的例子 → C 的例子</div>
+    <a class="ho" href="#resources">講義第 2 頁 →</a>
+  </div>
+  <div class="box">
+    <h3>The model 課文示範</h3>
+    <div class="ts">Greek men have different attitudes about this day: some <mark class="m1">feel embarrassed</mark>, some <mark class="m2">appear relaxed</mark>, and young people are <mark class="m3">open-minded</mark>.</div>
+    <div class="arrows" style="margin-top:8px">
+      <div style="border-color:var(--k1);background:var(--p1)"><b>A → Nikos</b><br>puts on the apron, fetches coffee, hides behind the curtains</div>
+      <div style="border-color:var(--k3);background:var(--p3)"><b>B → Dimos</b><br>takes out the garbage, folds clothes, refuses the diaper</div>
+      <div style="border-color:var(--k4);background:var(--p4)"><b>C → young people</b><br>Dimos’s son shares chores; Niki insists</div>
+    </div>
+    <h3 style="margin-top:18px">Put it in order<small>依序點選，排回正確段落</small></h3>
+    <div class="order" id="ord"></div>
+    <p id="ordM" style="font-size:15px;margin:8px 0 0;color:var(--mute)"></p>
+    <button class="btn alt" id="ordR" style="margin-top:8px">重新開始</button>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.tool{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.tool h4{margin:0 0 4px;font:700 17px "Fredoka","Noto Sans TC";color:var(--aT)}
+.tool .use{font-size:13px;font-weight:700;color:var(--bT)}
+.tool p{margin:4px 0;font-size:15px}
+.tool .ex{color:var(--mute);font-style:italic}
+.tool button{margin-top:6px;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:4px 12px;font-size:14px;min-height:38px}
+.qs{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.qs div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15.5px}
+.qs span{flex:1 1 220px}
+</style>
+<section class="view" id="v-lesson-4">
+<div class="lh"><div class="wrap"><span class="k">Lesson 4 · 句型工具箱</span><h2>Sentence Toolbox</h2><p>課文裡 8 個好用句型，每張卡都標出適合用在文章的哪一段。點「放進寫作工作室」就能在寫作時直接取用。</p></div></div>
+<div class="sec"><div class="wrap">
+  <div class="tools" id="tools"></div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="box"><h3>45-minute plan</h3><div class="plan">
+      <div><b>10'</b><span>老師示範 8 個句型與用在哪一段</span></div>
+      <div><b>10'</b><span>右側快速檢查：選出正確用法</span></div>
+      <div><b>20'</b><span>講義第 3 頁：每個句型用自己家的例子寫一句</span></div>
+      <div><b>5'</b><span>挑一句最好的念給全班聽</span></div></div>
+      <a class="ho" href="#resources">講義第 3 頁 →</a></div>
+    <div class="box"><h3>Quick check</h3><div class="qs" id="un"></div></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:6px 14px;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)}
+.model{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:20px;align-items:start}
+@media(max-width:860px){.model{grid-template-columns:minmax(0,1fr)}}
+.article{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px clamp(16px,3vw,30px);font-size:17px;line-height:1.75}
+.article h3{font-size:24px;margin-bottom:4px}
+.article .by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.article p{margin:0 0 12px;padding:8px 12px;border-left:6px solid;border-radius:6px}
+.article p[data-p="1"]{border-color:var(--k1);background:var(--p1)}.article p[data-p="2"]{border-color:var(--k2);background:var(--p2)}.article p[data-p="3"]{border-color:var(--k3);background:var(--p3)}.article p[data-p="4"]{border-color:var(--k4);background:var(--p4)}
+.article.plain p{background:none;border-color:transparent}
+.article u{text-decoration:none;border-bottom:2px dotted var(--aT)}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .box p{margin:4px 0;font-size:15px}
+.side .lab{font:700 15px "Fredoka","Noto Sans TC"}
+</style>
+<section class="view" id="v-models">
+<div class="lh"><div class="wrap"><span class="k">Lesson 5 · 範文</span><h2>Three Model Articles</h2><p>三篇範文都用同一個四段版型，只是寫法不同。選一篇最接近你想寫的，照著它的結構寫。點虛線底的字可以看句型。</p></div></div>
+<div class="sec"><div class="wrap">
+  <div class="tabs" id="mt"></div>
+  <div class="model">
+    <article class="article" id="art"></article>
+    <div class="side">
+      <div class="box"><h3>四段在做什麼</h3><div id="parts"></div></div>
+      <div class="box"><h3>句型提示</h3><p id="tip" style="color:var(--mute)">點文章中虛線底的字。</p></div>
+      <button class="btn alt" id="plain">切換：顏色標示 / 純文字</button>
+      <a class="btn" id="useM" href="#studio" style="text-decoration:none;text-align:center;padding:10px">用這個版型開始寫 →</a>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:var(--mute);margin-top:12px">範文為教學示範所寫；「班級調查」中的數字是示範用的範例資料。</p>
+</div></div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.slot{border-radius:16px;padding:14px;margin-bottom:12px}
+.slot label{display:block;font:700 16px "Fredoka","Noto Sans TC";margin-bottom:2px}
+.slot .q{font-size:14.5px;color:var(--mute);margin:0 0 6px}
+.slot .st{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.slot .st button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13.5px;padding:3px 10px;min-height:34px;border-radius:999px}
+textarea{width:100%;min-height:110px;font:16px/1.6 "Noto Sans","Segoe UI",Arial,"Noto Sans TC",system-ui;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px;min-height:44px}
+.prev{position:sticky;top:70px}
+.prev .article{min-height:300px}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.wc b{font:700 24px "Fredoka"}
+.wc .s{border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--a)}
+.mytools{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-studio">
+<div class="lh"><div class="wrap"><span class="k">Lesson 6 · 寫作工作室</span><h2>Write Your Article</h2><p>選一個版型，照四格寫；點句型提示可以直接插入開頭。右邊即時看到完整文章與字數（目標 150–250 字）。</p></div></div>
+<div class="sec"><div class="wrap">
+  <div class="tabs" id="st"></div>
+  <div class="studio">
+    <div>
+      <input class="t" id="ti" placeholder="Title 文章標題" aria-label="文章標題">
+      <div id="slots"></div>
+      <p class="mytools" id="mytools"></p>
+    </div>
+    <div class="prev">
+      <article class="article" id="pv"></article>
+      <div class="wc"><span>Words：<b id="wn">0</b></span><span class="s" id="ws"></span></div>
+      <div class="box check"><h3>交出前檢查</h3>
+        <label><input type="checkbox"> 開頭用問題或情境吸引讀者，並說出主題</label>
+        <label><input type="checkbox"> 第 2 段的主題句列出重點，後面依序展開</label>
+        <label><input type="checkbox"> 第 3 段換了角度（對比、轉折或另一組例子）</label>
+        <label><input type="checkbox"> 結論說出學到的道理，並回應開頭</label>
+        <label><input type="checkbox"> 至少用了 3 個句型工具箱的句型</label>
+        <label><input type="checkbox"> 檢查拼字、大小寫、標點</label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cp">複製全文</button><button class="btn alt" id="clr">清空重寫</button></div>
+      <p style="font-size:13.5px;color:var(--mute);margin:8px 0 0">文字只存在這台裝置的瀏覽器，交作業前請複製到 Google Classroom。</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ================= RUBRIC ================= -->
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.tbl th{font-family:"Fredoka","Noto Sans TC";color:var(--aT);font-size:15px}
+</style>
+<section class="view" id="v-rubric">
+<div class="lh"><div class="wrap"><span class="k">Assessment</span><h2>評分規準</h2><p>四個向度各 1–4 分，滿分 16 分。學生寫完先用寫作工作室的檢查清單自評，再交給老師。</p></div></div>
+<div class="sec"><div class="wrap">
+  <div class="scroll"><table class="tbl stack">
+    <thead><tr><th>向度</th><th>4 Excellent</th><th>3 Good</th><th>2 Developing</th><th>1 Beginning</th></tr></thead>
+    <tbody>
+      <tr><td>Organization 版型結構</td><td>四段清楚；第 2 段主題句列出重點並依序展開；結論回應開頭</td><td>四段清楚，展開順序偶有跳動</td><td>段落有分，但角色不清楚</td><td>沒有分段或看不出結構</td></tr>
+      <tr><td>Content 內容</td><td>例子具體（人、事、數字），有自己的觀點與理由</td><td>例子清楚，觀點較簡單</td><td>例子少或籠統</td><td>內容與主題關係不大</td></tr>
+      <tr><td>Language 句型與用字</td><td>正確使用 4 個以上工具箱句型，家事用字多樣</td><td>用了 2–3 個句型，小錯不影響理解</td><td>句子簡單，錯誤有時影響理解</td><td>錯誤多，難以理解</td></tr>
+      <tr><td>Mechanics 拼字標點</td><td>幾乎沒有錯誤，字數 150–250</td><td>少量錯誤，字數接近目標</td><td>錯誤明顯，字數不足</td><td>錯誤很多</td></tr>
+    </tbody></table></div>
+</div></div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.res .card.main{border-color:var(--a);border-width:3px}
+</style>
+<section class="view" id="v-resources">
+<div class="lh"><div class="wrap"><span class="k">Resources</span><h2>講義與延伸資源</h2><p>拔河遊戲適合 L4 之後複習句型。</p></div></div>
+<div class="sec"><div class="wrap">
+  <div class="res">
+    <div class="card main"><span class="n">Handouts</span><h3>學生講義（四頁）</h3><p>單字與調查、讀懂版型、句型與範文、大綱與評分，由老師在課堂上發放。</p></div>
+    <a class="card" href="game.html"><span class="n">Game</span><h3>Unit 7 家事拔河大作戰</h3><p>兩隊對戰複習課文、單字片語與文法。</p></a>
+    <a class="card" href="https://www.unwomen.org/en/articles/faqs/faqs-what-is-unpaid-care-work-and-how-does-it-power-the-economy"><span class="n">Data</span><h3>UN Women：Unpaid care work</h3><p>看法文章範文引用的數據：女性每天花在無酬照顧工作的時間約是男性的 2.5 倍。</p></a>
+  </div>
+</div></div>
+</section>
+
+<style>footer{background:var(--a);color:#dfe9ff;padding:20px 0;font-size:14px;margin-top:20px}</style>
+<footer><div class="wrap">Who Does the Chores? · 高中英文寫作 · 性別平等系列課程 · Taipei School in Ho Chi Minh City</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// ---------- routing ----------
+const views=[...document.querySelectorAll('.view')].map(v=>v.id.slice(2));
+function route(){const h=(location.hash||'#home').slice(1),k=views.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+  window.scrollTo(0,0);if(k==='studio')renderStudio()}
+addEventListener('hashchange',route);
+
+// ---------- L1 ----------
+const ic={cook:'<path d="M6 14h22v10a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#52627a"/><path d="M3 14h28" stroke="#52627a" stroke-width="3"/>',dish:'<circle cx="17" cy="18" r="11" fill="none" stroke="#1456b8" stroke-width="3"/><circle cx="17" cy="18" r="5" fill="#1456b8" opacity=".3"/>',sweep:'<path d="M20 3 12 22" stroke="#a5743a" stroke-width="3"/><path d="M6 21h14l2 10H4z" fill="#ffc83d"/>',bin:'<rect x="8" y="10" width="18" height="20" rx="2" fill="#1f9d55"/><rect x="5" y="6" width="24" height="4" rx="1" fill="#1f9d55"/>',wash:'<rect x="5" y="4" width="24" height="27" rx="3" fill="none" stroke="#1456b8" stroke-width="3"/><circle cx="17" cy="19" r="7" fill="#1456b8" opacity=".35"/>',fold:'<path d="M6 10l6-5h10l6 5-4 4v14H10V14z" fill="#e8553d"/>',bath:'<path d="M4 17h26v5a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z" fill="#1456b8" opacity=".6"/><path d="M8 17V7a3 3 0 0 1 6 0" stroke="#52627a" stroke-width="3" fill="none"/>',shop:'<path d="M5 8h4l3 16h15l3-11H11" fill="none" stroke="#e8553d" stroke-width="3"/><circle cx="14" cy="29" r="2" fill="#e8553d"/><circle cx="25" cy="29" r="2" fill="#e8553d"/>',kid:'<circle cx="17" cy="9" r="5" fill="#f1c7a1"/><rect x="11" y="15" width="12" height="14" rx="5" fill="#ffc83d"/>',diaper:'<path d="M4 9h26l-3 10a10 10 0 0 1-20 0z" fill="#9cc0f0"/>',fix:'<path d="M8 26 22 12" stroke="#52627a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="10" r="6" fill="none" stroke="#52627a" stroke-width="3"/>',bill:'<rect x="7" y="4" width="20" height="27" rx="2" fill="#fff" stroke="#1456b8" stroke-width="2"/><path d="M11 11h12M11 16h12M11 21h8" stroke="#1456b8" stroke-width="2"/>'};
+const chores=[['cook the meals','煮飯','cook'],['do the dishes','洗碗','dish'],['sweep the floor','掃地','sweep'],['take out the garbage','倒垃圾','bin'],['do the laundry','洗衣服','wash'],['fold the clothes','摺衣服','fold'],['clean the bathroom','打掃浴室','bath'],['go shopping for food','買菜','shop'],['look after the children','照顧小孩','kid'],['change a diaper','換尿布','diaper'],['fix things','修理東西','fix'],['pay the bills','繳帳單','bill']];
+$('flash').innerHTML=chores.map((c,i)=>`<button data-i="${i}"><svg viewBox="0 0 34 34" aria-hidden="true">${ic[c[2]]}</svg><span>${c[0]}</span><span class="zh">${c[1]}</span></button>`).join('');
+const seen=new Set();
+$('flash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('f');seen.add(b.dataset.i);$('flashN').textContent=`已翻開 ${seen.size} / 12`+(seen.size===12?'　全部完成！':'')});
+
+// ---------- L2 parts ----------
+const PART={1:['Introduction 開頭','用「How would you feel if…」的問題吸引讀者，再說出主題（節日是什麼、何時、為什麼辦）。'],2:['Supporting details 支持細節','主題句先列出三種態度，再用 Nikos、Dimos 的具體行為當例子。'],3:['More supporting details 更多細節','換一個角度：年輕一代和父母不同，用對比讓文章更完整。'],4:['Conclusion 結論','說出節日帶來的道理（unless 句），用 In brief 收尾，回應開頭的問題。']};
+let cur=null;
+$('txt').addEventListener('click',e=>{const p=e.target.closest('p');if(!p)return;document.querySelectorAll('#txt p').forEach(x=>x.style.borderColor='');p.style.borderColor='var(--sun)';cur=p.dataset.p;
+  $('role').innerHTML='你選了第 '+'①②③④'[cur-1]+' 段。它是哪一段？';document.querySelectorAll('#guess button').forEach(b=>b.className='')});
+$('guess').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const ok=b.dataset.g===cur;b.className=ok?'ok':'no';
+  if(ok){const p=PART[cur];$('role').innerHTML=`<b>${p[0]}</b><br>${p[1]}`;document.querySelector(`#txt p[data-p="${cur}"]`).style.background=`var(--p${cur})`}});
+$('showAll').addEventListener('click',()=>{$('txt').classList.toggle('show')});
+
+// ---------- L3 order ----------
+const ORD=['In my family, people have different attitudes about chores: my dad feels proud, my brother feels lazy, and I feel tired.','My dad is proud of his cooking. He makes dinner every night and asks us to taste it.','My brother, however, feels lazy. He only takes out the garbage when Mum asks him three times.','As for me, I feel tired because I do the dishes and fold the clothes after school.'];
+let step=0;
+function ordInit(){step=0;const s=ORD.map((t,i)=>[t,i]).sort(()=>Math.random()-.5);$('ord').innerHTML=s.map(x=>`<button data-i="${x[1]}">${esc(x[0])}</button>`).join('');$('ordM').textContent='先點主題句，再依序點出三個例子。'}
+$('ord').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;
+  if(+b.dataset.i===step){b.classList.add('ok');b.textContent=(step+1)+'. '+b.textContent;step++;if(step===4)$('ordM').textContent='完成！主題句裡的 proud → lazy → tired，後面就照這個順序展開。'}
+  else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),350)}});
+$('ordR').addEventListener('click',ordInit);ordInit();
+
+// ---------- L4 toolbox ----------
+const TOOLS=[
+ ['How would you feel if … were …?','開頭','How would you feel if you were asked to …?','How would you feel if you had to cook for your family every day?'],
+ ['… is known as …','開頭','… is known as “…”.','In my home, Sunday is known as “Dad’s Kitchen Day”.'],
+ ['… have different attitudes: some …, others …, and …','第 2 段主題句','People in my family have different attitudes about chores: some …, others …, and ….','People in my family have different attitudes about chores: some feel tired, others feel proud, and my sister feels it is unfair.'],
+ ['spend time V-ing','第 2 段','… spend(s) … hours V-ing ….','My mum spends two hours cooking every evening.'],
+ ['While …, …','第 2、3 段（對比）','While …, ….','While my dad watches TV, my mum folds the clothes.'],
+ ['be willing / reluctant to V','第 2、3 段','… is willing / reluctant to ….','My brother is reluctant to clean the bathroom.'],
+ ['The fact that … doesn’t mean …','第 3 段（轉折）','The fact that … doesn’t mean ….','The fact that my dad earns money doesn’t mean he can’t do housework.'],
+ ['… unless …','結論','You can’t … unless you ….','You can’t really understand your parents’ work unless you try it yourself.']];
+const picked=new Set(JSON.parse(LS.get('chores-tools')||'[]'));
+function drawTools(){$('tools').innerHTML=TOOLS.map((t,i)=>`<div class="tool"><span class="use">用在：${t[1]}</span><h4>${esc(t[0])}</h4><p>${esc(t[2])}</p><p class="ex">${esc(t[3])}</p><button data-i="${i}">${picked.has(i)?'✓ 已放進寫作工作室':'＋ 放進寫作工作室'}</button></div>`).join('')}
+$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);LS.set('chores-tools',JSON.stringify([...picked]));drawTools()});
+drawTools();
+const UQ=[['You can’t understand a job ___ you try it.','unless','unless','if'],['Unless it ___ tomorrow, we will clean the yard.','rains','rains','will rain'],['My mum spends an hour ___ every night.','cooking','cooking','to cook'],['The fact ___ he is busy doesn’t mean he can’t help.','that','that','which'],['My brother is reluctant ___ the dishes.','to do','to do','doing']];
+$('un').innerHTML=UQ.map(q=>`<div data-a="${esc(q[1])}"><span>${esc(q[0])}</span><span class="chips" style="flex:none"><button>${esc(q[2])}</button><button>${esc(q[3])}</button></span></div>`).join('');
+$('un').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('[data-a]');b.className=b.textContent===r.dataset.a?'ok':'no'});
+
+// ---------- MODELS ----------
+const M=[
+ {k:'A',name:'家庭紀實 Personal story',title:'Swap Day at Our House',by:'Model A · 照課文版型寫自己家的故事',
+  parts:['開頭用問題吸引讀者，介紹「交換日」是什麼、為什麼辦。','主題句列出三種態度，再依序寫爸爸、哥哥、自己。','轉折：不是每件事都順利，寫出困難與媽媽的反應。','說出學到的道理，並寫家裡之後的改變。'],
+  p:['<u data-t="How would you feel if…：用假設問題開頭，吸引讀者。">How would you feel if you had to do your mum’s job for one day?</u> Last Sunday, my family tried a “Swap Day”. It was our own small version of Gynaikratia, the Greek festival when men do the housework. We wanted to thank my mum for her hard work.',
+     '<u data-t="一句分三路：主題句先列出三種態度，後面依序展開。">My family had different attitudes about the day: my dad felt nervous, my brother appeared relaxed, and I was excited.</u> Dad started the day by putting on Mum’s apron. He cooked breakfast <u data-t="while：同時發生的對比。">while Mum read the newspaper on the sofa</u>. My brother calmly took out the garbage and folded the clothes. As for me, I swept the floor and <u data-t="spend time V-ing：花時間做某事。">spent an hour cleaning the bathroom</u>.',
+     'However, not everything went well. Dad burned the eggs, and my brother <u data-t="be reluctant to V：不情願做某事。">was reluctant to wash the dishes</u>. Mum giggled as she watched us run around the kitchen. By the evening, all three of us were exhausted, but Mum looked relaxed for the first time in weeks.',
+     'Swap Day was amusing, but it taught us a valuable lesson: <u data-t="unless = if…not：結論常用的道理句。">we can’t fully understand a person’s job unless we try it ourselves</u>. Now we share the chores every weekend, and Mum finally has time to meet her friends.']},
+ {k:'B',name:'班級調查 Survey report',title:'Who Does the Chores in Our Class?',by:'Model B · 用調查數據寫報告（數字為示範用範例）',
+  parts:['開頭說明為什麼調查、怎麼調查。','主題句列出三個發現，再用數字依序說明。','換角度：比較爸媽和同學兩代的差別。','總結發現，提出一個具體建議。'],
+  p:['Is housework still “women’s work”? After reading about Gynaikratia, our class wanted to find out. <u data-t="說明方法：幾個人、問什麼。">We asked 30 students in Grade 10 who usually does seven common chores at home.</u>',
+     '<u data-t="一句分三路：三個發現。">The survey showed three main results: mothers do most of the cooking, fathers usually fix things, and many chores are now shared.</u> First, 19 students said their mothers cook almost every meal. Second, 21 students said their fathers fix things or pay the bills. Third, in 12 homes, washing the dishes and taking out the garbage are done by everyone.',
+     '<u data-t="比較兩代：Completely different from…">Completely different from their parents, most students are willing to help.</u> 24 students do at least one chore every day. <u data-t="The fact that … doesn’t mean …：轉折句。">The fact that they help, however, doesn’t mean the work is equal.</u> Girls in our class spend about twice as much time on chores as boys.',
+     'In brief, chores in our class are more shared than in the past, but they are not yet equal. We suggest that every family make a chore chart, so that no one carries the work alone.']},
+ {k:'C',name:'看法文章 Opinion',title:'Should Every Student Learn to Do Housework?',by:'Model C · 表達看法：正方理由＋反方回應',
+  parts:['開頭點出問題，清楚說出自己的立場。','主題句列出兩個理由，依序用例子支持。','提出反方說法，再回應它。','重申立場，呼籲讀者行動。'],
+  p:['Many students say they are too busy to help at home. <u data-t="清楚表達立場。">In my opinion, every student should learn to do housework.</u>',
+     '<u data-t="主題句列出兩個理由。">There are two main reasons: housework is a basic life skill, and it makes families fairer.</u> First, students will one day live on their own. Cooking, washing clothes and paying bills are skills that everyone needs. Second, <u data-t="引用數據，並說出來源。">UN Women reports that women around the world spend about 2.5 times as many hours on unpaid care work as men.</u> If boys and girls both learn housework, this gap can become smaller.',
+     '<u data-t="提出反方說法。">Some people believe that students should spend their time studying instead.</u> <u data-t="回應反方：I see their point, but…">I see their point, but</u> doing one chore takes only fifteen minutes a day. Moreover, students who help at home often learn to plan their time better.',
+     'To sum up, housework is not only “women’s work” or “Mum’s job”. <u data-t="unless 句收尾，呼應課文。">Things at home will never be fair unless everyone shares the load.</u> Let’s start with one chore tonight.']}];
+let mi=0;
+$('mt').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${m.k} · ${m.name}</button>`).join('');
+const LAB=['1 Introduction','2 Supporting details','3 More details','4 Conclusion'];
+function drawM(){const m=M[mi];$('art').innerHTML=`<h3>${m.title}</h3><p class="by" style="border:0;background:none;padding:0">${m.by}</p>`+m.p.map((t,i)=>`<p data-p="${i+1}">${t}</p>`).join('');
+  $('parts').innerHTML=m.parts.map((t,i)=>`<p><span class="lab" style="color:var(--k${i+1})">${LAB[i]}</span><br>${t}</p>`).join('');$('tip').textContent='點文章中虛線底的字。';$('useM').dataset.i=mi}
+$('mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;document.querySelectorAll('#mt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawM()});
+$('art').addEventListener('click',e=>{const u=e.target.closest('u');if(u)$('tip').innerHTML=`<b>${u.textContent}</b><br>${u.dataset.t}`});
+$('plain').addEventListener('click',()=>$('art').classList.toggle('plain'));
+$('useM').addEventListener('click',()=>{sk=mi;LS.set('chores-type',sk)});
+drawM();
+
+// ---------- STUDIO ----------
+const G=[
+ [['How would you feel if …?','Last weekend, my family …','We wanted to …'],['Our family had different attitudes: …','… started the day by …','While …, …','As for me, …'],['However, not everything went well.','… was reluctant to …','… giggled as …'],['… was amusing, but it taught us a lesson:','We can’t … unless …','Now we …']],
+ [['Is housework still “women’s work”?','We asked … students …'],['The survey showed three main results: …','First, …','Second, …','Third, …'],['Completely different from their parents, …','The fact that … doesn’t mean …'],['In brief, …','We suggest that …']],
+ [['Many people say …','In my opinion, …'],['There are two main reasons: … and ….','First, …','Second, …','For example, …'],['Some people believe that …','I see their point, but …','Moreover, …'],['To sum up, …','… unless …','Let’s …']]];
+const Q=[['開頭','用問題或情境吸引讀者，說出主題。'],['支持細節','主題句列出重點，再依序舉例。'],['更多細節','換角度：轉折、對比或反方說法。'],['結論','說出道理，回應開頭，可加建議。']];
+let sk=+(LS.get('chores-type')||0);
+const sv=()=>'chores-art-'+sk;
+function data(){try{return JSON.parse(LS.get(sv())||'{}')}catch(e){return {}}}
+function renderStudio(){
+  $('st').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===sk}" data-i="${i}">版型 ${m.k} · ${m.name}</button>`).join('');
+  const d=data();$('ti').value=d.t||'';
+  $('slots').innerHTML=Q.map((q,i)=>`<div class="slot" style="background:var(--p${i+1})"><label for="s${i}" style="color:var(--k${i+1})">${i+1} ${q[0]}</label><p class="q">${q[1]}</p><div class="st">${G[sk][i].map(s=>`<button data-s="${i}">${esc(s)}</button>`).join('')}</div><textarea id="s${i}" data-i="${i}" placeholder="Write paragraph ${i+1} here…">${esc((d.p||[])[i]||'')}</textarea></div>`).join('');
+  const my=[...picked].map(i=>TOOLS[i][0]);$('mytools').innerHTML=my.length?'你放進來的句型：'+my.map(esc).join('　·　'):'到 <a href="#lesson-4">L4 句型工具箱</a> 挑句型，會顯示在這裡。';
+  preview()}
+function save(){const d={t:$('ti').value,p:[0,1,2,3].map(i=>$('s'+i).value)};LS.set(sv(),JSON.stringify(d));return d}
+function preview(){const d=save();const ps=d.p.filter(x=>x.trim());
+  $('pv').innerHTML=`<h3>${esc(d.t||'Your title')}</h3>`+(ps.length?d.p.map((t,i)=>t.trim()?`<p data-p="${i+1}">${esc(t)}</p>`:'').join(''):'<p style="border:0;color:var(--mute)">你的文章會出現在這裡。</p>');
+  const n=(d.p.join(' ').match(/[A-Za-z’'-]+/g)||[]).length;$('wn').textContent=n;const s=$('ws');
+  if(n<150){s.textContent=`還差 ${150-n} 字`;s.style.background='var(--soft)';s.style.color='var(--mute)'}else if(n<=250){s.textContent='字數符合 150–250';s.style.background='var(--ok)';s.style.color='#fff'}else{s.textContent=`超過 ${n-250} 字`;s.style.background='var(--b)';s.style.color='#fff'}}
+$('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sk=+b.dataset.i;LS.set('chores-type',sk);renderStudio()});
+$('slots').addEventListener('input',preview);$('ti').addEventListener('input',preview);
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const ta=$('s'+b.dataset.s);const t=b.textContent,k=t.indexOf('…'),add=k>0?t.slice(0,k).trimEnd():t.replace(/…/g,'___');ta.value=(ta.value.trim()?ta.value.trimEnd()+' ':'')+add+(k>0?' ':' ');ta.focus();preview()});
+$('cp').addEventListener('click',()=>{const d=save();const txt=(d.t?d.t+'\n\n':'')+d.p.filter(x=>x.trim()).join('\n\n');navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='已複製';setTimeout(()=>$('cp').textContent='複製全文',1500)}).catch(()=>{})});
+let armed=false;$('clr').addEventListener('click',()=>{if(!armed){armed=true;$('clr').textContent='再按一次確定清空';setTimeout(()=>{armed=false;$('clr').textContent='清空重寫'},3000);return}armed=false;$('clr').textContent='清空重寫';LS.set(sv(),'{}');renderStudio()});
+renderStudio();
+route();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--aT);font-size:13px}}</style>
+</body>
+</html>
