@@ -317,7 +317,7 @@ ul.can{margin:0;padding-left:1.2em}ul.can li{margin-bottom:4px}
 .slot .st button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13.5px;padding:3px 10px;min-height:34px;border-radius:999px}
 textarea{width:100%;min-height:110px;font:16px/1.6 "Noto Sans","Segoe UI",Arial,"Noto Sans TC",system-ui;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px;min-height:44px}
-.prev{position:sticky;top:70px}
+.prev{position:static}
 .prev .article{min-height:300px}
 .wc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 .wc b{font:700 24px "Fredoka"}
@@ -325,10 +325,50 @@ input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;bord
 .check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
 .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--a)}
 .mytools{font-size:14px;color:var(--mute)}
+.guide{background:var(--card);border:2px solid var(--a);border-radius:18px;padding:14px 18px;margin-bottom:18px}
+.guide summary{font:700 19px "Fredoka","Noto Sans TC";cursor:pointer;color:var(--aT);min-height:32px}
+.gsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+@media(max-width:800px){.gsteps{grid-template-columns:minmax(0,1fr)}}
+.gsteps div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.gsteps b{display:block;font:700 15px "Fredoka","Noto Sans TC";color:var(--bT)}
+.oops{font-size:14.5px;margin:0;padding-left:1.2em}.oops li{margin-bottom:3px}
+.oops s{color:var(--bT)}.oops em{font-style:normal;color:var(--ok);font-weight:700}
+.stuck{background:var(--card);color:var(--aT);border:1px dashed var(--aT);font-size:13.5px;padding:3px 12px;min-height:34px;border-radius:999px;margin-bottom:8px}
+.hint{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-bottom:8px;display:none}
+.hint.on{display:block}.hint ul{margin:4px 0;padding-left:1.2em}.hint .ex{color:var(--mute);font-style:italic}
+.ai .sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:600px){.ai .sc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ai .sc div{background:var(--soft);border-radius:12px;padding:8px 10px;text-align:center;font-size:13.5px}
+.ai .sc b{display:block;font:700 26px "Fredoka";color:var(--aT)}
+.ai .tot{font:700 22px "Fredoka","Noto Sans TC";text-align:center;margin:6px 0}
+.ai ul{font-size:14.5px;padding-left:1.2em;margin:6px 0}.ai li{margin-bottom:4px}
+.ai .good{color:var(--ok)}.ai .fix{color:var(--bT)}
+.small{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+.sub .f{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.7fr);gap:8px;margin:8px 0}
+.sub input{width:100%;font:16px "Noto Sans","Noto Sans TC",system-ui;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.sub .stt{font-size:14.5px;margin:8px 0 0}
+.box+.box{margin-top:12px}
 </style>
 <section class="view" id="v-studio">
-<div class="lh"><div class="wrap"><span class="k">Lesson 6 · 寫作工作室</span><h2>Write Your Article</h2><p>選一個版型，照四格寫；點句型提示可以直接插入開頭。右邊即時看到完整文章與字數（目標 150–250 字）。</p></div></div>
+<div class="lh"><div class="wrap"><span class="k">Lesson 6 · 寫作工作室</span><h2>Write Your Article</h2><p>跟著寫作小幫手一步步寫：選版型、照四格寫、AI 評分修改，最後一鍵繳交給老師（目標 150–250 字）。</p></div></div>
 <div class="sec"><div class="wrap">
+  <details class="guide" open><summary>寫作小幫手 Writing Helper</summary>
+    <div class="gsteps">
+      <div><b>1 選版型</b>看 L5 範文，選最接近你想寫的一篇，在下方點同一個版型。</div>
+      <div><b>2 先列大綱</b>每一段先想一句重點（講義第 4 頁的大綱表）。</div>
+      <div><b>3 一段一段寫</b>點句型提示插入開頭；想不出來就按「卡住了？」。</div>
+      <div><b>4 檢查與評分</b>勾檢查清單，按「AI 評分」，照建議修改後再評一次。</div>
+      <div><b>5 儲存繳交</b>填姓名、班級、座號，按「一鍵儲存並繳交」。</div>
+    </div>
+    <b style="font-size:15px">常見錯誤 Common mistakes</b>
+    <ul class="oops">
+      <li>unless 後面不加否定：<s>unless you don’t try</s> → <em>unless you try</em></li>
+      <li>spend time 後面接 V-ing：<s>spends an hour to cook</s> → <em>spends an hour cooking</em></li>
+      <li>第三人稱單數加 s：<s>My mum cook dinner.</s> → <em>My mum cooks dinner.</em></li>
+      <li>寫已經發生的事用過去式：<s>Last Sunday, Dad cook breakfast.</s> → <em>Dad cooked breakfast.</em></li>
+      <li>句首和 I 要大寫，句尾要有標點。</li>
+    </ul>
+  </details>
   <div class="tabs" id="st"></div>
   <div class="studio">
     <div>
@@ -347,8 +387,18 @@ input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;bord
         <label><input type="checkbox"> 至少用了 3 個句型工具箱的句型</label>
         <label><input type="checkbox"> 檢查拼字、大小寫、標點</label>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cp">複製全文</button><button class="btn alt" id="clr">清空重寫</button></div>
-      <p style="font-size:13.5px;color:var(--mute);margin:8px 0 0">文字只存在這台裝置的瀏覽器，交作業前請複製到 Google Classroom。</p>
+      <div class="box ai"><h3>AI 評分系統</h3>
+        <p class="small">依本單元評分規準（版型、內容、句型、拼字標點）自動分析文章，各 1–4 分，滿分 16 分。分析只在這台裝置進行，僅供修改參考，最後成績以老師評分為準。</p>
+        <button class="btn" id="score" style="margin-top:8px">開始評分</button>
+        <div id="res" aria-live="polite"></div>
+      </div>
+      <div class="box sub"><h3>一鍵儲存並繳交</h3>
+        <div class="f"><input id="nm" placeholder="姓名 Name" aria-label="姓名"><input id="cl" placeholder="班級 Class" aria-label="班級"><input id="no" placeholder="座號 No." aria-label="座號"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="go2">一鍵儲存並繳交</button><button class="btn alt" id="cp">複製全文</button><button class="btn alt" id="clr">清空重寫</button></div>
+        <p class="stt" id="stt"></p>
+        <p class="small">按下後會：① 儲存在這台裝置；② 下載一份文字檔備份；③ 開啟電子郵件，收件人 misteryun25@tshcmc.edu.vn，標題和內文已填好，按「傳送」就完成繳交。</p>
+      </div>
+
     </div>
   </div>
 </div></div>
@@ -469,6 +519,7 @@ const M=[
      '<u data-t="主題句列出兩個理由。">There are two main reasons: housework is a basic life skill, and it makes families fairer.</u> First, students will one day live on their own. Cooking, washing clothes and paying bills are skills that everyone needs. Second, <u data-t="引用數據，並說出來源。">UN Women reports that women around the world spend about 2.5 times as many hours on unpaid care work as men.</u> If boys and girls both learn housework, this gap can become smaller.',
      '<u data-t="提出反方說法。">Some people believe that students should spend their time studying instead.</u> <u data-t="回應反方：I see their point, but…">I see their point, but</u> doing one chore takes only fifteen minutes a day. Moreover, students who help at home often learn to plan their time better.',
      'To sum up, housework is not only “women’s work” or “Mum’s job”. <u data-t="unless 句收尾，呼應課文。">Things at home will never be fair unless everyone shares the load.</u> Let’s start with one chore tonight.']}];
+M.forEach(m=>m.plain=m.p.map(t=>{const d=document.createElement('div');d.innerHTML=t;const x=d.textContent;const k=x.search(/[.!?]\s/);return k>0?x.slice(0,k+1):x}));
 let mi=0;
 $('mt').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${m.k} · ${m.name}</button>`).join('');
 const LAB=['1 Introduction','2 Supporting details','3 More details','4 Conclusion'];
@@ -485,6 +536,11 @@ const G=[
  [['How would you feel if …?','Last weekend, my family …','We wanted to …'],['Our family had different attitudes: …','… started the day by …','While …, …','As for me, …'],['However, not everything went well.','… was reluctant to …','… giggled as …'],['… was amusing, but it taught us a lesson:','We can’t … unless …','Now we …']],
  [['Is housework still “women’s work”?','We asked … students …'],['The survey showed three main results: …','First, …','Second, …','Third, …'],['Completely different from their parents, …','The fact that … doesn’t mean …'],['In brief, …','We suggest that …']],
  [['Many people say …','In my opinion, …'],['There are two main reasons: … and ….','First, …','Second, …','For example, …'],['Some people believe that …','I see their point, but …','Moreover, …'],['To sum up, …','… unless …','Let’s …']]];
+const HQ=[
+ ['你要寫的是哪一件事、哪一份調查，或哪一個看法？','可以用一個問題開頭嗎？例如 How would you feel if …?','為什麼這件事值得寫？（例如：想感謝媽媽、想了解同學）'],
+ ['主題句先列出 2–3 個重點（三個人、三個發現或兩個理由）。','每個重點各寫 1–2 句例子：誰？做了什麼？花多少時間？','可用：First, … Second, … As for me, …'],
+ ['有什麼不順利、不一樣，或有人反對？','用 However / While / The fact that … doesn’t mean … 轉個方向。','加一個具體細節（例如：爸爸把蛋煎焦了）。'],
+ ['你學到了什麼？可用 You can’t … unless …','之後你或家人會怎麼做？','回到開頭的問題，讓文章前後呼應。']];
 const Q=[['開頭','用問題或情境吸引讀者，說出主題。'],['支持細節','主題句列出重點，再依序舉例。'],['更多細節','換角度：轉折、對比或反方說法。'],['結論','說出道理，回應開頭，可加建議。']];
 let sk=+(LS.get('chores-type')||0);
 const sv=()=>'chores-art-'+sk;
@@ -492,7 +548,7 @@ function data(){try{return JSON.parse(LS.get(sv())||'{}')}catch(e){return {}}}
 function renderStudio(){
   $('st').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===sk}" data-i="${i}">版型 ${m.k} · ${m.name}</button>`).join('');
   const d=data();$('ti').value=d.t||'';
-  $('slots').innerHTML=Q.map((q,i)=>`<div class="slot" style="background:var(--p${i+1})"><label for="s${i}" style="color:var(--k${i+1})">${i+1} ${q[0]}</label><p class="q">${q[1]}</p><div class="st">${G[sk][i].map(s=>`<button data-s="${i}">${esc(s)}</button>`).join('')}</div><textarea id="s${i}" data-i="${i}" placeholder="Write paragraph ${i+1} here…">${esc((d.p||[])[i]||'')}</textarea></div>`).join('');
+  $('slots').innerHTML=Q.map((q,i)=>`<div class="slot" style="background:var(--p${i+1})"><label for="s${i}" style="color:var(--k${i+1})">${i+1} ${q[0]}</label><p class="q">${q[1]}</p><div class="st">${G[sk][i].map(s=>`<button data-s="${i}">${esc(s)}</button>`).join('')}</div><button class="stuck" data-h="${i}">卡住了？看提示</button><div class="hint" id="h${i}"><b>想一想：</b><ul>${HQ[i].map(x=>`<li>${x}</li>`).join('')}</ul><span class="ex">範例：${esc(M[sk].plain[i])}</span></div><textarea id="s${i}" data-i="${i}" placeholder="Write paragraph ${i+1} here…">${esc((d.p||[])[i]||'')}</textarea></div>`).join('');
   const my=[...picked].map(i=>TOOLS[i][0]);$('mytools').innerHTML=my.length?'你放進來的句型：'+my.map(esc).join('　·　'):'到 <a href="#lesson-4">L4 句型工具箱</a> 挑句型，會顯示在這裡。';
   preview()}
 function save(){const d={t:$('ti').value,p:[0,1,2,3].map(i=>$('s'+i).value)};LS.set(sv(),JSON.stringify(d));return d}
@@ -501,9 +557,74 @@ function preview(){const d=save();const ps=d.p.filter(x=>x.trim());
   const n=(d.p.join(' ').match(/[A-Za-z’'-]+/g)||[]).length;$('wn').textContent=n;const s=$('ws');
   if(n<150){s.textContent=`還差 ${150-n} 字`;s.style.background='var(--soft)';s.style.color='var(--mute)'}else if(n<=250){s.textContent='字數符合 150–250';s.style.background='var(--ok)';s.style.color='#fff'}else{s.textContent=`超過 ${n-250} 字`;s.style.background='var(--b)';s.style.color='#fff'}}
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sk=+b.dataset.i;LS.set('chores-type',sk);renderStudio()});
-$('slots').addEventListener('input',preview);$('ti').addEventListener('input',preview);
+$('slots').addEventListener('input',preview);
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;$('h'+b.dataset.h).classList.toggle('on')});
+// ---------- AI scoring ----------
+const CH=['cook','meal','dish','sweep','floor','garbage','rubbish','laundry','wash','fold','clothes','clean','bathroom','shopping','groceries','children','baby','diaper','bills','housework','chore','apron','iron','vacuum','tidy','bed','dinner','breakfast','lunch','kitchen'];
+const TP=[['How would you feel if …',/how would you feel if/],['… is known as …',/\bknown as\b/],['different attitudes',/different attitudes/],['spend time V-ing',/\bspen(d|ds|t|ding)\b[^.?!]{0,40}?\b[a-z]+ing\b/],['While …, …',/\bwhile\b/],['willing / reluctant to',/\b(willing|reluctant) to\b/],['The fact that …',/the fact that/],['… unless …',/\bunless\b/]];
+const LK=/\b(first|second|third|however|moreover|also|as for|in brief|to sum up|for example|then|finally|meanwhile|because)\b/g;
+function grade(d){
+  const P=d.p.map(x=>x.trim()),all=P.join(' '),low=all.toLowerCase(),W=(all.match(/[A-Za-z’'-]+/g)||[]),n=W.length,good=[],fix=[];
+  const wc=x=>(x.match(/[A-Za-z’'-]+/g)||[]).length;
+  const chk=(ok,g,f)=>{(ok?good:fix).push(ok?g:f);return ok?1:0};
+  // A organization
+  let o=0;const s2=(P[1].split(/(?<=[.!?])\s/)[0]||'');
+  o+=chk(P.every(x=>wc(x)>=15),'四段都寫完了。','有段落少於 15 字，四段都要寫完整。');
+  o+=chk(/\?/.test(P[0]),'開頭用了問題吸引讀者。','開頭試著用一個問題吸引讀者（How would you feel if …?）。');
+  o+=chk(/:/.test(s2)||(/,/.test(s2)&&/\band\b/i.test(s2)),'第 2 段的主題句有列出重點。','第 2 段第一句要先列出重點，例如：…: A, B, and C.');
+  o+=chk(/\b(however|but|while|although|different|the fact that|on the other hand|some people|not everything)\b/i.test(P[2]),'第 3 段有轉折或對比。','第 3 段加一個轉折詞（However / While / The fact that）。');
+  o+=chk(/\b(lesson|unless|in brief|to sum up|in conclusion|learn|learned|learnt|now we|now i|from now on|let’s|let's)\b/i.test(P[3]),'結論有說出學到的道理。','結論要寫出學到的道理或之後的改變。');
+  const A=o>=5?4:o>=4?3:o>=2?2:1;
+  // B content
+  let c=0;const cw=new Set(CH.filter(w=>low.includes(w)));
+  c+=chk(cw.size>=5,`用了 ${cw.size} 個家事相關字。`,`家事字只用了 ${cw.size} 個，至少用 5 個（講義第 1 頁）。`);
+  c+=chk(/\b(mum|mom|mother|dad|father|brother|sister|grandma|grandpa|grandmother|grandfather|aunt|uncle|students|classmates|parents|family)\b/i.test(all),'有寫到具體的人。','寫出具體的人（例如 my dad、my sister）。');
+  c+=chk(/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|hour|hours|minutes|every)\b/i.test(all),'有數字或時間等具體細節。','加入數字或時間細節（例如 two hours、every weekend）。');
+  c+=chk(/\b(because|in my opinion|i think|i believe|that is why|so)\b/i.test(all),'有說明自己的看法或理由。','用 because / I think 說明你的看法和理由。');
+  const B=c>=4?4:c>=3?3:c>=2?2:1;
+  // C language
+  const used=TP.filter(t=>t[1].test(low)).map(t=>t[0]),lk=new Set(low.match(LK)||[]);
+  const C=used.length>=4?4:used.length>=3?3:used.length>=2?2:1;
+  (used.length?good:fix).push(used.length?`用了 ${used.length} 個工具箱句型：${used.join('、')}。`:'還沒用到句型工具箱的句型。');
+  if(used.length<4)fix.push(`再多用 ${4-used.length} 個句型工具箱的句型就能拿到 4 分（L4）。`);
+  if(lk.size<3)fix.push('多用連接詞（First, However, Moreover, As for …）讓文章更通順。');else good.push(`用了 ${lk.size} 種連接詞。`);
+  // D mechanics
+  const err=[];
+  P.forEach((p,i)=>{if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(x=>{if(/^[a-z]/.test(x))err.push(`第 ${i+1} 段有句子開頭沒有大寫：「${x.slice(0,24)}…」`)});if(!/[.!?”"]$/.test(p))err.push(`第 ${i+1} 段最後沒有標點符號。`)});
+  if(/(^|[\s,])i(\s|’|')/.test(all))err.push('「I」要大寫。');
+  if(/\bunless\b[^.,;!?]{0,30}\b(not|don’t|don't|dont|doesn’t|doesn't|doesnt|didn’t|didn't|didnt|never)\b/i.test(all))err.push('unless 後面不要再加否定（unless you try，不是 unless you don’t try）。');
+  if(/\bspen(d|ds|t)\b[^.?!]{0,30}\bto [a-z]+/i.test(all))err.push('spend time 後面接 V-ing（spend an hour cooking）。');
+  const rep2=low.match(/\b(\w+)\s+\1\b/);if(rep2)err.push(`有重複的字：「${rep2[0]}」。`);
+  if(n<150||n>250)err.push(`字數 ${n}，目標是 150–250 字。`);
+  const D=err.length===0?4:err.length<=2?3:err.length<=4?2:1;
+  if(!err.length)good.push('沒有找到拼字標點的常見錯誤。');
+  return {A,B,C,D,good,fix,err:err.slice(0,6),n};
+}
+$('score').addEventListener('click',()=>{const d=save();const r=grade(d);const T=r.A+r.B+r.C+r.D;
+  const lv=T>=14?'優秀 Excellent':T>=11?'良好 Good':T>=8?'加油 Developing':'起步 Beginning';
+  $('res').innerHTML=`<div class="sc"><div><b>${r.A}</b>版型 Organization</div><div><b>${r.B}</b>內容 Content</div><div><b>${r.C}</b>句型 Language</div><div><b>${r.D}</b>拼字標點 Mechanics</div></div><p class="tot">${T} / 16　${lv}</p>`+
+   (r.good.length?`<b class="good">做得好</b><ul>${r.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+   ((r.fix.length||r.err.length)?`<b class="fix">可以再加強</b><ul>${r.fix.concat(r.err).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+   '<p class="small">改完再按一次「開始評分」看看分數有沒有進步。</p>';
+  LS.set(sv()+'-score',JSON.stringify({T,A:r.A,B:r.B,C:r.C,D:r.D}))});
+// ---------- submit ----------
+['nm','cl','no'].forEach(k=>{$(k).value=LS.get('chores-'+k)||'';$(k).addEventListener('input',()=>LS.set('chores-'+k,$(k).value))});
+const TEACHER='misteryun25@tshcmc.edu.vn';
+function fullText(d){return (d.t?d.t+'\n\n':'')+d.p.filter(x=>x.trim()).join('\n\n')}
+$('go2').addEventListener('click',()=>{const d=save();const nm=$('nm').value.trim(),cl=$('cl').value.trim(),no=$('no').value.trim();
+  if(!nm||!cl){$('stt').innerHTML='<b style="color:var(--bT)">請先填寫姓名和班級。</b>';$(nm?'cl':'nm').focus();return}
+  if(!d.p.some(x=>x.trim())){$('stt').innerHTML='<b style="color:var(--bT)">文章還是空的喔。</b>';return}
+  const r=grade(d),T=r.A+r.B+r.C+r.D,when=new Date().toLocaleString('zh-TW');
+  const body=`姓名 Name：${nm}\n班級 Class：${cl}\n座號 No.：${no}\n版型 Type：${M[sk].k} · ${M[sk].name}\n字數 Words：${r.n}\nAI 評分（參考）：${T}/16（版型 ${r.A}、內容 ${r.B}、句型 ${r.C}、拼字標點 ${r.D}）\n繳交時間：${when}\n\n----------\n\n${fullText(d)}\n`;
+  const subj=`[寫作繳交] ${cl} ${no} ${nm} - ${d.t||'Who Does the Chores?'}`;
+  LS.set(sv()+'-sent',when);
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=`${cl}_${no}_${nm}_寫作.txt`.replace(/[\\/:*?"<>|]/g,'');document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  $('stt').innerHTML=`已儲存（${esc(when)}），正在開啟電子郵件…<br>如果沒有跳出郵件，請按「複製全文」，再寄到 <b>${TEACHER}</b>。`;
+  location.href=`mailto:${TEACHER}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+});
+{const w=LS.get(sv()+'-sent');if(w)$('stt').textContent='上次繳交：'+w}$('ti').addEventListener('input',preview);
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const ta=$('s'+b.dataset.s);const t=b.textContent,k=t.indexOf('…'),add=k>0?t.slice(0,k).trimEnd():t.replace(/…/g,'___');ta.value=(ta.value.trim()?ta.value.trimEnd()+' ':'')+add+(k>0?' ':' ');ta.focus();preview()});
-$('cp').addEventListener('click',()=>{const d=save();const txt=(d.t?d.t+'\n\n':'')+d.p.filter(x=>x.trim()).join('\n\n');navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='已複製';setTimeout(()=>$('cp').textContent='複製全文',1500)}).catch(()=>{})});
+$('cp').addEventListener('click',()=>{const d=save();const txt=`${$('nm').value} ${$('cl').value} ${$('no').value}\n寄給 ${TEACHER}\n\n`+fullText(d);navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='已複製';setTimeout(()=>$('cp').textContent='複製全文',1500)}).catch(()=>{})});
 let armed=false;$('clr').addEventListener('click',()=>{if(!armed){armed=true;$('clr').textContent='再按一次確定清空';setTimeout(()=>{armed=false;$('clr').textContent='清空重寫'},3000);return}armed=false;$('clr').textContent='清空重寫';LS.set(sv(),'{}');renderStudio()});
 renderStudio();
 route();
