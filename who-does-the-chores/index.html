@@ -37,7 +37,7 @@ nav a.on{background:var(--sun);color:#2a1d00;font-weight:700}
 </style>
 <div class="top"><div class="wrap"><b>Who Does the Chores?</b><span>高中英文寫作 · 性別平等系列課程 · 6 lessons</span></div></div>
 <nav aria-label="課程導覽"><div class="scroll" id="nav">
-<a href="../">← 工具箱</a><a href="#home">總覽</a><a href="#lesson-1">L1 想法與單字</a><a href="#lesson-2">L2 讀懂版型</a><a href="#lesson-3">L3 段落寫法</a><a href="#lesson-4">L4 句型工具箱</a><a href="#models">L5 範文</a><a href="#studio">L6 寫作工作室</a><a href="#rubric">評分</a><a href="#resources">資源</a>
+<a href="../">← 工具箱</a><a href="#home">總覽</a><a href="#lesson-1">L1 想法與單字</a><a href="#lesson-2">L2 讀懂版型</a><a href="#lesson-3">L3 段落寫法</a><a href="#lesson-4">L4 句型工具箱</a><a href="#models">L5 範文</a><a href="#studio">L6 寫作工作室</a><a href="#ielts">IELTS 議論文</a><a href="#rubric">評分</a><a href="#resources">資源</a>
 </div></nav>
 
 <!-- ================= HOME ================= -->
@@ -88,6 +88,7 @@ a.card:hover{border-color:var(--a);transform:translateY(-3px)}
     <a class="card" href="#lesson-3"><span class="n">Lesson 3</span><h3>段落寫法</h3><p>主題句先列出三個重點，後面再逐一展開。</p><span class="out">產出：一個支持段落</span></a>
     <a class="card" href="#lesson-4"><span class="n">Lesson 4</span><h3>句型工具箱</h3><p>課文中好用的 8 個句型，每個都能直接套進文章。</p><span class="out">產出：6 個自己的句子</span></a>
     <a class="card" href="#models"><span class="n">Lesson 5</span><h3>範文</h3><p>三篇範文：家庭紀實、班級調查、看法文章，四段顏色標示。</p><span class="out">產出：選好題目與大綱</span></a>
+    <a class="card" href="#ielts"><span class="n">Extension · IELTS</span><h3>雅思議論文 Agree or Disagree</h3><p>雅思寫作 Task 2 第一類題型：立場、理由、例子、四段式結構與範文。</p><span class="out">產出：一篇 250 字以上的議論文</span></a>
     <a class="card" href="#studio"><span class="n">Lesson 6</span><h3>寫作工作室</h3><p>四格大綱、句型提示、即時預覽與字數，寫完直接複製交出。</p><span class="out">產出：完整文章</span></a>
   </div>
 </div></div>
@@ -290,7 +291,7 @@ ul.can{margin:0;padding-left:1.2em}ul.can li{margin-bottom:4px}
 .side .lab{font:700 15px "Fredoka","Noto Sans TC"}
 </style>
 <section class="view" id="v-models">
-<div class="lh"><div class="wrap"><span class="k">Lesson 5 · 範文</span><h2>Three Model Articles</h2><p>三篇範文都用同一個四段版型，只是寫法不同。選一篇最接近你想寫的，照著它的結構寫。點虛線底的字可以看句型。</p></div></div>
+<div class="lh"><div class="wrap"><span class="k">Lesson 5 · 範文</span><h2>Model Articles</h2><p>每篇範文都用同一個四段版型，只是寫法不同。選一篇最接近你想寫的，照著它的結構寫。點虛線底的字可以看句型。</p></div></div>
 <div class="sec"><div class="wrap">
   <div class="tabs" id="mt"></div>
   <div class="model">
@@ -372,6 +373,7 @@ input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;bord
   <div class="tabs" id="st"></div>
   <div class="studio">
     <div>
+      <div id="tmr" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--a);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px"><b style="font-weight:700;font-size:15px">IELTS 40 分鐘計時</b><span id="tclk" style="font:700 26px Fredoka;font-variant-numeric:tabular-nums">40:00</span><button class="btn alt" id="tgo" style="min-height:38px;padding:4px 14px">開始</button><button class="btn alt" id="trs" style="min-height:38px;padding:4px 14px">重設</button></div>
       <input class="t" id="ti" placeholder="Title 文章標題" aria-label="文章標題">
       <div id="slots"></div>
       <p class="mytools" id="mytools"></p>
@@ -401,6 +403,132 @@ input.t{width:100%;font:600 18px "Fredoka","Noto Sans TC";padding:10px 12px;bord
 
     </div>
   </div>
+</div></div>
+</section>
+
+<!-- ================= IELTS ================= -->
+<style>
+.ib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.ib div{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.ib b{display:block;font:700 26px "Fredoka";color:var(--aT)}
+.qf{display:grid;gap:8px}.qf div{border-left:6px solid var(--a);background:var(--card);border-radius:8px;padding:8px 12px;font-size:15.5px}
+.qf small{display:block;color:var(--mute)}
+.prompt{background:var(--a);color:#fff;border-radius:18px;padding:18px 20px;font-size:17px}
+.prompt small{display:block;opacity:.85;margin-top:8px;font-size:15px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps3 div{border-radius:16px;padding:14px;border-top:6px solid var(--sun);background:var(--card);border-left:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line);font-size:15px}
+.steps3 h4{margin:0 0 6px;font:700 17px "Fredoka","Noto Sans TC"}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow div{border-radius:14px;padding:12px;font-size:14.5px}
+.flow b{display:block;font:700 16px "Fredoka","Noto Sans TC"}
+.bs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.bs{grid-template-columns:minmax(0,1fr)}}
+.bs input{width:100%;font:16px "Noto Sans","Noto Sans TC",system-ui;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-bottom:6px}
+.bs h4{margin:0 0 6px}
+.swap{display:flex;flex-wrap:wrap;gap:8px}
+.swap button{background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:6px 14px;font-size:15px}
+.swap button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.crit div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.crit b{display:block;color:var(--aT);font-size:15.5px}
+.pp{display:flex;flex-direction:column;gap:6px}.pp button{text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px}
+.pp button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.pp button.no{border-color:var(--b)}
+.ilist{margin:0;padding-left:1.2em;font-size:15.5px}.ilist li{margin-bottom:6px}
+</style>
+<section class="view" id="v-ielts">
+<div class="lh"><div class="wrap"><span class="k">Extension · IELTS Writing Task 2</span><h2>第一類：議論文 Agree or Disagree Essay</h2><p>把這個單元學到的四段版型用到雅思寫作：清楚表達立場，用理由、解釋和例子支持自己的觀點。</p></div></div>
+<div class="sec"><div class="wrap">
+  <h3>雅思寫作 Task 2 基本資訊</h3>
+  <div class="ib">
+    <div><b>250+</b>最少 250 字，建議 270–280 字<br>At least 250 words</div>
+    <div><b>40 min</b>建議寫作時間 40 分鐘<br>Suggested time</div>
+    <div><b>2 / 3</b>Task 2 佔寫作分數約三分之二<br>Worth twice as much as Task 1</div>
+    <div><b>Formal</b>使用正式的學術語言<br>Formal academic language</div>
+  </div>
+
+  <h3 style="margin-top:26px">常見問題形式 Question types</h3>
+  <div class="qf">
+    <div>Do you agree or disagree?<small>你同意還是不同意？</small></div>
+    <div>To what extent do you agree or disagree?<small>你在多大程度上同意或不同意？</small></div>
+    <div>Is this a positive or negative development?<small>這是正面還是負面的發展？</small></div>
+  </div>
+
+  <h3 style="margin-top:26px">題目範例 Sample question</h3>
+  <div class="prompt">Some people believe that all teenagers should do unpaid work in their free time to help the local community. They believe this would benefit both teenagers and society. Do you agree or disagree?
+    <small>有些人認為所有青少年都應該在課餘時間從事無償勞動，為當地社區做出貢獻。他們認為這對青少年和社會都有好處。你是否同意？</small></div>
+
+  <h3 style="margin-top:26px">解題指南 How to answer</h3>
+  <div class="steps3">
+    <div><h4>1 明確表達立場</h4>選一個立場，從開頭到結論都不改變：<br>完全同意 Agree・完全不同意 Disagree・部分同意 Partly agree<br><span style="color:var(--ok)">✓ I strongly agree that …</span><br><span style="color:var(--bT)">✗ Maybe yes, maybe no.</span></div>
+    <div><h4>2 提供支持理由</h4>每個觀點都要有：<br>• 清楚的理由 Reason<br>• 合理的解釋 Explanation<br>• 具體的例子 Example<br>一段只講一個重點。</div>
+    <div><h4>3 選最容易寫的立場</h4>不要只看個人喜好，選能想到最多理由和例子的那一邊，文章才會內容充實、結構清楚、字數足夠。用下方的腦力激盪工具試試看。</div>
+  </div>
+
+  <h3 style="margin-top:26px">四段式結構 Four-paragraph structure</h3>
+  <div class="flow">
+    <div style="background:var(--p1)"><b style="color:var(--k1)">1 Introduction 引言</b>改寫題目（paraphrase）＋表明立場（thesis statement）</div>
+    <div style="background:var(--p2)"><b style="color:var(--k2)">2 Body Paragraph 1</b>理由一：Topic sentence → Explanation → Example</div>
+    <div style="background:var(--p3)"><b style="color:var(--k3)">3 Body Paragraph 2</b>理由二＋可加一句讓步回應（Admittedly, … However, …）</div>
+    <div style="background:var(--p4)"><b style="color:var(--k4)">4 Conclusion 結論</b>總結理由，再次重申立場</div>
+  </div>
+  <p class="small">和 L2 學的四段版型是同一個骨架：開頭、支持細節、更多細節、結論。</p>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="box">
+      <h3>腦力激盪：選最好寫的立場<small>每邊寫出理由</small></h3>
+      <div class="bs">
+        <div><h4 style="color:var(--ok)">Agree 同意的理由</h4><input class="ag" placeholder="Reason 1"><input class="ag" placeholder="Reason 2"><input class="ag" placeholder="Reason 3"></div>
+        <div><h4 style="color:var(--bT)">Disagree 不同意的理由</h4><input class="dg" placeholder="Reason 1"><input class="dg" placeholder="Reason 2"><input class="dg" placeholder="Reason 3"></div>
+      </div>
+      <button class="btn" id="pick">幫我選立場</button>
+      <p id="pickM" style="font-size:15px;margin:8px 0 0"></p>
+      <p class="small">提示：理由後面加上 e.g. 和一個例子，會被算成更有力的理由。</p>
+    </div>
+    <div class="box">
+      <h3>改寫題目練習 Paraphrase<small>選出最好的改寫</small></h3>
+      <p style="font-size:15px;margin:0 0 8px">Original: <i>Some people believe that all teenagers should do unpaid work in their free time to help the local community.</i></p>
+      <div class="pp" id="pp"></div>
+      <p id="ppM" style="font-size:15px;margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="box">
+      <h3>正式用語 Formal language<small>點口語說法，看正式寫法</small></h3>
+      <div class="swap" id="swap"></div>
+      <p class="small">雅思 Task 2 不用縮寫（don’t → do not），少用 I think、a lot of、kids 這類口語詞。</p>
+    </div>
+    <div class="box">
+      <h3>寫作句型 Useful patterns</h3>
+      <ul class="ilist">
+        <li><b>Introduction：</b>It is often argued that … / There is a growing belief that … / I strongly agree / disagree with this statement.</li>
+        <li><b>理由：</b>First of all, … / One important reason is that … / Another reason is that … / Moreover, … / In addition, …</li>
+        <li><b>舉例：</b>For example, … / For instance, … / A good example of this is … / This can be seen in …</li>
+        <li><b>讓步：</b>Admittedly, … However, … / While it is true that …, …</li>
+        <li><b>結論：</b>In conclusion, … / To sum up, … / Therefore, I believe that …</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">雅思評分的四個標準 IELTS assessment criteria</h3>
+  <div class="crit">
+    <div><b>Task Response 回應題目</b>立場清楚、完整回答題目、理由有發展和例子。</div>
+    <div><b>Coherence and Cohesion 連貫與銜接</b>分段清楚、一段一個重點、連接詞使用自然。</div>
+    <div><b>Lexical Resource 詞彙</b>用字多樣、精準，會改寫而不是照抄題目。</div>
+    <div><b>Grammatical Range and Accuracy 文法</b>句型有變化，錯誤少。</div>
+  </div>
+
+  <h3 style="margin-top:26px">練習題目 Practice questions</h3>
+  <ol class="ilist">
+    <li>Household chores should be shared equally between men and women. To what extent do you agree or disagree?（家事應該由男女平均分擔。）</li>
+    <li>All teenagers should do unpaid work in their free time to help the local community. Do you agree or disagree?（青少年應該課餘從事社區無償服務。）</li>
+    <li>Students should wear school uniforms. Do you agree or disagree?（學生應該穿制服。）</li>
+    <li>Online learning is better than traditional classroom learning. Do you agree or disagree?（線上學習比傳統教室好。）</li>
+    <li>Social media has more disadvantages than advantages. Do you agree or disagree?（社群媒體弊大於利。）</li>
+  </ol>
+  <p style="margin-top:14px"><a class="go" href="#models" id="toD">看 IELTS 範文</a><a class="go alt" href="#studio" id="toS">到寫作工作室寫一篇</a></p>
 </div></div>
 </section>
 
@@ -518,13 +646,19 @@ const M=[
   p:['Many students say they are too busy to help at home. <u data-t="清楚表達立場。">In my opinion, every student should learn to do housework.</u>',
      '<u data-t="主題句列出兩個理由。">There are two main reasons: housework is a basic life skill, and it makes families fairer.</u> First, students will one day live on their own. Cooking, washing clothes and paying bills are skills that everyone needs. Second, <u data-t="引用數據，並說出來源。">UN Women reports that women around the world spend about 2.5 times as many hours on unpaid care work as men.</u> If boys and girls both learn housework, this gap can become smaller.',
      '<u data-t="提出反方說法。">Some people believe that students should spend their time studying instead.</u> <u data-t="回應反方：I see their point, but…">I see their point, but</u> doing one chore takes only fifteen minutes a day. Moreover, students who help at home often learn to plan their time better.',
-     'To sum up, housework is not only “women’s work” or “Mum’s job”. <u data-t="unless 句收尾，呼應課文。">Things at home will never be fair unless everyone shares the load.</u> Let’s start with one chore tonight.']}];
+     'To sum up, housework is not only “women’s work” or “Mum’s job”. <u data-t="unless 句收尾，呼應課文。">Things at home will never be fair unless everyone shares the load.</u> Let’s start with one chore tonight.']},
+ {k:'D',name:'IELTS 議論文 Agree or Disagree',title:'Should Teenagers Do Unpaid Community Work?',by:'Model D · IELTS Writing Task 2 範文（約 280 字）',
+  parts:['改寫題目，並用 thesis statement 清楚表明立場（largely agree）。','理由一：topic sentence → 解釋 → 例子。','理由二＋例子，最後用 Admittedly … However … 回應反方。','In conclusion 總結兩個理由，再次重申立場。'],
+  p:['<u data-t="改寫題目 paraphrase：用自己的話重述題目，不要照抄。">It is often argued that teenagers should be required to do voluntary work in their local communities during their free time, as this would benefit both young people and society.</u> <u data-t="Thesis statement：清楚表明立場和兩個理由。">I largely agree with this view, because community work helps teenagers develop valuable skills and also strengthens local neighbourhoods.</u>',
+     '<u data-t="Topic sentence：這段的重點（理由一）。">First of all, unpaid community work allows teenagers to develop skills that are rarely taught in classrooms.</u> When young people help at an animal shelter or tidy a public park, they must cooperate with others, communicate with adults and solve practical problems. <u data-t="For example：具體例子讓理由更有說服力。">For example, a student who organises a book collection for a local library learns how to plan a project and manage time.</u> Such experiences also make them more confident when they meet new people, and these abilities will be useful in their future studies and careers.',
+     '<u data-t="Topic sentence：理由二。">Secondly, society benefits directly from the contributions of young volunteers.</u> Many community services, such as care centres for the elderly and environmental groups, lack the time and money to complete every task. If teenagers spend a few hours each month helping these organisations, more people can receive support. <u data-t="For instance：第二個例子。">For instance, volunteers can read newspapers to elderly residents or help to clean local rivers.</u> <u data-t="讓步 concession：先承認反方說法，再用 However 回應。">Admittedly, some people argue that teenagers are already under pressure from schoolwork. However, this problem can be solved if schools offer flexible schedules and allow students to choose activities that match their interests.</u>',
+     '<u data-t="In conclusion：總結兩個理由。">In conclusion, although the workload of students should be considered, unpaid community work benefits both teenagers and society.</u> <u data-t="重申立場：和開頭的 thesis 一致。">Therefore, I believe that schools and local governments should encourage all teenagers to take part in such activities.</u>']}];
 M.forEach(m=>m.plain=m.p.map(t=>{const d=document.createElement('div');d.innerHTML=t;const x=d.textContent;const k=x.search(/[.!?]\s/);return k>0?x.slice(0,k+1):x}));
 let mi=0;
 $('mt').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${m.k} · ${m.name}</button>`).join('');
-const LAB=['1 Introduction','2 Supporting details','3 More details','4 Conclusion'];
+const LABS=[['1 Introduction','2 Supporting details','3 More details','4 Conclusion'],['1 Introduction','2 Body Paragraph 1','3 Body Paragraph 2','4 Conclusion']];
 function drawM(){const m=M[mi];$('art').innerHTML=`<h3>${m.title}</h3><p class="by" style="border:0;background:none;padding:0">${m.by}</p>`+m.p.map((t,i)=>`<p data-p="${i+1}">${t}</p>`).join('');
-  $('parts').innerHTML=m.parts.map((t,i)=>`<p><span class="lab" style="color:var(--k${i+1})">${LAB[i]}</span><br>${t}</p>`).join('');$('tip').textContent='點文章中虛線底的字。';$('useM').dataset.i=mi}
+  $('parts').innerHTML=m.parts.map((t,i)=>`<p><span class="lab" style="color:var(--k${i+1})">${LABS[m.k==='D'?1:0][i]}</span><br>${t}</p>`).join('');$('tip').textContent='點文章中虛線底的字。';$('useM').dataset.i=mi}
 $('mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;document.querySelectorAll('#mt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawM()});
 $('art').addEventListener('click',e=>{const u=e.target.closest('u');if(u)$('tip').innerHTML=`<b>${u.textContent}</b><br>${u.dataset.t}`});
 $('plain').addEventListener('click',()=>$('art').classList.toggle('plain'));
@@ -535,12 +669,19 @@ drawM();
 const G=[
  [['How would you feel if …?','Last weekend, my family …','We wanted to …'],['Our family had different attitudes: …','… started the day by …','While …, …','As for me, …'],['However, not everything went well.','… was reluctant to …','… giggled as …'],['… was amusing, but it taught us a lesson:','We can’t … unless …','Now we …']],
  [['Is housework still “women’s work”?','We asked … students …'],['The survey showed three main results: …','First, …','Second, …','Third, …'],['Completely different from their parents, …','The fact that … doesn’t mean …'],['In brief, …','We suggest that …']],
- [['Many people say …','In my opinion, …'],['There are two main reasons: … and ….','First, …','Second, …','For example, …'],['Some people believe that …','I see their point, but …','Moreover, …'],['To sum up, …','… unless …','Let’s …']]];
+ [['Many people say …','In my opinion, …'],['There are two main reasons: … and ….','First, …','Second, …','For example, …'],['Some people believe that …','I see their point, but …','Moreover, …'],['To sum up, …','… unless …','Let’s …']],
+ [['It is often argued that …','Some people believe that …','I strongly agree / disagree with this view because …'],['First of all, …','One important reason is that …','For example, …','This means that …'],['Secondly, …','Another reason is that …','For instance, …','Admittedly, … However, …'],['In conclusion, …','To sum up, …','Therefore, I believe that …']]];
 const HQ=[
  ['你要寫的是哪一件事、哪一份調查，或哪一個看法？','可以用一個問題開頭嗎？例如 How would you feel if …?','為什麼這件事值得寫？（例如：想感謝媽媽、想了解同學）'],
  ['主題句先列出 2–3 個重點（三個人、三個發現或兩個理由）。','每個重點各寫 1–2 句例子：誰？做了什麼？花多少時間？','可用：First, … Second, … As for me, …'],
  ['有什麼不順利、不一樣，或有人反對？','用 However / While / The fact that … doesn’t mean … 轉個方向。','加一個具體細節（例如：爸爸把蛋煎焦了）。'],
  ['你學到了什麼？可用 You can’t … unless …','之後你或家人會怎麼做？','回到開頭的問題，讓文章前後呼應。']];
+const HQD=[
+ ['用自己的話改寫題目，不要照抄（paraphrase）。','寫出 thesis statement：I strongly agree / disagree / partly agree … because …','先用腦力激盪工具選好最容易寫的立場。'],
+ ['第一句是 topic sentence，只講理由一。','接著用 1–2 句解釋為什麼。','加一個具體例子：For example / For instance …'],
+ ['第一句寫理由二（Secondly / Another reason is that …）。','一樣要有解釋和例子。','可以加一句讓步：Admittedly, … However, …'],
+ ['用 In conclusion / To sum up 開頭。','把兩個理由濃縮成一句。','再說一次立場，和開頭一致，不要加新理由。']];
+const QD=[['Introduction 引言','改寫題目＋表明立場（thesis statement）。'],['Body Paragraph 1','理由一：主題句 → 解釋 → 例子。'],['Body Paragraph 2','理由二＋例子，可加讓步回應反方。'],['Conclusion 結論','總結理由，重申立場。']];
 const Q=[['開頭','用問題或情境吸引讀者，說出主題。'],['支持細節','主題句列出重點，再依序舉例。'],['更多細節','換角度：轉折、對比或反方說法。'],['結論','說出道理，回應開頭，可加建議。']];
 let sk=+(LS.get('chores-type')||0);
 const sv=()=>'chores-art-'+sk;
@@ -548,13 +689,15 @@ function data(){try{return JSON.parse(LS.get(sv())||'{}')}catch(e){return {}}}
 function renderStudio(){
   $('st').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===sk}" data-i="${i}">版型 ${m.k} · ${m.name}</button>`).join('');
   const d=data();$('ti').value=d.t||'';
-  $('slots').innerHTML=Q.map((q,i)=>`<div class="slot" style="background:var(--p${i+1})"><label for="s${i}" style="color:var(--k${i+1})">${i+1} ${q[0]}</label><p class="q">${q[1]}</p><div class="st">${G[sk][i].map(s=>`<button data-s="${i}">${esc(s)}</button>`).join('')}</div><button class="stuck" data-h="${i}">卡住了？看提示</button><div class="hint" id="h${i}"><b>想一想：</b><ul>${HQ[i].map(x=>`<li>${x}</li>`).join('')}</ul><span class="ex">範例：${esc(M[sk].plain[i])}</span></div><textarea id="s${i}" data-i="${i}" placeholder="Write paragraph ${i+1} here…">${esc((d.p||[])[i]||'')}</textarea></div>`).join('');
+  const isD=M[sk].k==='D',QQ=isD?QD:Q,HH=isD?HQD:HQ;$('tmr').style.display=isD?'flex':'none';
+  $('slots').innerHTML=QQ.map((q,i)=>`<div class="slot" style="background:var(--p${i+1})"><label for="s${i}" style="color:var(--k${i+1})">${i+1} ${q[0]}</label><p class="q">${q[1]}</p><div class="st">${G[sk][i].map(s=>`<button data-s="${i}">${esc(s)}</button>`).join('')}</div><button class="stuck" data-h="${i}">卡住了？看提示</button><div class="hint" id="h${i}"><b>想一想：</b><ul>${HH[i].map(x=>`<li>${x}</li>`).join('')}</ul><span class="ex">範例：${esc(M[sk].plain[i])}</span></div><textarea id="s${i}" data-i="${i}" placeholder="Write paragraph ${i+1} here…">${esc((d.p||[])[i]||'')}</textarea></div>`).join('');
   const my=[...picked].map(i=>TOOLS[i][0]);$('mytools').innerHTML=my.length?'你放進來的句型：'+my.map(esc).join('　·　'):'到 <a href="#lesson-4">L4 句型工具箱</a> 挑句型，會顯示在這裡。';
   preview()}
 function save(){const d={t:$('ti').value,p:[0,1,2,3].map(i=>$('s'+i).value)};LS.set(sv(),JSON.stringify(d));return d}
 function preview(){const d=save();const ps=d.p.filter(x=>x.trim());
   $('pv').innerHTML=`<h3>${esc(d.t||'Your title')}</h3>`+(ps.length?d.p.map((t,i)=>t.trim()?`<p data-p="${i+1}">${esc(t)}</p>`:'').join(''):'<p style="border:0;color:var(--mute)">你的文章會出現在這裡。</p>');
   const n=(d.p.join(' ').match(/[A-Za-z’'-]+/g)||[]).length;$('wn').textContent=n;const s=$('ws');
+  if(M[sk].k==='D'){if(n<250){s.textContent=`還差 ${250-n} 字（IELTS 至少 250）`;s.style.background='var(--soft)';s.style.color='var(--mute)'}else{s.textContent='字數符合 IELTS（250+）';s.style.background='var(--ok)';s.style.color='#fff'}return}
   if(n<150){s.textContent=`還差 ${150-n} 字`;s.style.background='var(--soft)';s.style.color='var(--mute)'}else if(n<=250){s.textContent='字數符合 150–250';s.style.background='var(--ok)';s.style.color='#fff'}else{s.textContent=`超過 ${n-250} 字`;s.style.background='var(--b)';s.style.color='#fff'}}
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sk=+b.dataset.i;LS.set('chores-type',sk);renderStudio()});
 $('slots').addEventListener('input',preview);
@@ -563,7 +706,8 @@ $('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-h]
 const CH=['cook','meal','dish','sweep','floor','garbage','rubbish','laundry','wash','fold','clothes','clean','bathroom','shopping','groceries','children','baby','diaper','bills','housework','chore','apron','iron','vacuum','tidy','bed','dinner','breakfast','lunch','kitchen'];
 const TP=[['How would you feel if …',/how would you feel if/],['… is known as …',/\bknown as\b/],['different attitudes',/different attitudes/],['spend time V-ing',/\bspen(d|ds|t|ding)\b[^.?!]{0,40}?\b[a-z]+ing\b/],['While …, …',/\bwhile\b/],['willing / reluctant to',/\b(willing|reluctant) to\b/],['The fact that …',/the fact that/],['… unless …',/\bunless\b/]];
 const LK=/\b(first|second|third|however|moreover|also|as for|in brief|to sum up|for example|then|finally|meanwhile|because)\b/g;
-function grade(d){
+function grade(d){return M[sk].k==='D'?gradeD(d):gradeS(d)}
+function gradeS(d){
   const P=d.p.map(x=>x.trim()),all=P.join(' '),low=all.toLowerCase(),W=(all.match(/[A-Za-z’'-]+/g)||[]),n=W.length,good=[],fix=[];
   const wc=x=>(x.match(/[A-Za-z’'-]+/g)||[]).length;
   const chk=(ok,g,f)=>{(ok?good:fix).push(ok?g:f);return ok?1:0};
@@ -600,12 +744,51 @@ function grade(d){
   if(!err.length)good.push('沒有找到拼字標點的常見錯誤。');
   return {A,B,C,D,good,fix,err:err.slice(0,6),n};
 }
+function gradeD(d){
+  const P=d.p.map(x=>x.trim()),all=P.join(' '),low=all.toLowerCase(),n=(all.match(/[A-Za-z’'-]+/g)||[]).length,good=[],fix=[];
+  const wc=x=>(x.match(/[A-Za-z’'-]+/g)||[]).length,chk=(ok,g,f)=>{(ok?good:fix).push(ok?g:f);return ok?1:0};
+  const stance=/\b(agree|disagree|believe|in my opinion|i am convinced)\b/i;
+  // A Task Response
+  let a=0;
+  a+=chk(stance.test(P[0]),'引言有清楚表明立場（thesis statement）。','引言要寫出立場：I strongly agree / disagree / partly agree …');
+  a+=chk(stance.test(P[3]),'結論有重申立場。','結論要再說一次立場（Therefore, I believe that …）。');
+  a+=chk(/\b(for example|for instance|a good example|such as|this can be seen)\b/i.test(P[1]+' '+P[2]),'主體段有具體例子。','主體段要加例子（For example / For instance）。');
+  a+=chk(n>=250,`字數 ${n}，達到 IELTS 的 250 字。`,`字數 ${n}，IELTS 至少要 250 字。`);
+  const A=a>=4?4:a>=3?3:a>=2?2:1;
+  // B Coherence and cohesion
+  let b=0;
+  b+=chk(P.every(x=>wc(x)>=30),'四段都有足夠內容。','每段至少寫 30 字以上，主體段可以更長。');
+  b+=chk(/^(first|firstly|first of all|one (important |main )?reason|to begin with)/i.test(P[1]),'Body 1 用了清楚的開頭（First of all …）。','Body 1 用 First of all / One important reason is that … 開頭。');
+  b+=chk(/^(second|secondly|another|moreover|in addition|furthermore)/i.test(P[2]),'Body 2 用了清楚的開頭（Secondly …）。','Body 2 用 Secondly / Another reason is that … 開頭。');
+  b+=chk(/^(in conclusion|to sum up|to conclude|in summary|overall)/i.test(P[3]),'結論用 In conclusion / To sum up 開頭。','結論用 In conclusion 或 To sum up 開頭。');
+  const B=b>=4?4:b>=3?3:b>=2?2:1;
+  // C Lexical resource
+  const IP=[['It is often argued that',/it is often argued that/],['Some people believe that',/some people (believe|argue|think) that/],['I strongly agree / disagree',/i (strongly |largely |partly )?(agree|disagree)/],['One important reason is that',/one (important|main) reason is that/],['Another reason is that',/another reason is that/],['Moreover / In addition',/\b(moreover|in addition|furthermore)\b/],['For instance / A good example',/for instance|a good example of this/],['Admittedly … However',/admittedly|while it is true that/],['Therefore',/\btherefore\b/]];
+  const used=IP.filter(t=>t[1].test(low)).map(t=>t[0]);
+  const C=used.length>=5?4:used.length>=4?3:used.length>=2?2:1;
+  (used.length?good:fix).push(used.length?`用了 ${used.length} 個 IELTS 句型：${used.join('、')}。`:'還沒用到 IELTS 寫作句型。');
+  if(used.length<5)fix.push(`再多用 ${5-used.length} 個寫作句型（IELTS 頁面的 Useful patterns）。`);
+  if(!/\b(admittedly|while it is true|some people (argue|believe)|although)\b/i.test(low))fix.push('可以加一句讓步回應反方（Admittedly, … However, …），論證會更完整。');
+  // D Grammar & formality
+  const err=[];
+  P.forEach((p,i)=>{if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(x=>{if(/^[a-z]/.test(x))err.push(`第 ${i+1} 段有句子開頭沒有大寫：「${x.slice(0,24)}…」`)});if(!/[.!?”"]$/.test(p))err.push(`第 ${i+1} 段最後沒有標點符號。`)});
+  if(/(^|[\s,])i(\s|’|')/.test(all))err.push('「I」要大寫。');
+  const con=all.match(/\b\w+(n’t|n't|’re|'re|’ll|'ll|’ve|'ve|’m|'m)\b/gi)||[];
+  if(con.length)err.push(`正式寫作不用縮寫：${[...new Set(con)].slice(0,4).join('、')}（例如 don’t → do not）。`);
+  const inf=(low.match(/\b(a lot of|lots of|kids|gonna|wanna|stuff|really|so many|okay|ok)\b/g)||[]);
+  if(inf.length)err.push(`口語用詞改成正式說法：${[...new Set(inf)].join('、')}（a lot of → a great deal of、kids → children）。`);
+  if(/\bunless\b[^.,;!?]{0,30}\b(not|don’t|don't|dont|doesn’t|doesn't|doesnt|never)\b/i.test(all))err.push('unless 後面不要再加否定。');
+  const rep2=low.match(/\b(\w+)\s+\1\b/);if(rep2)err.push(`有重複的字：「${rep2[0]}」。`);
+  const D=err.length===0?4:err.length<=2?3:err.length<=4?2:1;
+  if(!err.length)good.push('沒有找到大小寫、縮寫或口語用詞的問題。');
+  return {A,B,C,D,good,fix,err:err.slice(0,6),n,ielts:true};
+}
 $('score').addEventListener('click',()=>{const d=save();const r=grade(d);const T=r.A+r.B+r.C+r.D;
   const lv=T>=14?'優秀 Excellent':T>=11?'良好 Good':T>=8?'加油 Developing':'起步 Beginning';
-  $('res').innerHTML=`<div class="sc"><div><b>${r.A}</b>版型 Organization</div><div><b>${r.B}</b>內容 Content</div><div><b>${r.C}</b>句型 Language</div><div><b>${r.D}</b>拼字標點 Mechanics</div></div><p class="tot">${T} / 16　${lv}</p>`+
+  $('res').innerHTML=(r.ielts?`<div class="sc"><div><b>${r.A}</b>Task Response</div><div><b>${r.B}</b>Coherence & Cohesion</div><div><b>${r.C}</b>Lexical Resource</div><div><b>${r.D}</b>Grammar & Formality</div></div>`:`<div class="sc"><div><b>${r.A}</b>版型 Organization</div><div><b>${r.B}</b>內容 Content</div><div><b>${r.C}</b>句型 Language</div><div><b>${r.D}</b>拼字標點 Mechanics</div></div>`)+`<p class="tot">${T} / 16　${lv}</p>`+
    (r.good.length?`<b class="good">做得好</b><ul>${r.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
    ((r.fix.length||r.err.length)?`<b class="fix">可以再加強</b><ul>${r.fix.concat(r.err).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
-   '<p class="small">改完再按一次「開始評分」看看分數有沒有進步。</p>';
+   '<p class="small">改完再按一次「開始評分」看看分數有沒有進步。'+(r.ielts?'IELTS 版型依雅思四個評分標準分項檢查，分數不是雅思 band 分數。':'')+'</p>';
   LS.set(sv()+'-score',JSON.stringify({T,A:r.A,B:r.B,C:r.C,D:r.D}))});
 // ---------- submit ----------
 ['nm','cl','no'].forEach(k=>{$(k).value=LS.get('chores-'+k)||'';$(k).addEventListener('input',()=>LS.set('chores-'+k,$(k).value))});
@@ -626,6 +809,25 @@ $('go2').addEventListener('click',()=>{const d=save();const nm=$('nm').value.tri
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const ta=$('s'+b.dataset.s);const t=b.textContent,k=t.indexOf('…'),add=k>0?t.slice(0,k).trimEnd():t.replace(/…/g,'___');ta.value=(ta.value.trim()?ta.value.trimEnd()+' ':'')+add+(k>0?' ':' ');ta.focus();preview()});
 $('cp').addEventListener('click',()=>{const d=save();const txt=`${$('nm').value} ${$('cl').value} ${$('no').value}\n寄給 ${TEACHER}\n\n`+fullText(d);navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='已複製';setTimeout(()=>$('cp').textContent='複製全文',1500)}).catch(()=>{})});
 let armed=false;$('clr').addEventListener('click',()=>{if(!armed){armed=true;$('clr').textContent='再按一次確定清空';setTimeout(()=>{armed=false;$('clr').textContent='清空重寫'},3000);return}armed=false;$('clr').textContent='清空重寫';LS.set(sv(),'{}');renderStudio()});
+// ---------- IELTS page ----------
+{const PP=[['Many people think that young people should volunteer in their neighbourhoods without being paid.',1,'很好：換了用字（teenagers → young people、unpaid work → volunteer without being paid），意思不變。'],
+ ['Some people believe that all teenagers should do unpaid work in their free time to help the local community.',0,'這是照抄題目，不是改寫。'],
+ ['Teenagers should get a part-time job after school.',0,'意思變了：題目說的是無償服務，不是打工賺錢。']];
+ $('pp').innerHTML=PP.map((p,i)=>`<button data-i="${i}">${esc(p[0])}</button>`).join('');
+ $('pp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PP[b.dataset.i];b.className=p[1]?'ok':'no';$('ppM').textContent=(p[1]?'✓ ':'✗ ')+p[2]});
+ const SW=[['don’t','do not'],['a lot of','a great deal of'],['kids','children'],['get','obtain'],['big','significant'],['I think','In my opinion,'],['bad','harmful'],['help','assist / benefit']];
+ $('swap').innerHTML=SW.map((w,i)=>`<button data-i="${i}">${esc(w[0])}</button>`).join('');
+ $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=SW[b.dataset.i];const on=b.classList.toggle('on');b.textContent=on?`${w[0]} → ${w[1]}`:w[0]});
+ $('pick').addEventListener('click',()=>{const sc=c=>[...document.querySelectorAll(c)].reduce((t,x)=>{const v=x.value.trim();return t+(v?1:0)+(/\b(e\.g\.|for example|for instance|such as)\b/i.test(v)?1:0)},0);
+  const a=sc('.ag'),g=sc('.dg');
+  $('pickM').innerHTML=!a&&!g?'先在兩邊寫出理由。':a>g?`<b style="color:var(--ok)">建議選 Agree 同意</b>：同意的理由比較多（${a} 分 vs ${g} 分），比較好寫。`:g>a?`<b style="color:var(--bT)">建議選 Disagree 不同意</b>：不同意的理由比較多（${g} 分 vs ${a} 分），比較好寫。`:`兩邊一樣多（${a} 分）。可以選你例子比較具體的一邊，或試試 Partly agree 部分同意。`});
+ const goD=()=>{const i=M.findIndex(m=>m.k==='D');sk=i;LS.set('chores-type',sk);mi=i};
+ $('toD').addEventListener('click',()=>{goD();document.querySelectorAll('#mt button').forEach((x,k)=>x.setAttribute('aria-pressed',k===mi));drawM()});
+ $('toS').addEventListener('click',goD);
+ let left=2400,tid=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ $('tgo').addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;$('tgo').textContent='繼續';return}$('tgo').textContent='暫停';tid=setInterval(()=>{left--;$('tclk').textContent=fmt(Math.max(left,0));if(left===300)$('tclk').style.color='var(--sun)';if(left<=0){clearInterval(tid);tid=null;$('tclk').textContent='時間到';$('tgo').textContent='開始'}},1000)});
+ $('trs').addEventListener('click',()=>{clearInterval(tid);tid=null;left=2400;$('tclk').textContent='40:00';$('tclk').style.color='';$('tgo').textContent='開始'});
+}
 renderStudio();
 route();
 }
