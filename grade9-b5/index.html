@@ -1,0 +1,1647 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>國中B5U4 Do You Know Where the File Is?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a specimen-drawer workbench — deck chips + mode tabs on top, one play surface below */
+:root{
+  --bg:#EDF1EC; --paper:#FFFFFF; --ink:#1D2a23; --muted:#5D6B63; --line:#CAD4CC;
+  --moss:#2E6A4E; --moss-soft:#DCEBE2; --amber:#C9711E; --amber-soft:#F8E6D2;
+  --good:#2E7D4F; --bad:#B8432F; --bad-soft:#F6DDD7;
+  --display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111814; --paper:#19221D; --ink:#E5EDE7; --muted:#9AA9A0; --line:#2C3a32;
+  --moss:#72C199; --moss-soft:#1F3A2C; --amber:#F0A257; --amber-soft:#3A2A1A;
+  --good:#6FCB94; --bad:#F08A76; --bad-soft:#3D2420; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111814; --paper:#19221D; --ink:#E5EDE7; --muted:#9AA9A0; --line:#2C3a32;
+  --moss:#72C199; --moss-soft:#1F3A2C; --amber:#F0A257; --amber-soft:#3A2A1A;
+  --good:#6FCB94; --bad:#F08A76; --bad-soft:#3D2420; color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(16px * var(--fs));line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.tag{font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:var(--display);font-weight:800;font-size:calc(clamp(30px,6vw,48px) * var(--fs));line-height:1;margin:4px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--moss)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(15px * var(--fs))}
+.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-family:var(--display);font-size:calc(26px * var(--fs));line-height:1}
+.stat span{font-size:calc(12px * var(--fs));color:var(--muted)}
+.label{font-size:calc(12px * var(--fs));color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:calc(14px * var(--fs));cursor:pointer}
+.chip small{color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--paper)}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mode{border:0;border-bottom:3px solid var(--line);background:none;color:var(--muted);font:inherit;padding:10px 4px;cursor:pointer;text-align:left}
+.mode b{display:block;font-family:var(--display);font-size:calc(18px * var(--fs));color:var(--ink)}
+.mode span{font-size:calc(13px * var(--fs))}
+.mode[aria-selected="true"]{border-color:var(--amber)}
+.mode[aria-selected="true"] b{color:var(--amber)}
+.stage{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,32px);min-height:380px;display:flex;flex-direction:column;gap:18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.cat{font-family:var(--mono);font-size:calc(12px * var(--fs));color:var(--muted)}
+/* flashcard */
+.card{perspective:1200px;cursor:pointer;min-height:260px}
+.card-inner{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;border:1.5px dashed var(--line)}
+.face.front{background:var(--moss-soft);align-items:center;text-align:center}
+.face.back{background:var(--amber-soft);transform:rotateY(180deg)}
+.big{font-family:var(--display);font-weight:800;font-size:calc(clamp(34px,8vw,60px) * var(--fs));line-height:1.05;word-break:break-word}
+.pos{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--muted)}
+.zh{font-size:calc(clamp(22px,4vw,30px) * var(--fs));font-weight:700}
+.def{color:var(--muted)}
+.ex{border-left:3px solid var(--amber);padding-left:10px;font-style:italic}
+.ex mark{background:none;color:var(--amber);font-weight:700;font-style:normal}
+.speak{border:0;background:none;color:var(--moss);font:inherit;font-size:calc(14px * var(--fs));cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.card-inner{transition:none}}
+/* quiz */
+.prompt{font-size:calc(clamp(19px,3vw,24px) * var(--fs));font-weight:500;text-wrap:balance}
+.prompt .big{font-size:calc(clamp(30px,6vw,44px) * var(--fs))}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.modes{grid-template-columns:1fr 1fr}}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;font:inherit;font-size:calc(17px * var(--fs));text-align:left;cursor:pointer;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--moss)}
+.opt.ok{background:var(--moss-soft);border-color:var(--good);color:var(--good);font-weight:700}
+.opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--amber);transition:width .3s}
+.feedback{min-height:24px;font-weight:700}
+.feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+/* spell */
+.spell-in{font:inherit;font-family:var(--display);font-size:calc(28px * var(--fs));padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;max-width:420px}
+.hint{font-family:var(--mono);letter-spacing:.3em;font-size:calc(20px * var(--fs));color:var(--moss)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px;font:inherit;font-size:calc(16px * var(--fs));cursor:pointer;text-align:left;min-height:52px}
+.tile.sel{border-color:var(--amber);background:var(--amber-soft)}
+.tile.done{background:var(--moss-soft);border-color:var(--moss-soft);color:var(--moss);cursor:default;text-decoration:line-through}
+.tile.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0}
+.result .big{color:var(--moss)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.miss span{background:var(--bad-soft);color:var(--bad);border-radius:6px;padding:3px 8px;font-size:calc(14px * var(--fs))}
+footer{color:var(--muted);font-size:calc(13px * var(--fs))}
+.views{display:flex;gap:4px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.views button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;padding:10px 6px;border-radius:9px;cursor:pointer;font-size:calc(15px * var(--fs))}
+.views button[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.view{display:flex;flex-direction:column;gap:20px}
+.thesis{border-left:4px solid var(--amber);padding:4px 0 4px 16px}
+.th-en{font-family:var(--display);font-size:calc(clamp(19px,3vw,24px) * var(--fs));font-weight:700;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+.th-zh{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:700px){.flow{grid-template-columns:repeat(3,1fr)}}
+.fstep{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.fstep b{display:block;font-family:var(--mono);font-size:calc(12px * var(--fs));color:var(--muted)}
+.fstep span{display:block;font-weight:700;font-size:calc(14px * var(--fs))}
+.fstep small{display:block;font-size:calc(12px * var(--fs));color:var(--muted)}
+.fstep[aria-current="true"]{border-color:var(--moss);background:var(--moss-soft)}
+.para{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,32px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
+@media (max-width:760px){.para{grid-template-columns:1fr}}
+.ptext{font-size:calc(18px * var(--fs));line-height:1.85;margin:0}
+.ptext .w{border:0;background:none;padding:0;font:inherit;color:var(--moss);font-weight:700;border-bottom:2px dotted var(--moss);cursor:pointer}
+.ptext .w.on{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.gloss{min-height:44px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:calc(15px * var(--fs));color:var(--muted)}
+.gloss b{color:var(--ink)}
+.pnum{font-family:var(--display);font-size:calc(56px * var(--fs));font-weight:800;line-height:1;color:var(--amber)}
+.role{font-weight:700;font-size:calc(18px * var(--fs))}
+.side{display:flex;flex-direction:column;gap:16px}
+.side h3{font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.side p,.side ul{margin:0}.side ul{padding-left:18px}
+.side li{margin-bottom:4px}
+.lang{background:var(--moss-soft);border-radius:8px;padding:10px 12px;font-size:calc(15px * var(--fs))}
+.lang code{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--moss)}
+.reveal{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px}
+.reveal summary{cursor:pointer;font-weight:700}
+.sortbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.sortbox{grid-template-columns:1fr}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:120px;display:flex;flex-direction:column;gap:8px}
+.bin h4{margin:0;font-family:var(--display);font-size:calc(20px * var(--fs))}
+.reason{border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.reason .row{margin-top:8px}
+.built{display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.built div{background:var(--moss-soft);border-radius:8px;padding:8px 12px}
+.sent{text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.sent.ok{border-color:var(--good)}.sent.no{border-color:var(--bad);background:var(--bad-soft)}
+.cloze{font-size:calc(18px * var(--fs));line-height:2.2}
+.cloze select{font:inherit;font-size:calc(16px * var(--fs));border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:2px 4px;max-width:100%}
+.cloze select.ok{border-color:var(--good);color:var(--good)}.cloze select.no{border-color:var(--bad);color:var(--bad)}
+
+
+:root{--t1:#2E6A4E;--t2:#C9711E;--t3:#2F5F9E;--t4:#8A3F7A;--t5:#1E7A78;--t6:#7A6A12;--world:#0f1c17;--world-ink:#EEF3EF;--world-glass:rgba(15,28,23,.78);--world-accent:#F0A257;--world-green:#72C199}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--t1:#72C199;--t2:#F0A257;--t3:#7FA8E6;--t4:#D38BC3;--t5:#6FD0CC;--t6:#D4C66A}}
+:root[data-theme="dark"]{--t1:#72C199;--t2:#F0A257;--t3:#7FA8E6;--t4:#D38BC3;--t5:#6FD0CC;--t6:#D4C66A}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:calc(14px * var(--fs));padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--moss);color:var(--paper);font-weight:700}
+.teams{display:flex;flex-direction:column;gap:10px}
+.tgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.seg{flex-wrap:wrap}
+.team{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.team.t1{--tc:var(--t1)}.team.t2{--tc:var(--t2)}.team.t3{--tc:var(--t3)}.team.t4{--tc:var(--t4)}.team.t5{--tc:var(--t5)}.team.t6{--tc:var(--t6)}
+.team[aria-current="true"]{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 25%,transparent)}
+.tname{display:flex;align-items:center;gap:6px;min-width:0}
+.tname input{font:inherit;font-weight:700;color:var(--tc);border:0;background:none;min-width:0;flex:1;padding:2px 0}
+.turn{font-size:calc(11px * var(--fs));font-weight:700;color:var(--paper);background:var(--tc);border-radius:999px;padding:2px 8px;white-space:nowrap;visibility:hidden}
+.team[aria-current="true"] .turn{visibility:visible}
+.tscore{font-family:var(--display);font-weight:800;font-size:calc(clamp(34px,5vw,48px) * var(--fs));line-height:1;color:var(--tc);font-variant-numeric:tabular-nums}
+.tscore.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.tbtns{gap:6px}
+.mini{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 9px;font:inherit;font-size:calc(13px * var(--fs));cursor:pointer}
+.btn.hot{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.turnbadge{align-self:flex-start;display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:700;border-radius:999px;padding:4px 12px;font-size:calc(15px * var(--fs))}
+/* hangman */
+.hang{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:560px){.hang{grid-template-columns:130px minmax(0,1fr);gap:14px}}
+.gallows line,.gallows circle{stroke:var(--ink);stroke-width:6;stroke-linecap:round;fill:none}
+.gallows .frame line{stroke:var(--muted);stroke-width:7}
+.gallows .part{opacity:0;transition:opacity .25s}
+.gallows .part.on{opacity:1;stroke:var(--bad)}
+.hclue{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hclue .zh{font-size:calc(clamp(26px,4.5vw,40px) * var(--fs))}
+.hclue .def{font-size:calc(clamp(17px,2.4vw,21px) * var(--fs));color:var(--ink)}
+.lives{color:var(--muted);font-size:calc(16px * var(--fs))}.lives b{color:var(--bad);font-size:calc(22px * var(--fs))}
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 0}
+.slot{width:calc(clamp(30px,6vw,58px) * var(--fs));height:calc(clamp(44px,8vw,76px) * var(--fs));border-bottom:5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;font-family:var(--display);font-weight:800;font-size:calc(clamp(28px,6vw,60px) * var(--fs));line-height:1;padding-bottom:4px}
+.slot.sep{border:0;width:clamp(14px,3vw,30px)}
+.slot.miss{color:var(--bad)}
+.kb{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.kb{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.key{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-family:var(--display);font-weight:700;font-size:calc(clamp(18px,2.6vw,26px) * var(--fs));padding:8px 0;cursor:pointer;min-width:0}
+.key:hover:not(:disabled){border-color:var(--moss)}
+.key.hit{background:var(--moss-soft);color:var(--good);border-color:var(--good)}
+.key.miss{background:var(--bad-soft);color:var(--bad);border-color:var(--bad);text-decoration:line-through}
+.key:disabled{cursor:default}
+/* 3D world: deliberately a dark gallery in both themes */
+.worldwrap{position:relative;height:min(78vh,760px);min-height:440px;border-radius:14px;overflow:hidden;background:var(--world);color:var(--world-ink);touch-action:none;user-select:none;-webkit-user-select:none}
+.worldwrap.full{position:fixed;inset:0;height:auto;min-height:0;border-radius:0;z-index:60}
+#world,#world canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none}
+.hud>*{pointer-events:auto}
+.frags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.frag{border:1.5px solid rgba(238,243,239,.35);background:var(--world-glass);color:var(--world-ink);border-radius:8px;padding:5px 8px;font:inherit;font-size:calc(14px * var(--fs));font-weight:700;cursor:pointer}
+.frag.got{background:var(--world-green);border-color:var(--world-green);color:var(--world)}
+.fragsum{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--world-accent);background:var(--world-glass);border-radius:8px;padding:5px 8px}
+.hudbtns{display:flex;gap:6px;flex-wrap:wrap}
+.hbtn{border:1.5px solid rgba(238,243,239,.35);background:var(--world-glass);color:var(--world-ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:calc(14px * var(--fs));cursor:pointer}
+.objective{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--world-glass);color:var(--world-ink);border-radius:999px;padding:6px 16px;font-size:calc(15px * var(--fs));max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+@media (max-width:620px){.objective{top:calc(92px + env(safe-area-inset-top,0px));font-size:calc(13px * var(--fs))}}
+.interact{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom,0px));background:var(--world-accent);color:var(--world);border:0;border-radius:14px;padding:12px 22px;font:inherit;font-size:calc(clamp(17px,2.6vw,22px) * var(--fs));font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;max-width:calc(100% - 200px)}
+.interact small{font-size:calc(12px * var(--fs));font-weight:500}
+@media (max-width:520px){.interact{left:auto;right:calc(16px + env(safe-area-inset-right,0px));transform:none;max-width:52%}}
+.joy{position:absolute;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(238,243,239,.08);border:2px solid rgba(238,243,239,.3);touch-action:none;display:flex;align-items:center;justify-content:center}
+.knob{width:56px;height:56px;border-radius:50%;background:rgba(238,243,239,.55);pointer-events:none}
+.panel{position:absolute;inset:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));max-width:980px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto;padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:14px;font-size:calc(clamp(16px,1.9vw,20px) * var(--fs));touch-action:auto;user-select:text;-webkit-user-select:text}
+.phead{display:flex;align-items:center;gap:14px}
+.phead .pnum{font-size:calc(clamp(40px,6vw,60px) * var(--fs))}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ptabs button{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:9px 6px;font:inherit;font-size:calc(15px * var(--fs));font-weight:700;cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel .ptext{font-size:calc(clamp(19px,2.3vw,25px) * var(--fs));line-height:1.8}
+.mainen{font-family:var(--display);font-weight:700;font-size:calc(clamp(20px,2.6vw,26px) * var(--fs));line-height:1.3;margin:0}
+.talkq{font-size:calc(clamp(22px,3vw,32px) * var(--fs));font-weight:700;line-height:1.35;margin:8px 0 16px;text-wrap:balance}
+.flowmini{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-size:calc(15px * var(--fs))}
+.flowmini span{background:var(--moss-soft);border-radius:8px;padding:4px 10px}.flowmini i{font-style:normal;color:var(--muted)}
+.help{position:absolute;inset:0;background:rgba(10,18,14,.6);display:flex;align-items:center;justify-content:center;padding:16px;touch-action:auto}
+.helpcard{background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,30px);max-width:600px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.helpcard h2{font-family:var(--display);font-size:calc(clamp(26px,4vw,36px) * var(--fs));margin:0}
+.helpcard p,.helpcard ul{margin:0}.helpcard ul{padding-left:20px}.helpcard li{margin-bottom:4px}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(18px * var(--fs));color:var(--world-ink);background:var(--world)}
+
+/* v4: backdrop, fullscreen, grammar, question types, wheel */
+:root{--glow1:rgba(46,106,78,.20);--glow2:rgba(201,113,30,.18);--glow3:rgba(47,95,158,.10);--dot:rgba(29,42,35,.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glow1:rgba(114,193,153,.16);--glow2:rgba(240,162,87,.12);--glow3:rgba(127,168,230,.08);--dot:rgba(229,237,231,.06)}}
+:root[data-theme="dark"]{--glow1:rgba(114,193,153,.16);--glow2:rgba(240,162,87,.12);--glow3:rgba(127,168,230,.08);--dot:rgba(229,237,231,.06)}
+body{background:radial-gradient(900px 520px at 0% 0%,var(--glow1),transparent 62%),radial-gradient(820px 520px at 100% 0%,var(--glow2),transparent 62%),radial-gradient(900px 600px at 50% 100%,var(--glow3),transparent 65%),radial-gradient(var(--dot) 1.3px,transparent 1.4px) 0 0/22px 22px,var(--bg);background-attachment:fixed;min-height:100vh}
+.stats{align-items:center}
+body.fs .wrap{max-width:1500px}
+body.fs .worldwrap:not(.full){height:82vh;max-height:none}
+body.fs .stage{font-size:1.1em}
+.seg button[aria-pressed="true"]{background:var(--moss);color:var(--paper)}
+#wheelAuto[aria-pressed="false"]{color:var(--muted);border-color:var(--line)}
+.ptabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:640px){.ptabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gram{display:flex;flex-direction:column;gap:14px}
+.gcard{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gh{display:flex;gap:12px;align-items:center}
+.gnum{font-family:var(--display);font-weight:800;font-size:calc(34px * var(--fs));line-height:1;color:var(--amber)}
+.gt{font-weight:700;font-size:1.1em}
+.gpat{font-family:var(--mono);font-size:.78em;color:var(--moss);background:var(--moss-soft);border-radius:6px;padding:2px 8px;display:inline-block;margin-top:2px;white-space:normal}
+.gex{margin:0;font-size:1.12em;border-left:3px solid var(--amber);padding-left:12px;line-height:1.6}
+.gex mark{background:var(--amber-soft);color:var(--amber);font-weight:700;padding:0 3px;border-radius:4px}
+.gzh{margin:0}
+.gmore{margin:0;padding-left:20px;color:var(--muted)}
+.chal{display:flex;flex-direction:column;gap:12px}
+.chal .prompt{font-size:calc(clamp(20px,2.8vw,28px) * var(--fs))}
+.chal .opt{font-size:calc(clamp(17px,2.1vw,22px) * var(--fs))}
+.dots{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--muted);display:inline-flex;align-items:center}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--moss);margin-left:5px}
+.dots i.on{background:var(--moss)}
+.qkind{font-family:var(--mono);font-size:calc(13px * var(--fs));font-weight:700;color:var(--amber)}
+.why{background:var(--moss-soft);border-radius:10px;padding:10px 14px}
+.scline{min-height:62px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scbank{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;margin-block:10px}
+.chunk{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:calc(clamp(17px,2.1vw,22px) * var(--fs));cursor:pointer}
+.scline .chunk{background:var(--amber-soft);border-color:var(--amber)}
+.chunk:disabled{cursor:default}
+.wheelov{position:fixed;inset:0;z-index:100;background:rgba(10,18,14,.74);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.wheelcard{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(14px,2.5vw,24px);width:100%;max-width:560px;max-height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.wheelcard h2{font-family:var(--display);font-weight:800;font-size:calc(clamp(28px,5vw,42px) * var(--fs));line-height:1;margin:0;color:var(--amber)}
+.wheelbox{position:relative;width:min(100%,52vh,400px);aspect-ratio:1;flex:none}
+.wheelbox canvas{width:100%;height:100%;border-radius:50%;transition:transform 4.2s cubic-bezier(.12,.75,.15,1);box-shadow:0 0 0 6px var(--ink),0 10px 30px rgba(0,0,0,.3)}
+.wptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid var(--amber);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.wres{font-size:calc(clamp(20px,3vw,28px) * var(--fs));font-weight:700;min-height:1.6em;text-wrap:balance}
+#wact{justify-content:center}
+.wbig{font-size:calc(clamp(18px,2.6vw,24px) * var(--fs));padding:10px 28px}
+.wteam{font-size:calc(clamp(16px,2.2vw,20px) * var(--fs));border-width:2px}
+.wheelov.boom{animation:flash .7s}
+.wheelov.boom .wheelcard{animation:shake .7s}
+@keyframes flash{0%{background:rgba(255,120,60,.95)}100%{background:rgba(10,18,14,.74)}}
+@keyframes shake{10%{transform:translate(-12px,6px) rotate(-1.5deg)}30%{transform:translate(10px,-8px) rotate(1.5deg)}50%{transform:translate(-8px,4px) rotate(-1deg)}70%{transform:translate(6px,-3px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wheelov.boom,.wheelov.boom .wheelcard{animation:none}}
+
+.aname{font-family:var(--display);font-weight:800;font-size:calc(clamp(28px,4.6vw,46px) * var(--fs));line-height:1.05;text-wrap:balance}
+.afacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.afacts{grid-template-columns:1fr}}
+.afacts>div{background:var(--bg);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.afacts h3{font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:0}
+.afacts b{line-height:1.3}.afacts span{color:var(--muted);font-size:.85em}
+.aquiz{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.aquiz .prompt{font-size:calc(clamp(19px,2.6vw,26px) * var(--fs))}
+.dex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.dex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dexcard{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 0 10px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:4px;font:inherit;cursor:pointer;min-width:0}
+.dexcard:hover{border-color:var(--moss)}
+.dexyear{background:var(--c);color:#fff;padding:14px 12px 8px;font-family:var(--mono);font-size:calc(12px * var(--fs))}
+.dexcard b{font-family:var(--display);font-size:1.15em;line-height:1.15;padding:4px 12px 0}
+.dexzh{color:var(--muted);padding:0 12px;font-size:.9em}
+
+:root{--fs:1.2}
+.btn,.hbtn{white-space:nowrap}
+.fsz{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.fsz button{border:0;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;padding:9px 12px;cursor:pointer}
+.fsz button+button{border-left:1.5px solid var(--ink)}
+.fsz button:disabled{opacity:.35;cursor:default}
+
+/* ===== B5U4 theme: cool daylight blue + coral ===== */
+:root{--bg:#EEF2FA;--paper:#FFFFFF;--ink:#16213A;--muted:#55627D;--line:#C8D2E6;--moss:#2356C5;--moss-soft:#DDE7FB;--amber:#D9522B;--amber-soft:#FBE4DB;--good:#1F7A4D;--bad:#B8432F;--bad-soft:#F6DDD7;
+  --glow1:rgba(35,86,197,.18);--glow2:rgba(217,82,43,.14);--glow3:rgba(63,208,255,.12);--dot:rgba(22,33,58,.08);
+  --world:#10192e;--world-ink:#EEF3FB;--world-glass:rgba(16,25,46,.8);--world-accent:#ffd24a;--world-green:#6fe0b0;--fs:1.25}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1524;--paper:#182036;--ink:#E6ECF8;--muted:#9AA7C2;--line:#2B3654;--moss:#7FA6FF;--moss-soft:#1E2E57;--amber:#FF9166;--amber-soft:#3F2418;--good:#6FCB94;--bad:#F08A76;--bad-soft:#3D2420;--glow1:rgba(127,166,255,.14);--glow2:rgba(255,145,102,.10);--glow3:rgba(63,208,255,.08);--dot:rgba(230,236,248,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1524;--paper:#182036;--ink:#E6ECF8;--muted:#9AA7C2;--line:#2B3654;--moss:#7FA6FF;--moss-soft:#1E2E57;--amber:#FF9166;--amber-soft:#3F2418;--good:#6FCB94;--bad:#F08A76;--bad-soft:#3D2420;--glow1:rgba(127,166,255,.14);--glow2:rgba(255,145,102,.10);--glow3:rgba(63,208,255,.08);--dot:rgba(230,236,248,.06);color-scheme:dark}
+h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
+/* 課文字體放大 */
+.panel .ptext{font-size:calc(clamp(24px,3vw,34px) * var(--fs));line-height:1.75}
+.dlg{display:flex;flex-direction:column;gap:.55em}
+.dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;font-size:calc(clamp(22px,2.8vw,32px) * var(--fs));line-height:1.55}
+.dl b{font-family:var(--display);white-space:nowrap}
+.dl .spk1{color:var(--amber)}.dl .spk2{color:var(--moss)}
+.dl.note{display:block;color:var(--muted);font-style:italic;font-size:calc(clamp(16px,2vw,22px) * var(--fs))}
+.dl .w{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:3px dotted var(--moss);cursor:pointer}
+.dl .w.on{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+@media (max-width:560px){.dl{grid-template-columns:1fr;gap:0}}
+/* 題型 */
+.qlock{pointer-events:none;opacity:.6}
+.listenbar .qsay{font-style:italic;font-weight:500}
+.spell-in.ok{border-color:var(--good);color:var(--good)}
+.spell-in.shake{animation:sh .3s}
+.scline.vert,.scbank.vert{flex-direction:column;align-items:stretch}
+.vert .chunk{text-align:left}
+.vert .chunk b{color:var(--amber);margin-right:6px}
+#gstage{gap:14px}
+#gstage .opt,#gstage .tile,.chal .tile{font-size:calc(clamp(17px,2.1vw,22px) * var(--fs))}
+.bzprompt{font-size:calc(clamp(22px,3vw,34px) * var(--fs))}
+.bzrules{text-align:left;max-width:680px;margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.timebar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.timebar i{display:block;height:100%;width:0;background:var(--amber)}
+.buzzbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:center}
+.buzz{--tc:var(--t1);border:3px solid var(--tc);background:var(--paper);color:var(--tc);border-radius:14px;padding:12px 8px;font:inherit;font-weight:800;font-size:calc(clamp(18px,2.4vw,26px) * var(--fs));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.buzz.t2{--tc:var(--t2)}.buzz.t3{--tc:var(--t3)}.buzz.t4{--tc:var(--t4)}.buzz.t5{--tc:var(--t5)}.buzz.t6{--tc:var(--t6)}
+.buzz small{font-family:var(--mono);font-size:.55em;opacity:.75}
+.buzz em{font-style:normal;color:var(--bad);font-size:.7em}
+.buzz:hover:not(:disabled){background:color-mix(in srgb,var(--tc) 12%,var(--paper))}
+.buzz.on{background:var(--tc);color:var(--paper)}
+.buzz:disabled{opacity:.4;cursor:default}.buzz.on:disabled{opacity:1}
+
+.hud .objective{position:static;transform:none;flex:0 0 100%;max-width:none;background:none;padding:0;text-align:center;border-radius:0}
+
+/* ================= U5 文法教室（大字版） ================= */
+#v-grammar{font-size:calc(20px * var(--fs));line-height:1.65}
+#v-grammar .g5nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#v-grammar .g5nav button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 6px;font:inherit;font-weight:800;font-size:calc(19px * var(--fs));cursor:pointer;line-height:1.25}
+#v-grammar .g5nav button small{display:block;font-weight:500;font-size:calc(13px * var(--fs));color:var(--muted)}
+#v-grammar .g5nav button[aria-current="true"]{background:var(--moss);border-color:var(--moss);color:var(--paper)}
+#v-grammar .g5nav button[aria-current="true"] small{color:inherit;opacity:.85}
+@media (max-width:620px){#v-grammar .g5nav{grid-template-columns:repeat(2,1fr)}}
+.g5card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,30px);display:flex;flex-direction:column;gap:14px}
+.g5card h2{font-family:var(--display);font-size:calc(clamp(26px,4.5vw,34px) * var(--fs));margin:0;line-height:1.2}
+.g5card h2 small{display:block;font-family:var(--body);font-size:calc(17px * var(--fs));color:var(--muted);font-weight:500;margin-top:4px}
+.g5card h3{font-size:calc(23px * var(--fs));margin:8px 0 0;color:var(--moss)}
+.g5card p{margin:0}
+.g5formula{font-family:var(--display);font-weight:800;font-size:calc(clamp(22px,4vw,30px) * var(--fs));background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:12px 16px;text-align:center}
+.g5diagram{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;font-size:calc(22px * var(--fs))}
+.g5diagram span{border-radius:10px;padding:8px 14px;font-weight:700;display:flex;flex-direction:column;align-items:center}
+.g5diagram span small{font-size:calc(14px * var(--fs));font-weight:500;opacity:.8}
+.g5diagram .n{background:var(--moss-soft);color:var(--moss)}
+.g5diagram .m{background:var(--amber-soft);color:var(--amber);border:2px dashed var(--amber)}
+.g5diagram .r{background:var(--bg);color:var(--ink)}
+.g5ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.g5ex li{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:calc(22px * var(--fs));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.g5ex li .zh{font-size:calc(16px * var(--fs));color:var(--muted);font-weight:500;width:100%}
+.g5ex mark,.g5k{background:var(--amber-soft);color:var(--amber);border-radius:5px;padding:0 4px;font-weight:700}
+.g5tbl{width:100%;border-collapse:collapse;font-size:calc(19px * var(--fs))}
+.g5tbl th,.g5tbl td{border-bottom:1.5px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.g5tbl th{background:var(--moss-soft);color:var(--moss)}
+.g5scroll{overflow-x:auto}
+.g5two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.g5two{grid-template-columns:1fr}}
+.g5box{border-radius:12px;padding:14px 16px;background:var(--bg)}
+.g5box b{font-size:calc(26px * var(--fs));font-family:var(--display)}
+.g5note{border-left:5px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:calc(18px * var(--fs))}
+.gsay{border:0;background:var(--moss-soft);color:var(--moss);border-radius:999px;width:2.1em;height:2.1em;cursor:pointer;font-size:calc(16px * var(--fs));flex:none}
+.g5bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.g5good{color:var(--good);font-weight:700}
+.g5chips{display:flex;flex-wrap:wrap;gap:8px}
+.g5chips button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:calc(17px * var(--fs));font-weight:700;cursor:pointer}
+.g5chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.g5play{min-height:340px}
+.g5top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:calc(16px * var(--fs));color:var(--muted)}
+.g5q{font-size:calc(clamp(26px,4.6vw,36px) * var(--fs));font-weight:800;line-height:1.35;font-family:var(--display);text-wrap:balance}
+.g5qzh{font-size:calc(18px * var(--fs));color:var(--muted)}
+.g5opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.g5opts button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:16px;font:inherit;font-size:calc(22px * var(--fs));font-weight:700;cursor:pointer;text-align:center}
+.g5opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--paper));color:var(--good)}
+.g5opts button.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.g5opts button:disabled{cursor:default}
+.g5fb{border-radius:12px;padding:12px 16px;font-size:calc(19px * var(--fs));background:var(--bg)}
+.g5fb.ok{background:color-mix(in srgb,var(--good) 14%,var(--paper));color:var(--good)}
+.g5fb.no{background:var(--bad-soft);color:var(--bad)}
+.g5fb .why{color:var(--ink);display:block;margin-top:4px;font-size:calc(17px * var(--fs))}
+.g5in{font:inherit;font-size:calc(22px * var(--fs));padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.g5in.ok{border-color:var(--good)}.g5in.no{border-color:var(--bad)}
+.g5line{min-height:70px;border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g5tiles{display:flex;flex-wrap:wrap;gap:8px}
+.g5tile{border:2px solid var(--moss);background:var(--moss-soft);color:var(--moss);border-radius:10px;padding:10px 14px;font:inherit;font-size:calc(22px * var(--fs));font-weight:700;cursor:pointer}
+.g5tile.used{opacity:.25;pointer-events:none}
+.g5words{display:flex;flex-wrap:wrap;gap:6px;font-size:calc(26px * var(--fs))}
+.g5words button{border:2px solid transparent;background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}
+.g5words button.no{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.g5words button.ok{border-color:var(--good);color:var(--good)}
+.g5bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g5bins button{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:18px 8px;font:inherit;font-size:calc(21px * var(--fs));font-weight:800;cursor:pointer;color:var(--ink)}
+.g5bins button small{display:block;font-size:calc(15px * var(--fs));color:var(--muted);font-weight:500}
+.g5timer{font-family:var(--display);font-weight:800;font-size:calc(26px * var(--fs));color:var(--amber)}
+.g5timer.hot{color:var(--bad)}
+.g5end{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.g5end .g5big{font-family:var(--display);font-size:calc(56px * var(--fs));font-weight:800;color:var(--moss);line-height:1}
+/* worksheet */
+.g5id{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media (max-width:620px){.g5id{grid-template-columns:1fr 1fr}.g5id label:first-child{grid-column:1/-1}}
+.g5id label{display:flex;flex-direction:column;font-size:calc(15px * var(--fs));color:var(--muted);font-weight:700;gap:4px}
+.g5id input{font:inherit;font-size:calc(20px * var(--fs));padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.g5sec{display:flex;flex-direction:column;gap:12px}
+.g5sec>h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:6px}
+.g5sec>h3 small{font-size:calc(15px * var(--fs));color:var(--muted);font-weight:500}
+.g5item{background:var(--bg);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.g5item.ok{border-color:var(--good)}.g5item.no{border-color:var(--bad)}
+.g5item .qt{font-size:calc(21px * var(--fs));font-weight:700}
+.g5item .ab{display:flex;flex-wrap:wrap;gap:8px}
+.g5item .ab label{display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:calc(19px * var(--fs))}
+.g5item .ab input{width:1.1em;height:1.1em}
+.g5item .ans{font-size:calc(17px * var(--fs));color:var(--good);font-weight:700}
+.g5item .ans.bad{color:var(--bad)}
+.g5item textarea,.g5item .g5in{font-size:calc(20px * var(--fs))}
+.g5item textarea{font:inherit;width:100%;min-height:220px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);line-height:1.7}
+.g5score{position:sticky;bottom:10px;z-index:3;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:calc(19px * var(--fs));box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.g5score .btn{border-color:var(--paper)}
+.g5check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;font-size:calc(17px * var(--fs))}
+.g5hide{filter:blur(7px);user-select:none;cursor:pointer}
+#g5pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+#g5pick button{border-radius:14px;padding:10px 12px;text-align:left;line-height:1.3}
+
+.hud .objective span{display:inline-block;background:var(--world-glass);color:var(--world-ink);border-radius:999px;padding:6px 16px;max-width:100%}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="tag">Unit 4 · Smart Tech · Now AI Can See</div>
+      <h1>國中B5U4 <em>Do You Know Where the File Is?</em></h1>
+      <p class="sub">班級活動版：吊死鬼單字 · 3D 智慧之家 · 搶答擂台 · <b>U5 文法教室</b>（介系詞片語＋關係子句）</p>
+    </div>
+    <div class="stats"><div class="fsz" role="group" aria-label="字體大小"><button id="fsDown" title="字體縮小">A−</button><button id="fsUp" title="字體放大">A+</button></div><button class="btn" id="pageFull">全螢幕</button>
+      <div class="stat"><b id="sStreak">0</b><span>連續答對</span></div>
+      <div class="stat"><b id="sBest">0</b><span>單字最佳</span></div>
+    </div>
+  </header>
+
+  <nav class="views" id="views">
+    <button data-v="words">吊死鬼單字</button>
+    <button data-v="read">3D 智慧之家</button>
+    <button data-v="games">搶答擂台</button>
+    <button data-v="grammar">U5 文法教室</button>
+  </nav>
+  <section class="teams">
+    <div class="row"><span class="label" style="margin:0">班級競賽</span>
+      <div class="seg" id="tcount"><button data-n="0">個人練習</button><button data-n="2">2 隊</button><button data-n="3">3 隊</button><button data-n="4">4 隊</button><button data-n="5">5 隊</button><button data-n="6">6 隊</button></div>
+      <span class="spacer"></span><button class="btn primary" id="wheelBtn">快樂大輪盤</button><button class="btn" id="wheelAuto" aria-pressed="true">隨機輪盤：開</button><button class="btn" id="timer">計時 30 秒</button><button class="btn" id="treset">分數歸零</button></div>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
+  <div id="v-words" class="view">
+  <section>
+    <div class="label">選擇單字組</div>
+    <div class="chips" id="decks"></div>
+  </section>
+
+
+  <main class="stage" id="stage" aria-live="polite"></main>
+  <footer>課堂玩法：各隊輪流猜字母。猜中一個字母 +1 分並繼續；猜錯換下一隊。解出整個單字再 +3 分（用過提示只 +1）。電腦可直接用鍵盤打字母，Enter 換下一個字。</footer>
+  </div>
+  <div id="v-read" class="view" hidden>
+    <div class="worldwrap" id="worldwrap">
+      <div id="world"></div>
+      <div class="hud"><div class="frags" id="frags"></div>
+        <div class="hudbtns" id="hudbtns"><button class="hbtn" id="btnDex">智慧科技圖鑑</button><button class="hbtn" id="btnHelp">操作說明</button><button class="hbtn" id="btnReset">重新開始</button><button class="hbtn" id="btnFull">全螢幕</button></div><div class="objective" id="objective"><span></span></div></div>
+      <button class="interact" id="interact" hidden></button>
+      <div class="joy" id="joy" aria-label="移動搖桿"><div class="knob" id="knob"></div></div>
+      <div class="panel" id="panel" hidden></div>
+      <div class="help" id="help"><div class="helpcard">
+        <div class="tag">Noodle Smart House Expo</div><h2>Noodle 智慧之家</h2>
+        <p>沿著展廳走過 7 個展區：D1–D3 是三段對話，R1–R4 是閱讀「Now AI Can See」的四段。在展區按「查看」：讀課文 → 重點整理 → 文法重點 → 小組討論 → 出題挑戰。每區答對 3 題取得 AI 晶片，集滿 7 片就能解鎖智慧之家。</p>
+        <ul><li><b>電腦／投影：</b>WASD 或方向鍵移動，拖曳滑鼠轉視角，E 鍵查看展品</li><li><b>平板／手機：</b>左下搖桿移動，拖曳畫面轉視角（直式、橫式都可）</li><li><b>班級競賽：</b>選擇、是非、聽力題 +2；填空、重組、排序、配對題 +3。答錯換下一隊（+1），答對後可能觸發快樂大輪盤</li><li><b>智慧科技圖鑑：</b>兩側牆上有 8 張海報，走到橘色光圈可看英文介紹、聽朗讀並回答 Quick check</li><li>左上角 D1–R4 可直接傳送到該展區</li></ul>
+        <button class="btn primary" id="helpGo">開始探索</button></div></div>
+      <div class="loading" id="loading">載入 3D 展廳中…</div>
+    </div>
+  </div>
+  <div id="v-games" class="view" hidden>
+    <div><div class="label">搶答題目類別</div><div class="chips" id="gpick"></div></div>
+    <main class="stage" id="gstage" aria-live="polite"></main>
+  </div>
+  <div id="v-grammar" class="view" hidden>
+    <nav class="g5nav" id="g5nav">
+      <button data-s="learn">📘 文法講解<small>Grammar Focus</small></button>
+      <button data-s="games">🎮 文法遊戲<small>6 Games</small></button>
+      <button data-s="sheet">✏️ 學生練習卷<small>自動批改</small></button>
+      <button data-s="teacher">🧑‍🏫 教師區<small>流程・解答</small></button>
+    </nav>
+    <div id="g5body" style="display:flex;flex-direction:column;gap:18px"></div>
+  </div>
+</div>
+
+<div class="wheelov" id="wheelov" hidden><div class="wheelcard">
+  <div class="tag">Lucky Wheel</div><h2>快樂大輪盤</h2>
+  <div class="wheelbox"><div class="wptr"></div><canvas id="wheelcv" width="560" height="560"></canvas></div>
+  <div class="wres" id="wres"></div><div class="row" id="wact"></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DECKS = {
+ dlg:{name:"Dialogue",zh:"對話字彙 15 字",items:[
+  ["gate","n.","大門","a door in a wall or fence outside a building","People can't get into the building because the gate isn't open."],
+  ["file","n.","檔案","a place on a computer where you keep your work","Ela couldn't remember where she saved her file."],
+  ["quiz","n.","小考","a short test","Van Gogh even gave us a quiz!"],
+  ["blackboard","n.","黑板","a dark board that teachers write on","What did the teacher write on the blackboard?"],
+  ["chalk","n.","粉筆","a white stick you use to write on a blackboard","The boy is drawing with a piece of chalk."],
+  ["honey","n.","親愛的（稱呼）","a name you call someone you love","You're late, honey."],
+  ["save","v.","儲存","to keep your work on a computer","Can you tell me how to save a file?"],
+  ["through","prep.","透過；憑藉","by using something","We visited many museums through VR."],
+  ["screen","n.","螢幕","the flat part of a phone or computer that shows pictures and words","Do you know why the screen is showing ERROR?"],
+  ["error","n.","錯誤","a mistake","He seldom makes errors."],
+  ["button","n.","按鈕；鈕扣","a small thing you push to make a machine work","I'm sure I pushed the right buttons."],
+  ["enter","v.","輸入；進入","to put numbers or words into a machine","You should enter the new code."],
+  ["wake word","n.","喚醒字詞","the word you say to wake up a voice assistant","We changed the wake word last night."],
+  ["whether","conj.","是否","if or not","How did Noodle know whether I'd like it or not?"],
+  ["list","n.","清單","a group of things that you write down one by one","It has a list of your favorite songs."]]},
+ theme:{name:"Theme Words",zh:"主題字彙 10 字",items:[
+  ["voice assistant","n.","語音助理","a computer helper that listens to your voice and does things for you","What can you ask your voice assistant to do?"],
+  ["machine","n.","機器","a thing with moving parts that does work for people","Hi Noodle, turn on the coffee machine."],
+  ["dozen","n.","（一）打","twelve","Hi Noodle, order a dozen eggs from the supermarket."],
+  ["boil","v.","煮沸","to heat water until it is very hot and makes bubbles","Hi Noodle, tell me to boil water in 30 minutes."],
+  ["refrigerator","n.","冰箱","a machine that keeps food cold","A refrigerator helps food stay cold and last longer."],
+  ["upload","v.","上傳","to send a file from your computer or phone to the Internet","Hi Noodle, upload the photos to the cloud."],
+  ["e-mail","n.","電子郵件","a letter you send from a computer or phone","Hi Noodle, read my e-mails to me."],
+  ["key","n.","鑰匙","a small metal thing that opens a lock","Remember that I put my key in the drawer."],
+  ["cloud","n.","雲端","a place on the Internet where you can save files","We couldn't upload pictures to the cloud because there was no Wi-Fi."],
+  ["type","v.","打字","to write with a keyboard","Hi Noodle, type a letter for me."]]},
+ read:{name:"Reading",zh:"閱讀字彙 14 字",items:[
+  ["rise","n.","興起；上升","the act of becoming more popular or going up","With the rise of AI, new AI tools appear every few days."],
+  ["collect","v.","收集","to bring things together","One of AI's latest abilities is to collect information from pictures."],
+  ["lamp","n.","檯燈","a light that stands on a table or the floor","AI can help plan where to place a lamp or a couch."],
+  ["couch","n.","沙發","a long, soft seat for two or more people","The man found a cellphone on the couch."],
+  ["heat","v.","加熱","to make something hot","AI can tell you how to heat it up."],
+  ["appear","v.","出現","to start to be seen","New AI tools appear every few days."],
+  ["place","v.","放置","to put something somewhere","Where should we place the new lamp?"],
+  ["fat","n.","脂肪","the oily part of food","AI can tell how much fat the food has."],
+  ["cellphone","n.","手機","a phone you can carry with you","People can point their cellphone cameras at signs or menus."],
+  ["correct","v.","更正","to make something right","Then AI can correct their mistakes."],
+  ["point","v.","對準；指","to hold something so that it faces a person or thing","Point your camera at the menu."],
+  ["code","n.","碼","a group of numbers or letters that opens something","You should enter the new code, 6757."],
+  ["ability","n.","能力","the power or skill to do something","One of AI's latest abilities is to see."],
+  ["translate","v.","翻譯","to change words into another language","AI can translate the words on signs or menus."]]},
+ warm:{name:"Warm-up",zh:"暖身字彙 5 字",items:[
+  ["headset","n.","頭戴式裝置","a machine you wear on your head","With a VR headset, I can experience the virtual world."],
+  ["virtual","adj.","虛擬的","made by a computer, not real","I can experience the virtual world."],
+  ["drone","n.","無人機","a small flying machine that people control from the ground","A drone can take videos from above."],
+  ["remind","v.","提醒","to help someone remember something","The smart water bottle reminds me to drink water."],
+  ["lock","n.","鎖","a thing that keeps a door closed","With a smart door lock, I can open the door without a key."]]}
+};
+const MODES=["hang"];
+let state={deck:"dlg",mode:"hang",streak:0};
+try{const s=JSON.parse(localStorage.getItem("b5u4words")||"{}");if(DECKS[s.deck])state.deck=s.deck;if(MODES.includes(s.mode))state.mode=s.mode}catch(e){}
+const $=s=>document.querySelector(s), stage=$("#stage");
+const pool=()=>state.deck==="all"?Object.values(DECKS).flatMap(d=>d.items):DECKS[state.deck].items;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){try{localStorage.setItem("b5u4words",JSON.stringify({deck:state.deck,mode:state.mode}))}catch(e){}}
+function bestKey(){return "b5u4best-"+state.mode+"-"+state.deck}
+function getBest(){try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}}
+function setBest(v,lowerIsBetter){const b=getBest();if(!b||(lowerIsBetter?v<b:v>b)){try{localStorage.setItem(bestKey(),v)}catch(e){}}updateStats()}
+function updateStats(){$("#sStreak").textContent=state.streak;const b=getBest();$("#sBest").textContent=state.mode==="match"?(b?b+"s":"–"):(state.mode==="cards"?"–":b)}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function markEx(ex,w){if(!ex)return"";const stem=w.split(" ")[0].replace(/e$|y$/,"").slice(0,Math.max(3,w.length-2));return esc(ex).replace(new RegExp("\\b("+stem.replace(/[-]/g,"\\-")+"[a-z-]*)","i"),"<mark>$1</mark>")}
+
+function renderDecks(){
+  const el=$("#decks");const total=Object.values(DECKS).reduce((n,d)=>n+d.items.length,0);
+  const list=[...Object.entries(DECKS).map(([k,d])=>[k,d.zh.replace(/\s?\d+.*/,""),d.items.length]),["all","全部混合",total]];
+  el.innerHTML=list.map(([k,n,c])=>`<button class="chip" data-d="${k}" aria-pressed="${k===state.deck}">${n}<small>${c}</small></button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.deck=b.dataset.d;save();renderDecks();render()});
+}
+
+
+
+/* ================= 班級競賽（隊伍計分） ================= */
+const TEAMDEF=["A 隊","B 隊","C 隊","D 隊","E 隊","F 隊"];
+let teams={n:2,cur:0,score:[0,0,0,0,0,0],names:[...TEAMDEF]};
+try{const t=JSON.parse(localStorage.getItem("b5u4teams")||"null");if(t&&Array.isArray(t.score))teams=Object.assign(teams,t)}catch(e){}
+while(teams.score.length<6)teams.score.push(0);while(teams.names.length<6)teams.names.push(TEAMDEF[teams.names.length]);if(teams.n>6)teams.n=6;
+function saveT(){try{localStorage.setItem("b5u4teams",JSON.stringify(teams))}catch(e){}}
+function renderTeams(){
+  document.querySelectorAll("#tcount button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===teams.n));
+  $("#wheelBtn").hidden=$("#wheelAuto").hidden=!teams.n;const g=$("#tgrid");g.hidden=!teams.n;if(!teams.n){g.innerHTML="";return}
+  g.innerHTML=Array.from({length:teams.n},(_,i)=>`<div class="team t${i+1}" data-i="${i}" aria-current="${i===teams.cur}">
+    <div class="tname"><input id="tname${i}" value="${esc(teams.names[i])}" aria-label="隊名"><span class="turn">輪到我們</span></div>
+    <div class="tscore">${teams.score[i]}</div>
+    <div class="row tbtns"><button class="mini" data-a="-1">−1</button><button class="mini" data-a="1">+1</button><span class="spacer"></span><button class="mini" data-a="go">換我們</button></div></div>`).join("");
+  g.querySelectorAll(".team").forEach(c=>{const i=+c.dataset.i;
+    c.querySelector("input").onchange=e=>{teams.names[i]=e.target.value||TEAMDEF[i];saveT()};
+    c.querySelectorAll(".mini").forEach(b=>b.onclick=()=>{if(b.dataset.a==="go")teams.cur=i;else teams.score[i]=Math.max(0,teams.score[i]+(+b.dataset.a));saveT();renderTeams()})});
+}
+function award(p){if(!teams.n)return;teams.score[teams.cur]+=p;saveT();renderTeams();
+  const c=document.querySelector(`.team[data-i="${teams.cur}"] .tscore`);if(c){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
+function nextTeam(){if(!teams.n)return;teams.cur=(teams.cur+1)%teams.n;saveT();renderTeams()}
+function curTeamName(){return teams.n?teams.names[teams.cur]:""}
+document.querySelectorAll("#tcount button").forEach(b=>b.onclick=()=>{teams.n=+b.dataset.n;teams.cur=0;saveT();renderTeams()});
+let resetArm=0;
+$("#treset").onclick=()=>{const b=$("#treset");if(Date.now()-resetArm<3000){teams.score=[0,0,0,0,0,0];teams.cur=0;saveT();renderTeams();b.textContent="分數歸零";resetArm=0}else{resetArm=Date.now();b.textContent="再按一次確認";setTimeout(()=>b.textContent="分數歸零",3000)}};
+let timerId=null;
+$("#timer").onclick=()=>{const b=$("#timer");if(timerId){clearInterval(timerId);timerId=null;b.textContent="計時 30 秒";b.classList.remove("hot");return}
+  let t=30;b.textContent=`剩 ${t} 秒`;timerId=setInterval(()=>{t--;b.textContent=`剩 ${t} 秒`;if(t<=10)b.classList.add("hot");
+    if(t<=0){clearInterval(timerId);timerId=null;b.textContent="時間到！";beep();setTimeout(()=>{b.textContent="計時 30 秒";b.classList.remove("hot")},2500)}},1000)};
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}}
+function bump(ok){state.streak=ok?state.streak+1:0;updateStats();if(ok){award(1);wheelTick(teams.cur)}else nextTeam()}
+
+
+/* ================= 快樂大輪盤 ================= */
+const WSEG=[["+5","p5","#2E7D4F"],["別組 −5","o5","#2F5F9E"],["+10","p10","#C9711E"],["偷 5 分","steal","#8A3F7A"],["自己 −5","m5","#7A5A3C"],["交換分數","swap","#1E7A78"],["+5","p5","#3C9463"],["歸零","zero","#5D6B63"],["+10","p10","#DB8A3A"],["別組 −10","o10","#1E4A8A"],["全部偷走","stealall","#6A2F8A"],["偷 5 分","steal","#A3558F"],["送分給別組","give","#A0642A"],["大爆炸","bomb","#B8432F"]];
+let wheelOpen=false,wheelAuto=true,sinceWheel=0,wheelRot=0,wheelWho=0;
+try{if(localStorage.getItem("b5u4wheel")==="off")wheelAuto=false}catch(e){}
+function drawWheel(){const cv=$("#wheelcv"),g=cv.getContext("2d"),R=cv.width/2,st=Math.PI*2/WSEG.length;g.clearRect(0,0,cv.width,cv.height);
+  WSEG.forEach(([t,k,c],i)=>{const a0=-Math.PI/2+i*st;g.beginPath();g.moveTo(R,R);g.arc(R,R,R-6,a0,a0+st);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle="#fff";g.lineWidth=3;g.stroke();
+    g.save();g.translate(R,R);g.rotate(a0+st/2);g.textAlign="right";g.textBaseline="middle";g.fillStyle="#fff";g.font=`800 ${k==="bomb"?30:t.length>4?23:26}px "Bricolage Grotesque","Noto Sans TC",sans-serif`;g.fillText(t,R-26,0);g.restore()});
+  g.beginPath();g.arc(R,R,44,0,7);g.fillStyle="#fff";g.fill();g.beginPath();g.arc(R,R,30,0,7);g.fillStyle="#1D2a23";g.fill()}
+function wtone(f,d,at,vol=.12){try{wtone.a=wtone.a||new (window.AudioContext||window.webkitAudioContext)();const a=wtone.a,o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+at;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function wheelTick(ti){if(!teams.n||!wheelAuto||wheelOpen)return;sinceWheel++;if(sinceWheel>=3&&(Math.random()<.3||sinceWheel>=7))setTimeout(()=>openWheel(ti),900)}
+function tname(i){return `<b style="color:var(--t${i+1})">${esc(teams.names[i])}</b>`}
+function openWheel(ti){if(wheelOpen||!teams.n)return;wheelOpen=true;sinceWheel=0;wheelWho=Math.min(ti,teams.n-1);const ov=$("#wheelov");ov.hidden=false;ov.classList.remove("boom");drawWheel();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWheel);
+  [523,659,784,1047].forEach((f,k)=>wtone(f,.25,k*.1));
+  const ready=()=>{$("#wres").innerHTML=`${tname(wheelWho)} 獲得轉盤機會！`;
+    $("#wact").innerHTML=`<div class="seg" id="wwho">${Array.from({length:teams.n},(_,k)=>`<button data-i="${k}" aria-pressed="${k===wheelWho}">${esc(teams.names[k])}</button>`).join("")}</div><button class="btn primary wbig" id="wspin">轉！</button><button class="btn" id="wskip">略過</button>`;
+    $("#wact").querySelectorAll("#wwho button").forEach(b=>b.onclick=()=>{wheelWho=+b.dataset.i;ready()});
+    $("#wspin").onclick=spinWheel;$("#wskip").onclick=closeWheel};
+  ready()}
+function closeWheel(){$("#wheelov").hidden=true;wheelOpen=false}
+function spinWheel(){const idx=Math.random()*WSEG.length|0,seg=360/WSEG.length,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,dur=reduce?400:4200;
+  const cv=$("#wheelcv");cv.style.transitionDuration=dur+"ms";
+  wheelRot=wheelRot-(wheelRot%360)+360*6+(360-(idx+.5)*seg)+(Math.random()-.5)*seg*.6;cv.style.transform=`rotate(${wheelRot}deg)`;
+  $("#wact").innerHTML="";$("#wres").textContent="命運轉動中…";
+  if(!reduce)for(let k=1;k<=34;k++)wtone(900,.04,4.0*Math.pow(k/34,2.3),.06);
+  setTimeout(()=>resolveWheel(WSEG[idx][1]),dur+250)}
+function resolveWheel(kind){const who=wheelWho,sc=teams.score,others=Array.from({length:teams.n},(_,k)=>k).filter(k=>k!==who);
+  const done=msg=>{saveT();renderTeams();$("#wres").innerHTML=msg;$("#wact").innerHTML=`<button class="btn primary wbig" id="wdone">繼續上課</button>`;$("#wdone").onclick=closeWheel};
+  const pick=(label,fn)=>{$("#wres").innerHTML=`${tname(who)} 轉到「${label}」！選一隊：`;
+    $("#wact").innerHTML=others.map(k=>`<button class="btn wteam" data-i="${k}" style="border-color:var(--t${k+1});color:var(--t${k+1})">${esc(teams.names[k])}（${sc[k]} 分）</button>`).join("");
+    $("#wact").querySelectorAll(".wteam").forEach(b=>b.onclick=()=>fn(+b.dataset.i))};
+  if(kind==="p5"||kind==="p10"){const n=kind==="p5"?5:10;sc[who]+=n;[659,784,1047].forEach((f,k)=>wtone(f,.3,k*.12));done(`${tname(who)} 加 ${n} 分！`)}
+  else if(kind==="o5"||kind==="o10"){const n=kind==="o5"?5:10;pick(`別組扣 ${n} 分`,k=>{const lost=Math.min(n,sc[k]);sc[k]-=lost;wtone(220,.4,0);done(`${tname(k)} 被扣 ${lost} 分！`)})}
+  else if(kind==="steal"){pick("偷別組 5 分",k=>{const got=Math.min(5,sc[k]);sc[k]-=got;sc[who]+=got;[784,659,784,1047].forEach((f,j)=>wtone(f,.2,j*.1));done(got?`${tname(who)} 從 ${tname(k)} 偷走 ${got} 分！`:`${tname(k)} 沒有分數可以偷…`)})}
+  else if(kind==="m5"){const lost=Math.min(5,sc[who]);sc[who]-=lost;wtone(220,.4,0);done(`${tname(who)} 被扣 ${lost} 分…`)}
+  else if(kind==="stealall"){pick("偷走別組全部分數",k=>{const got=sc[k];sc[k]=0;sc[who]+=got;[784,659,784,1047,1319].forEach((f,j)=>wtone(f,.2,j*.1));done(got?`${tname(who)} 把 ${tname(k)} 的 ${got} 分全部偷走！`:`${tname(k)} 沒有分數可以偷…`)})}
+  else if(kind==="give"){pick("把自己的分數全部送給別組",k=>{const amt=sc[who];sc[k]+=amt;sc[who]=0;[523,440,349].forEach((f,j)=>wtone(f,.3,j*.15));done(amt?`${tname(who)} 的 ${amt} 分全部送給 ${tname(k)}！`:`${tname(who)} 沒有分數可以送，逃過一劫！`)})}
+  else if(kind==="swap"){pick("和別組交換分數",k=>{const a=sc[who];sc[who]=sc[k];sc[k]=a;[659,880,659,880].forEach((f,j)=>wtone(f,.15,j*.1));done(`${tname(who)}（${sc[who]} 分）和 ${tname(k)}（${sc[k]} 分）交換分數！`)})}
+  else if(kind==="zero"){sc[who]=0;[392,330,262].forEach((f,k)=>wtone(f,.35,k*.18));done(`${tname(who)} 分數歸零…`)}
+  else{for(let k=0;k<sc.length;k++)sc[k]=0;$("#wheelov").classList.add("boom");[110,90,70,55].forEach((f,k)=>wtone(f,.5,k*.08,.25));done(`大爆炸！全體歸零，重新開始！`)}}
+$("#wheelBtn").onclick=()=>openWheel(teams.cur);
+function syncWheelAuto(){const b=$("#wheelAuto");b.textContent=`隨機輪盤：${wheelAuto?"開":"關"}`;b.setAttribute("aria-pressed",wheelAuto)}
+$("#wheelAuto").onclick=()=>{wheelAuto=!wheelAuto;try{localStorage.setItem("b5u4wheel",wheelAuto?"on":"off")}catch(e){}syncWheelAuto()};syncWheelAuto();
+
+
+/* ================= 字體大小 ================= */
+const FS_STEPS=[1,1.2,1.4,1.6,1.8];let fsI=1;
+try{const v=+localStorage.getItem("b5u4fs");if(v>=0&&v<FS_STEPS.length&&localStorage.getItem("b5u4fs")!==null)fsI=v}catch(e){}
+function applyFS(){document.documentElement.style.setProperty("--fs",FS_STEPS[fsI]);$("#fsDown").disabled=fsI===0;$("#fsUp").disabled=fsI===FS_STEPS.length-1;try{localStorage.setItem("b5u4fs",fsI)}catch(e){}}
+$("#fsDown").onclick=()=>{if(fsI>0){fsI--;applyFS()}};$("#fsUp").onclick=()=>{if(fsI<FS_STEPS.length-1){fsI++;applyFS()}};applyFS();
+/* ================= 全螢幕 ================= */
+function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function syncFS(on){document.body.classList.toggle("fs",on);$("#pageFull").textContent=on?"離開全螢幕":"全螢幕"}
+function setFS(want){const d=document,el=d.documentElement;
+  try{if(want){const r=el.requestFullscreen||el.webkitRequestFullscreen;if(!r)return syncFS(true);const p=r.call(el);if(p&&p.catch)p.catch(()=>syncFS(true));syncFS(true)}
+    else{if(fsOn()){const x=d.exitFullscreen||d.webkitExitFullscreen;const p=x.call(d);if(p&&p.catch)p.catch(()=>{})}syncFS(false)}}catch(e){syncFS(want)}}
+$("#pageFull").onclick=()=>setFS(!document.body.classList.contains("fs"));
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!fsOn()){syncFS(false);const w=$("#worldwrap");if(w.classList.contains("full")){w.classList.remove("full");$("#btnFull").textContent="全螢幕"}}}));
+
+/* ================= 吊死鬼 Hangman ================= */
+const MAXW=6;
+let hang={list:[],i:0,score:0,clue:"both"};
+try{const c=localStorage.getItem("b5u4clue");if(["both","zh","def"].includes(c))hang.clue=c}catch(e){}
+function hangman(){hang.list=shuffle(pool()).slice(0,10);hang.i=0;hang.score=0;hangRound()}
+function hangRound(){
+  if(hang.i>=hang.list.length){setBest(hang.score);hang.key=null;
+    stage.innerHTML=`<div class="result"><div class="cat">Round complete</div><div class="big">${hang.score} / ${hang.list.length}</div><div>猜對的單字數</div><button class="btn primary" id="again">再來 10 個字</button></div>`;$("#again").onclick=hangman;return}
+  const [w,p,z,d,e]=hang.list[hang.i],T=w.toUpperCase();
+  const guessed=new Set();let wrong=0,over=false,hinted=false;
+  stage.innerHTML=`<div class="row"><span class="cat">Word ${hang.i+1} / ${hang.list.length}</span><span class="spacer"></span>
+    <div class="seg" id="clueSeg"><button data-c="both">中文＋定義</button><button data-c="zh">只給中文</button><button data-c="def">只給英文定義</button></div></div>
+   <div class="hang">
+    <svg viewBox="0 0 200 220" class="gallows" aria-label="剩餘機會">
+      <g class="frame"><line x1="20" y1="208" x2="130" y2="208"/><line x1="50" y1="208" x2="50" y2="14"/><line x1="50" y1="14" x2="140" y2="14"/><line x1="50" y1="44" x2="80" y2="14"/><line x1="140" y1="14" x2="140" y2="40"/></g>
+      <circle class="part" data-n="0" cx="140" cy="60" r="20"/><line class="part" data-n="1" x1="140" y1="80" x2="140" y2="140"/>
+      <line class="part" data-n="2" x1="140" y1="96" x2="114" y2="124"/><line class="part" data-n="3" x1="140" y1="96" x2="166" y2="124"/>
+      <line class="part" data-n="4" x1="140" y1="140" x2="118" y2="180"/><line class="part" data-n="5" x1="140" y1="140" x2="162" y2="180"/>
+    </svg>
+    <div class="hclue"><div class="turnbadge" id="turnb"></div>
+      <div class="zh" id="hz">${esc(z)} <span class="pos">${esc(p)}</span></div><div class="def" id="hd">${esc(d)}</div>
+      <div class="lives" id="lives"></div></div>
+   </div>
+   <div class="slots" id="slots"></div>
+   <div class="kb" id="kb">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L=>`<button class="key" data-l="${L}">${L}</button>`).join("")}</div>
+   <div class="row"><button class="btn" id="hhint">提示一個字母（扣 1 次機會）</button><button class="btn" id="hreveal">揭曉答案</button><button class="speak" id="say">聽發音</button><span class="spacer"></span><button class="btn primary" id="hnext" hidden>下一個字 →</button></div>
+   <div class="feedback" id="fb"></div><div class="ex" id="hex" hidden></div>`;
+  function applyClue(){$("#hz").hidden=hang.clue==="def";$("#hd").hidden=hang.clue==="zh";document.querySelectorAll("#clueSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===hang.clue))}
+  document.querySelectorAll("#clueSeg button").forEach(b=>b.onclick=()=>{hang.clue=b.dataset.c;try{localStorage.setItem("b5u4clue",hang.clue)}catch(e){}applyClue()});applyClue();
+  function draw(){
+    $("#slots").innerHTML=T.split("").map(c=>/[A-Z]/.test(c)?`<span class="slot ${over&&!guessed.has(c)?"miss":""}">${guessed.has(c)||over?c:""}</span>`:`<span class="slot sep">${c===" "?"":c}</span>`).join("");
+    document.querySelectorAll(".gallows .part").forEach(el=>el.classList.toggle("on",+el.dataset.n<wrong));
+    $("#lives").innerHTML=`剩 <b>${MAXW-wrong}</b> 次機會`;
+    $("#turnb").textContent=teams.n&&!over?`輪到：${curTeamName()}`:"";$("#turnb").hidden=!(teams.n&&!over);
+  }
+  function end(win){over=true;draw();document.querySelectorAll(".key").forEach(k=>k.disabled=true);$("#hnext").hidden=false;$("#hhint").disabled=true;$("#hreveal").disabled=true;
+    if(win){hang.score++;state.streak++;award(hinted?1:3)}else{state.streak=0}updateStats();
+    $("#fb").className="feedback "+(win?"ok":"no");$("#fb").textContent=win?`${teams.n?curTeamName()+" ":""}猜中了！${w} = ${z}${teams.n?`（+${hinted?1:3} 分）`:""}`:`答案是 ${w}（${z}）`;
+    if(e){$("#hex").hidden=false;$("#hex").innerHTML=markEx(e,w)}speak(w);if(teams.n&&win){wheelTick(teams.cur);nextTeam()}}
+  function guess(L){if(over||guessed.has(L))return;guessed.add(L);const k=document.querySelector(`.key[data-l="${L}"]`);k.disabled=true;
+    if(T.includes(L)){k.classList.add("hit");award(1)}else{k.classList.add("miss");wrong++;nextTeam()}
+    draw();if(T.split("").every(c=>!/[A-Z]/.test(c)||guessed.has(c)))end(true);else if(wrong>=MAXW)end(false)}
+  hang.key=L=>guess(L);hang.next=()=>{if(over){hang.i++;hangRound()}};
+  document.querySelectorAll(".key").forEach(k=>k.onclick=()=>guess(k.dataset.l));
+  $("#hhint").onclick=()=>{if(over||wrong>=MAXW-1)return;const left=[...new Set(T.replace(/[^A-Z]/g,""))].filter(c=>!guessed.has(c));if(!left.length)return;
+    hinted=true;wrong++;const L=left[Math.random()*left.length|0];guessed.add(L);const k=document.querySelector(`.key[data-l="${L}"]`);k.disabled=true;k.classList.add("hit");draw();
+    if(T.split("").every(c=>!/[A-Z]/.test(c)||guessed.has(c)))end(true)};
+  $("#hreveal").onclick=()=>end(false);
+  $("#say").onclick=()=>speak(w);$("#hnext").onclick=hang.next;
+  draw();
+}
+document.addEventListener("keydown",e=>{if(wheelOpen||$("#v-words").hidden||e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey)return;
+  if(/^[a-z]$/i.test(e.key)&&hang.key)hang.key(e.key.toUpperCase());if(e.key==="Enter"&&hang.next)hang.next()});
+function render(){updateStats();hangman()}
+
+
+/* ================= 課文資料：3 段對話 + 4 段閱讀 ================= */
+const PARAS=[
+ {tag:"D1",dlg:1,en:"At the school gate",role:"對話一・校門口",flow:"Cody 為什麼遲到",
+  s:["Mrs. Wei: You're late, honey. Don't you know what time it is?","Cody: Sorry, Mom. We made videos in class today. Ela couldn't remember where she saved her file, so I stayed to help her.","Mrs. Wei: I see. Next time call to tell me you'll be late.","Cody: Okay, Mom.","Mrs. Wei: How was school today?","Cody: We had a lot of fun in art class. We visited many museums through VR. Van Gogh even gave us a quiz!","Mrs. Wei: How interesting! When I was in school, we only had a blackboard and chalk. You guys are so lucky.","Cody: I think so, too."],
+  main:"Cody is late because he helped Ela find her file. He tells his mom about the fun VR art class.",
+  zh:"Cody 因為幫 Ela 找檔案而遲到，並和媽媽分享用 VR 上美術課的趣事。",
+  pts:["Cody 遲到的原因：Ela 忘記檔案存在哪裡，他留下來幫忙","美術課用 VR 參觀博物館，梵谷還出了小考","媽媽以前上學只有黑板和粉筆"],
+  lang:"<code>Don't you know what time it is?</code>：間接問句，疑問詞後面用「主詞 + 動詞」。<br><code>through VR</code>：through 表示「透過」。",
+  q:"如果可以用 VR 上課，你最想去哪裡？為什麼？",a:"自由回答。可以用 I want to visit ___ through VR because ___. 來說。"},
+ {tag:"D2",dlg:1,en:"At the door",role:"對話二・家門口",flow:"密碼錯了，門打不開",
+  s:["Mrs. Wei: Cody, do you know why the screen is showing “ERROR”? I'm sure I pushed the right buttons, 5-2-5-7.","Cody: That's because you're still using the old code. Today is the first day of November, so you should enter the new code, 6757.","Mrs. Wei: Oh yeah, I remember now."],
+  main:"Mrs. Wei can't open the smart door lock because she entered the old code. Cody tells her the new one.",
+  zh:"魏媽媽輸入舊密碼，所以智慧門鎖顯示錯誤；Cody 告訴她新密碼。",
+  pts:["螢幕顯示 ERROR","媽媽按的是舊密碼 5-2-5-7","今天是 11 月 1 日，新密碼是 6757"],
+  lang:"<code>Do you know why…?</code> 問原因；<code>That's because…</code> 回答原因。<br><code>I'm sure (that) I pushed the right buttons.</code>：I'm sure 後面接一個完整的句子。",
+  q:"你覺得密碼多久換一次比較好？常換密碼有什麼好處和壞處？",a:"自由回答。好處：比較安全（safer）；壞處：容易忘記（easy to forget）。"},
+ {tag:"D3",dlg:1,en:"Inside the house",role:"對話三・客廳",flow:"喚醒字詞換成 Noodle",
+  s:["Mrs. Wei: I know what to do next. OK Google, turn on the lights in the living room.","(Mrs. Wei waits for the lights to turn on.)","Mrs. Wei: I'm not sure if it heard me. Nothing's happening.","Cody: We changed the wake word last night, Mom. It's not Google anymore.","Mrs. Wei: Oh, right, but I forgot what it is.","Cody: No worries. OK Noodle, turn on the lights and play a song for Mom.","Mrs. Wei: It's the song “You're the One”! How did Noodle know whether I'd like it or not?","Cody: It has a list of your favorite songs, so it knows what to play.","Mrs. Wei: I love our smart house!"],
+  main:"The lights don't turn on because Mrs. Wei uses the old wake word. Cody says “OK Noodle,” and the smart house plays her favorite song.",
+  zh:"媽媽用了舊的喚醒字詞，燈沒有亮；Cody 說「OK Noodle」，智慧之家開燈並播放媽媽喜歡的歌。",
+  pts:["喚醒字詞昨晚從 Google 換成 Noodle","Noodle 開燈並播放 You're the One","Noodle 有媽媽最愛歌曲的清單，所以知道要播什麼"],
+  lang:"<code>what to do</code>、<code>what to play</code>：疑問詞 + to V。<br><code>if it heard me</code>、<code>whether I'd like it or not</code>：if／whether 表示「是否」。<br><code>not … anymore</code>：不再。",
+  q:"如果你有語音助理，你會幫它取什麼名字？想請它做什麼事？",a:"自由回答。可以用 Hi ___, please ___. 來說。"},
+ {tag:"R1",en:"AI is making waves",role:"閱讀第一段・開場",flow:"AI 興起，工具很好用",
+  s:["AI is making waves.","With the rise of AI, new AI tools appear every few days.","These tools are so useful that people use them in many parts of their lives."],
+  main:"AI is growing fast, and people use AI tools in many parts of their lives.",
+  zh:"AI 正在引起轟動，新工具不斷出現，而且好用到人們在生活各方面都使用。",
+  pts:["making waves：引起轟動","每隔幾天就有新的 AI 工具","工具太好用，所以大家都在用"],
+  lang:"<code>so + 形容詞 + that + 句子</code>：如此…以致於…。<br><code>With the rise of AI</code>：隨著 AI 的興起。",
+  q:"你用過哪些 AI 工具？用來做什麼？",a:"自由回答。可以用 I have used ___ to ___. 來說。"},
+ {tag:"R2",en:"AI can see pictures",role:"閱讀第二段・居家與食物",flow:"看懂圖片：擺家具、看食物",
+  s:["One of AI's latest abilities is to collect information from pictures and tell what is in them.","This can be used in many ways.","For example, by looking at a picture of a room, AI can help plan where to place a lamp or a couch.","What's more, AI can even look at food in pictures and provide information like how much fat it has or how to heat it up."],
+  main:"AI can now get information from pictures. It can help plan a room and tell people about food.",
+  zh:"AI 最新的能力之一是從圖片收集資訊：可以幫忙規劃房間擺設，也能提供食物的資訊。",
+  pts:["主題句：AI 能看出圖片裡有什麼","Home：規劃檯燈、沙發放哪裡","Food：有多少脂肪、怎麼加熱","For example／What's more 帶出兩個例子"],
+  lang:"<code>where to place</code>、<code>how to heat it up</code>：疑問詞 + to V。<br><code>what is in them</code>、<code>how much fat it has</code>：間接問句。<br><code>One of + 複數名詞 + is</code>：其中之一，動詞用單數。",
+  q:"想想看，作者為什麼要在這一段和下一段列出這麼多 AI 的功能？",a:"用很多例子說明 AI「看得見」的能力可以用在生活的很多方面，讓讀者相信它真的很有用。"},
+ {tag:"R3",en:"Travel and education",role:"閱讀第三段・旅遊與學習",flow:"翻譯招牌、批改作業",
+  s:["When traveling abroad, people can point their cellphone cameras at signs or menus, and AI can translate the words.","In education, students can take a picture of their homework.","Then AI can correct their mistakes and even show them how to work out a math problem.","This helps them check whether they understand the lesson or not."],
+  main:"AI's ability to see helps people translate signs when they travel and helps students with their homework.",
+  zh:"出國時 AI 可以翻譯招牌和菜單；學習上 AI 可以批改作業、教解題，幫學生確認是否聽懂。",
+  pts:["Travel：手機鏡頭對準招牌或菜單，AI 翻譯","Education：拍作業，AI 改錯、教數學解題","幫學生確認有沒有學會"],
+  lang:"<code>whether they understand the lesson or not</code>：whether…or not 是否。<br><code>how to work out</code>：疑問詞 + to V。<br><code>When traveling abroad</code> = When people travel abroad。",
+  q:"AI 分析圖片的功能，還能用在生活中的哪些地方？",a:"課本範例：手機裡有很多照片，AI 可以幫忙很快找到某位朋友或某個地方的照片。"},
+ {tag:"R4",en:"A helpful friend",role:"閱讀第四段・結論",flow:"AI 是好幫手，會越來越聰明",
+  s:["AI is becoming a helpful friend in people's lives.","Because of it, life is getting easier and more convenient.","Over time, AI will get smarter, and people can expect it to help in many new ways."],
+  main:"AI makes life easier now, and it will get smarter and help in more ways in the future.",
+  zh:"AI 成為生活中的好幫手，讓生活更輕鬆方便；未來會更聰明，幫上更多忙。",
+  pts:["AI 是 a helpful friend","生活變得 easier and more convenient","未來：AI 更聰明，用新的方式幫忙"],
+  lang:"<code>Because of + 名詞</code>：因為…。<br><code>get／become + 比較級</code>：變得越來越…。<br><code>expect + 受詞 + to V</code>：期待…做…。",
+  q:"你覺得 AI 是 helpful friend 嗎？使用 AI 時要注意什麼？",a:"自由回答。例如：AI 的答案不一定正確，要自己再檢查；不要把個人資料傳給 AI。"}
+];
+const GLOSS={"gate":"大門","file":"檔案","quiz":"小考","blackboard":"黑板","chalk":"粉筆","honey":"親愛的","saved":"儲存（save）","save":"儲存","through":"透過","VR":"虛擬實境","museums":"博物館","screen":"螢幕","ERROR":"錯誤","buttons":"按鈕","enter":"輸入","code":"碼；密碼","wake word":"喚醒字詞","whether":"是否","list":"清單","anymore":"不再","smart house":"智慧住宅","making waves":"引起轟動","rise":"興起","tools":"工具","appear":"出現","abilities":"能力（ability）","collect":"收集","information":"資訊","lamp":"檯燈","couch":"沙發","What's more":"此外","provide":"提供","fat":"脂肪","heat":"加熱","abroad":"在國外","point":"對準","cellphone":"手機","cellphones":"手機","signs":"標誌；招牌","menus":"菜單","menu":"菜單","translate":"翻譯","correct":"更正","mistakes":"錯誤","work out":"解出；算出","lesson":"課程","convenient":"方便的","expect":"期待","headset":"頭戴式裝置","virtual":"虛擬的","drone":"無人機","reminds":"提醒（remind）","lock":"鎖","key":"鑰匙","upload":"上傳","refrigerator":"冰箱","e-mails":"電子郵件","voice assistant":"語音助理","machine":"機器","the cloud":"雲端"};
+const GRE=new RegExp("\\b("+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-]/g,"\\-")).join("|")+")(?![a-z])","g");
+const glossify=t=>esc(t).replace(GRE,m=>`<button class="w" data-g="${m}">${m}</button>`);
+
+/* ================= 題目引擎（7 種題型） ================= */
+const QBASE={mc:2,tf:2,listen:2,fill:3,sc:3,order:3,match:3};
+const QNAME={mc:"選擇題",tf:"是非題",listen:"聽力題",fill:"填空題",sc:"句子重組",order:"排順序",match:"配對題"};
+/* cb.right(tries) 答對；cb.wrong() 每次答錯；cb.reveal() 機會用完、公布答案。回傳 {reveal, lock} */
+function askQ(el,q,cb){const [type,text,x]=q;let tries=0,done=false;const api={reveal(){},lock(v){el.classList.toggle("qlock",!!v)}};
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(type==="mc"||type==="listen"){const opts=type==="mc"?x:x.slice(1),order=shuffle(opts.map((_,n)=>n));
+    el.innerHTML=(type==="listen"?`<div class="row listenbar"><button class="btn primary" data-a="play">播放題目</button><button class="btn" data-a="show">顯示文字</button><span class="qsay" hidden>${esc(x[0])}</span></div>`:"")
+      +`<div class="opts" style="grid-template-columns:1fr">${order.map((n,j)=>`<button class="opt" data-k="${n}">(${"ABCDE"[j]}) ${esc(opts[n])}</button>`).join("")}</div>`;
+    if(type==="listen"){el.querySelector('[data-a="play"]').onclick=()=>speak(x[0]);el.querySelector('[data-a="show"]').onclick=()=>el.querySelector(".qsay").hidden=false;setTimeout(()=>{if(document.body.contains(el))speak(x[0])},400)}
+    const all=()=>el.querySelectorAll(".opt");
+    api.reveal=()=>{done=true;all().forEach(o=>{o.disabled=true;if(+o.dataset.k===0)o.classList.add("ok")});const s=el.querySelector(".qsay");if(s)s.hidden=false};
+    all().forEach(b=>b.onclick=()=>{if(done)return;tries++;
+      if(+b.dataset.k===0){api.reveal();cb.right(tries)}
+      else{b.classList.add("no");b.disabled=true;cb.wrong();if(tries>=opts.length-1){api.reveal();cb.reveal()}}})}
+  else if(type==="tf"){el.innerHTML=`<div class="opts"><button class="opt" data-k="1">True 正確</button><button class="opt" data-k="0">False 錯誤</button></div>`;
+    const all=()=>el.querySelectorAll(".opt");
+    api.reveal=()=>{done=true;all().forEach(o=>{o.disabled=true;if((o.dataset.k==="1")===x)o.classList.add("ok")})};
+    all().forEach(b=>b.onclick=()=>{if(done)return;tries++;if((b.dataset.k==="1")===x){api.reveal();cb.right(tries)}else{b.classList.add("no");cb.wrong();api.reveal();cb.reveal()}})}
+  else if(type==="fill"){const ans=[].concat(x),num=/^\d+$/.test(ans[0]);
+    el.innerHTML=`<form class="row fillrow"><input class="spell-in" ${num?'inputmode="numeric"':""} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${num?"輸入數字":"輸入答案"}" aria-label="答案"><button class="btn primary">檢查</button></form>`;
+    const inp=el.querySelector("input"),f=el.querySelector("form");
+    api.reveal=()=>{done=true;inp.value=ans[0];inp.disabled=true;inp.classList.add("ok");f.querySelector("button").disabled=true};
+    f.onsubmit=e=>{e.preventDefault();if(done||!inp.value.trim())return;tries++;
+      if(ans.some(a=>norm(a)===norm(inp.value))){api.reveal();cb.right(tries)}
+      else{inp.classList.add("shake");setTimeout(()=>inp.classList.remove("shake"),300);inp.value="";cb.wrong();if(tries>=3){api.reveal();cb.reveal()}}}}
+  else if(type==="sc"||type==="order"){const chunks=x.split("|");let bank=shuffle(chunks.map((_,n)=>n));if(bank.every((n,j)=>n===j))bank.reverse();let picked=[];
+    const draw=()=>{el.innerHTML=`<div class="scline ${type==="order"?"vert":""}">${picked.length?picked.map((n,j)=>`<button class="chunk" data-n="${n}">${type==="order"?`<b>${j+1}</b> `:""}${esc(chunks[n])}</button>`).join(""):`<span class="cat">${type==="order"?"依照順序點下面的事件":"依序點下面的語塊，組成正確的句子"}</span>`}</div>
+        <div class="scbank ${type==="order"?"vert":""}">${bank.filter(n=>!picked.includes(n)).map(n=>`<button class="chunk" data-n="${n}">${esc(chunks[n])}</button>`).join("")}</div>
+        <div class="row"><button class="btn primary" data-a="ok" ${picked.length===chunks.length&&!done?"":"disabled"}>檢查</button><button class="btn" data-a="clr" ${done?"disabled":""}>清除</button></div>`;
+      if(done){el.querySelectorAll(".chunk").forEach(c=>c.disabled=true);return}
+      el.querySelectorAll(".scline .chunk").forEach(c=>c.onclick=()=>{picked=picked.filter(n=>n!==+c.dataset.n);draw()});
+      el.querySelectorAll(".scbank .chunk").forEach(c=>c.onclick=()=>{picked.push(+c.dataset.n);draw()});
+      el.querySelector('[data-a="clr"]').onclick=()=>{picked=[];draw()};
+      el.querySelector('[data-a="ok"]').onclick=()=>{tries++;if(picked.every((n,j)=>n===j)){done=true;draw();cb.right(tries)}else{picked=[];draw();cb.wrong();if(tries>=3){api.reveal();cb.reveal()}}}};
+    api.reveal=()=>{done=true;picked=chunks.map((_,n)=>n);draw()};draw()}
+  else if(type==="match"){const L=shuffle(x.map((_,n)=>n)),R=shuffle(x.map((_,n)=>n));let sel=null,ok=0,miss=0;
+    el.innerHTML=`<div class="match"><div class="mcol">${L.map(n=>`<button class="tile" data-s="L" data-n="${n}">${esc(x[n][0])}</button>`).join("")}</div><div class="mcol">${R.map(n=>`<button class="tile" data-s="R" data-n="${n}">${esc(x[n][1])}</button>`).join("")}</div></div>`;
+    const tiles=()=>el.querySelectorAll(".tile");
+    api.reveal=()=>{done=true;const col=el.querySelectorAll(".mcol")[1];x.forEach((_,n)=>{});L.forEach(n=>col.appendChild(col.querySelector(`[data-n="${n}"]`)));tiles().forEach(t=>{t.disabled=true;t.classList.remove("sel");t.classList.add("done")})};
+    tiles().forEach(b=>b.onclick=()=>{if(done||b.classList.contains("done"))return;
+      if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
+      if(sel.dataset.n===b.dataset.n){[sel,b].forEach(t=>{t.classList.remove("sel");t.classList.add("done");t.disabled=true});sel=null;ok++;if(ok===x.length){done=true;cb.right(miss+1)}}
+      else{const a=sel;sel=null;[a,b].forEach(t=>{t.classList.remove("sel");t.classList.add("shake");setTimeout(()=>t.classList.remove("shake"),300)});miss++;cb.wrong();if(miss>=3){api.reveal();cb.reveal()}}})}
+  return api}
+
+/* ================= 搶答擂台 ================= */
+const BZCATS=[["all","全部"],["vocab","單字"],["dlg","對話"],["read","閱讀"],["gram","文法"],["listen","聽力"]];
+const bz={cat:"all",phase:"idle",who:-1,out:new Set(),api:null,timer:null,left:0,decks:{},n:0};
+function bzPool(cat){const st=(ix,ks)=>ix.flatMap(i=>ks.flatMap(k=>QB[i][k].map(q=>({q,k:PARAS[i].tag+" "+KLABEL[k]}))));
+  const P={vocab:QV.map(q=>({q,k:"單字"})),dlg:st([0,1,2],["main","content"]),read:st([3,4,5,6],["main","content"]),gram:st([0,1,2,3,4,5,6],["grammar"]),listen:QL.map(q=>({q,k:"聽力"}))};
+  return cat==="all"?Object.values(P).flat():P[cat]}
+function bzDraw(){if(!bz.decks[bz.cat]||!bz.decks[bz.cat].length)bz.decks[bz.cat]=shuffle(bzPool(bz.cat));return bz.decks[bz.cat].pop()}
+function bzStop(){clearInterval(bz.timer);bz.timer=null;const t=$("#bztime");if(t)t.style.width="0%"}
+function initBuzz(){const el=$("#gpick");el.innerHTML=BZCATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===bz.cat}">${n}<small>${bzPool(k).length}</small></button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{bz.cat=b.dataset.c;initBuzz();bzIdle()});if(bz.phase==="idle")bzIdle()}
+function bzIdle(){bzStop();bz.phase="idle";$("#gstage").innerHTML=`<div class="result"><div class="cat">Buzzer round</div><div class="big">搶答擂台</div>
+  <ul class="bzrules"><li>老師按「出題」，全班先看題目。</li><li>想回答的隊伍舉手，老師點該隊的搶答鈕（或按鍵盤 1–6）。</li><li>搶到的隊伍限時作答：選擇、是非、聽力 +2；填空、重組、排序、配對 +3。</li><li>答錯或超時，這一題不能再搶，換其他隊。</li><li>答對後可能出現快樂大輪盤。</li></ul>
+  <button class="btn primary wbig" id="bzgo">出題</button></div>`;$("#bzgo").onclick=bzNew}
+function bzBar(){const bar=$("#bzbar");if(!bar)return;
+  if(!teams.n){bar.innerHTML=`<span class="cat">個人練習模式：直接作答。想分隊搶答，請在上方選隊數。</span>`;return}
+  bar.innerHTML=Array.from({length:teams.n},(_,i)=>`<button class="buzz t${i+1} ${bz.who===i?"on":""}" data-i="${i}" ${bz.phase!=="open"||bz.out.has(i)?"disabled":""}><small>${i+1}</small>${esc(teams.names[i])}${bz.out.has(i)?"<em>✗</em>":""}</button>`).join("");
+  bar.querySelectorAll(".buzz").forEach(b=>b.onclick=()=>bzBuzz(+b.dataset.i))}
+function bzStatus(m,cls=""){const s=$("#bzstat");if(s){s.className="feedback "+cls;s.innerHTML=m}}
+function bzNew(){bzStop();const {q,k}=bzDraw(),type=q[0];bz.q=q;bz.who=-1;bz.out=new Set();bz.phase=teams.n?"open":"answer";bz.n++;
+  $("#gstage").innerHTML=`<div class="row"><span class="qkind">第 ${bz.n} 題 · ${k} · ${QNAME[type]} +${QBASE[type]}</span><span class="spacer"></span><button class="btn" id="bzshow">公布答案</button><button class="btn" id="bzskip">下一題 →</button></div>
+    <div class="timebar"><i id="bztime"></i></div>
+    <div class="prompt bzprompt">${esc(q[1])}</div><div id="bzq"></div>
+    <div class="buzzbar" id="bzbar"></div><div class="feedback" id="bzstat"></div><div class="why" id="bzwhy" hidden></div>`;
+  bz.api=askQ($("#bzq"),q,{right:bzRight,wrong:bzWrong,reveal:()=>bzEnd(false)});
+  bz.api.lock(!!teams.n);bzBar();bzStatus(teams.n?"看完題目就搶答！":"");
+  $("#bzskip").onclick=bzNew;$("#bzshow").onclick=()=>{if(bz.phase!=="done"){bz.api.reveal();bzEnd(false)}}}
+function bzBuzz(i){if(bz.phase!=="open"||bz.out.has(i)||i>=teams.n)return;bz.who=i;bz.phase="answer";teams.cur=i;saveT();renderTeams();bz.api.lock(false);bzBar();wtone(880,.15,0);wtone(1175,.2,.12);
+  const secs=QBASE[bz.q[0]]===3?25:12;bz.left=secs;bzStatus(`${tname(i)} 搶到了！請作答`);
+  const bar=$("#bztime");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition=`width ${secs}s linear`;bar.style.width="0%";
+  clearInterval(bz.timer);bz.timer=setInterval(()=>{bz.left--;if(bz.left<=0){bzStop();if(bz.phase==="answer"){wtone(200,.4,0);bzMiss("超過時間")}}},1000);
+  const f=$("#bzq input");if(f)f.focus()}
+function bzMiss(why){const i=bz.who;bz.out.add(i);bz.who=-1;state.streak=0;updateStats();
+  if(bz.out.size>=teams.n){bz.api.reveal();bzEnd(false);return}
+  bz.phase="open";bz.api.lock(true);bzBar();bzStatus(`${tname(i)} ${why}，其他隊可以搶答！`,"no")}
+function bzWrong(){if(!teams.n){bzStatus("再試一次","no");return}bzStop();if(bz.phase==="answer")bzMiss("答錯了")}
+function bzRight(){bzStop();const i=bz.who,pts=QBASE[bz.q[0]];bz.phase="done";state.streak++;updateStats();
+  if(teams.n){teams.cur=i;award(pts)}
+  bzStatus(teams.n?`${tname(i)} 答對，+${pts} 分！`:"Correct!","ok");bzAfter();if(teams.n)wheelTick(i)}
+function bzEnd(){bzStop();if(bz.phase==="done")return;bz.phase="done";bz.api.lock(false);bzStatus("答案揭曉","no");bzAfter()}
+function bzAfter(){const w=$("#bzwhy");w.hidden=false;w.textContent=bz.q[3];bz.who=-1;bzBar();const s=$("#bzskip");s.classList.add("primary");s.focus()}
+document.addEventListener("keydown",e=>{if($("#v-games").hidden||wheelOpen||e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey)return;
+  if(/^[1-6]$/.test(e.key))bzBuzz(+e.key-1);else if(e.key==="Enter"&&bz.phase==="done"){e.preventDefault();bzNew()}else if(e.key==="Enter"&&bz.phase==="idle"&&$("#bzgo")){e.preventDefault();bzNew()}});
+
+/* ================= 分頁切換 ================= */
+let curView="words";
+function showView(v){curView=v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  ["words","read","games","grammar"].forEach(x=>$("#v-"+x).hidden=x!==v);
+  if(v==="read")init3D();if(v==="games")initBuzz();if(v==="grammar")G5.show();else G5.hide();
+  try{localStorage.setItem("b5u4view",v)}catch(e){}}
+document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+try{const v=localStorage.getItem("b5u4view");if(["words","read","games","grammar"].includes(v))curView=v}catch(e){}
+
+/* ================= 3D 課文探索：Noodle Smart House ================= */
+
+/* ================= 智慧科技圖鑑（牆上海報） ================= */
+const ANIMALS=[
+ {en:"VR Headset",zh:"VR 頭戴裝置",short:"see a virtual world",color:"#2356c5",pos:[11.7,-8],para:0,
+  when:["a machine you wear on your head","戴在頭上的機器"],where:["Put it on and look around.","戴上後四處看"],why:["You can visit places without leaving the room.","不用離開教室就能到處參觀"],
+  text:"A VR headset is a machine you wear on your head. When you put it on, you can see and hear a virtual world. Students can visit museums or travel to space without leaving the classroom. In Cody's art class, Van Gogh even gave the students a quiz through VR!",
+  tr:"VR 頭戴裝置是戴在頭上的機器。戴上後，你可以看到、聽到一個虛擬的世界。學生不用離開教室就能參觀博物館或到太空旅行。在 Cody 的美術課上，梵谷甚至透過 VR 給學生小考！",
+  q:["Where do you wear a VR headset?",["on your head","on your hand","on your foot","on your back"],"A VR headset is a machine you wear on your head."]},
+ {en:"Drone",zh:"無人機",short:"videos from above",color:"#c9711e",pos:[-11.7,-18],para:-1,
+  when:["a small flying machine","小型的飛行機器"],where:["Control it from the ground.","在地面上操控"],why:["It can take videos from above.","可以從空中拍攝影片"],
+  text:"A drone is a small flying machine. People control it from the ground, and it can take photos and videos from above. Drones can also carry things to places that are hard to reach. Do you know how to fly one? It takes a lot of practice!",
+  tr:"無人機是小型的飛行機器。人們在地面上操控它，它可以從空中拍照和錄影。無人機也能把東西送到很難到達的地方。你知道怎麼操控無人機嗎？這需要很多練習！",
+  q:["What can a drone do?",["take videos from above","keep food cold","translate menus","boil water"],"it can take photos and videos from above."]},
+ {en:"Smart Door Lock",zh:"智慧門鎖",short:"no key needed",color:"#2e6a4e",pos:[11.7,-28],para:1,
+  when:["a lock that opens with a code","用密碼開的鎖"],where:["Enter the code on the screen.","在螢幕上輸入密碼"],why:["You can open the door without a key.","不用鑰匙就能開門"],
+  text:"With a smart door lock, you can open the door without a key. You just enter a code on the screen or use your cellphone. If you push the wrong buttons, the screen shows “ERROR.” Remember to change the code often, and don't forget what the new code is!",
+  tr:"有了智慧門鎖，不用鑰匙就能開門。你只要在螢幕上輸入密碼，或是使用手機。如果按錯按鈕，螢幕會顯示「錯誤」。記得常常更換密碼，也別忘了新密碼是什麼！",
+  q:["What does the screen show if you push the wrong buttons?",["ERROR","WELCOME","HELLO","NOODLE"],"If you push the wrong buttons, the screen shows “ERROR.”"]},
+ {en:"Voice Assistant",zh:"語音助理",short:"say the wake word",color:"#8a3f7a",pos:[-11.7,-38],para:2,
+  when:["a helper that listens to your voice","聽你聲音做事的幫手"],where:["Say the wake word, then tell it what to do.","先說喚醒字詞，再說要做什麼"],why:["It does things for you right away.","馬上幫你完成事情"],
+  text:"A voice assistant listens to your voice and does things for you. First, say the wake word, like “OK Noodle.” Then tell it what to do. It can turn on the lights, play your favorite songs, read your e-mails to you, or check the refrigerator.",
+  tr:"語音助理會聽你的聲音並幫你做事。首先，說出喚醒字詞，例如「OK Noodle」。接著告訴它要做什麼。它可以開燈、播放你最喜歡的歌、唸電子郵件給你聽，或是檢查冰箱。",
+  q:["What should you say first to a voice assistant?",["the wake word","your phone number","the old code","a dozen eggs"],"First, say the wake word, like “OK Noodle.”"]},
+ {en:"The Cloud",zh:"雲端",short:"save files online",color:"#2f7fb5",pos:[11.7,-48],para:-1,
+  when:["a place on the Internet for your files","網路上存放檔案的地方"],where:["Upload your photos and files.","上傳照片和檔案"],why:["Open your files on any cellphone or computer.","任何手機或電腦都能打開"],
+  text:"The cloud is not in the sky! It is a place on the Internet where you can save your files. After you upload photos to the cloud, you can open them on any cellphone or computer. You never have to worry about where you saved your file.",
+  tr:"雲端不在天上！它是網路上可以儲存檔案的地方。把照片上傳到雲端之後，你可以在任何手機或電腦上打開。你再也不用擔心檔案存在哪裡了。",
+  q:["What is the cloud?",["a place on the Internet where you can save files","a white thing in the sky","a kind of smart lamp","a wake word"],"It is a place on the Internet where you can save your files."]},
+ {en:"Smart Water Bottle",zh:"智慧水壺",short:"reminds you to drink",color:"#1e7a78",pos:[-11.7,-58],para:-1,
+  when:["a bottle that knows how much you drink","知道你喝多少水的水壺"],where:["Just drink from it every day.","每天用它喝水就好"],why:["It reminds you to drink more water.","提醒你多喝水"],
+  text:"Do you often forget to drink water? A smart water bottle can help. It knows how much water you drink and reminds you to drink more with a light or a sound. Some bottles can even tell you whether the water is too hot or not.",
+  tr:"你常常忘記喝水嗎？智慧水壺可以幫忙。它知道你喝了多少水，並用燈光或聲音提醒你多喝一點。有些水壺甚至能告訴你水會不會太燙。",
+  q:["How does a smart water bottle remind you to drink?",["with a light or a sound","with an e-mail","with a quiz","with a key"],"reminds you to drink more with a light or a sound."]},
+ {en:"Smart Toothbrush",zh:"智慧牙刷",short:"a good brushing habit",color:"#7a6a12",pos:[11.7,-68],para:-1,
+  when:["a toothbrush that checks how you brush","會檢查刷牙狀況的牙刷"],where:["Brush, then check your cellphone.","刷完牙看手機"],why:["It helps you build a good brushing habit.","幫你養成刷牙好習慣"],
+  text:"A smart toothbrush helps you build a good brushing habit. It knows how long you brush and shows you which teeth you missed on your cellphone. If you are not sure whether you brush well or not, a smart toothbrush can tell you.",
+  tr:"智慧牙刷幫你養成良好的刷牙習慣。它知道你刷了多久，並在手機上顯示你漏刷了哪些牙齒。如果你不確定自己刷得好不好，智慧牙刷可以告訴你。",
+  q:["What can a smart toothbrush show you?",["which teeth you missed","where you saved your file","how much fat food has","what the new code is"],"shows you which teeth you missed on your cellphone."]},
+ {en:"AI Camera",zh:"AI 鏡頭",short:"now AI can see",color:"#d9522b",pos:[-11.7,-76],para:5,
+  when:["a camera with AI that understands pictures","看得懂圖片的 AI 鏡頭"],where:["Point your cellphone at something.","把手機對準東西"],why:["It translates, corrects, and tells what is in a picture.","翻譯、批改、說出圖片內容"],
+  text:"Now AI can see. Point your cellphone camera at a sign or a menu, and AI can translate the words. Take a picture of your homework, and AI can correct your mistakes. AI can even tell you what is in a picture.",
+  tr:"現在 AI 看得見了。把手機鏡頭對準招牌或菜單，AI 就能翻譯上面的字。拍下你的作業，AI 可以更正你的錯誤。AI 甚至能告訴你圖片裡有什麼。",
+  q:["What can AI do when you point your camera at a menu?",["translate the words","cook the food","pay the bill","call the waiter"],"Point your cellphone camera at a sign or a menu, and AI can translate the words."]}
+];
+
+/* 文法重點：[標題, 句型, 課文例句(html), 講解, 更多例句] */
+const GR=[
+ [["間接問句（be 動詞）","…+ 疑問詞 + 主詞 + be 動詞","Don't you know <mark>what time it is</mark>?","把問句放進另一個句子裡時，疑問詞後面要用「主詞 + 動詞」的順序，be 動詞要搬到主詞後面。What time is it? → …what time it is.",["When is the quiz? → Do you know when the quiz is?","What is his name? → I'd like to know what his name is."]],
+  ["間接問句（一般動詞）","…+ 疑問詞 + 主詞 + 動詞（去掉 do／does／did）","Ela couldn't remember <mark>where she saved her file</mark>.","原來的問句是 Where did she save her file? 放進句子後 did 要拿掉，動詞變回過去式 saved。does 拿掉後，動詞要加 s。",["Why did the woman lie to us? → We don't understand why the woman lied to us.","What does Grandpa like? → Do you remember what Grandpa likes?"]],
+  ["疑問詞當主詞","…+ who／what + 動詞","Tell us <mark>who gave you the key</mark>.","如果疑問詞本身就是主詞（誰做了這件事），順序不用改，直接放進句子裡。",["Who opened my file? → Did you see who opened my file?","What is inside the box? → Please let me know what is inside the box."]]],
+ [["Do you know why…?／That's because…","Do you know why + 主詞 + 動詞? — That's because + 原因.","Do you know <mark>why the screen is showing</mark> “ERROR”? — <mark>That's because</mark> you're still using the old code.","用 Do you know why…? 問原因，why 後面是「主詞 + 動詞」。回答時用 That's because + 原因（一個完整的句子）。",["Do you know why there's a long line? — That's because the ice cream is free today.","Do you know why he is late? — That's because he missed the bus."]],
+  ["間接問句（有助動詞）","…+ 疑問詞 + 主詞 + 助動詞 + 動詞","Do you know <mark>where I should enter</mark> the code?","問句裡有 can、should、will、have 這些助動詞時，放進句子後助動詞要搬到主詞後面。",["When can we take a break? → I'd like to know when we can take a break.","Where have you been? → Can you tell me where you have been?"]],
+  ["I'm sure (that) + 句子","I'm sure／I think／I'm happy + (that) + 主詞 + 動詞","<mark>I'm sure I pushed</mark> the right buttons.","I'm sure 後面接一個完整的句子，表示「我確定…」。中間的 that 可以省略。",["I'm sure (that) he will come.","I think (that) Mary is the best swimmer in our school."]]],
+ [["疑問詞 + to V","what／who／where／when／how + to + 原形動詞","I know <mark>what to do</mark> next. … it knows <mark>what to play</mark>.","「疑問詞 + to V」是間接問句的簡短說法，表示「該…」。what to do = what I should do。",["Can you tell me how to download the song?","I don't know who to ask for help."]],
+  ["if／whether 是否","…+ if／whether + 主詞 + 動詞 (or not)","I'm not sure <mark>if it heard me</mark>. … How did Noodle know <mark>whether I'd like it or not</mark>?","原本是 Yes／No 問句（沒有疑問詞）時，用 if 或 whether 表示「是否」，後面一樣是「主詞 + 動詞」。句尾可以加 or not。",["Is the museum open today? → Do they know whether the museum is open today?","Does Mom like the new phone? → You can ask Mom if she likes the new phone."]],
+  ["not … anymore 不再","主詞 + be／助動詞 + not … anymore","It's <mark>not</mark> Google <mark>anymore</mark>.","表示以前是、現在已經不是了。anymore 放在句尾。",["I don't live there anymore.","She is not a student anymore."]]],
+ [["so … that 如此…以致於","so + 形容詞／副詞 + that + 句子","These tools are <mark>so useful that</mark> people use them in many parts of their lives.","so 後面放形容詞，that 後面接結果。工具「太好用了」，結果「大家到處都在用」。",["The box is so heavy that I can't carry it.","He was so tired that he went to bed at eight."]],
+  ["With + 名詞 隨著","With + 名詞, 主詞 + 動詞","<mark>With the rise of AI</mark>, new AI tools appear every few days.","With 在這裡表示「隨著…」，後面接名詞，不是句子。",["With the help of my teacher, I passed the test.","With the rise of the Internet, people shop online."]],
+  ["every few days 每隔幾天","every + few／數字 + 複數時間","New AI tools appear <mark>every few days</mark>.","every 後面加 few 或數字，再加複數名詞，表示「每隔…」。",["I visit my grandma every two weeks.","The bus comes every ten minutes."]]],
+ [["疑問詞 + to V","where／how + to + 原形動詞","AI can help plan <mark>where to place</mark> a lamp or a couch … or <mark>how to heat it up</mark>.","和對話裡的 what to do 一樣。where to place = where people should place。",["Tell me how to save a file.","Have you decided where to go?"]],
+  ["間接問句","…+ 疑問詞 + 主詞 + 動詞","…tell <mark>what is in them</mark> … <mark>how much fat it has</mark>","what is in them：what 是主詞，順序不變。how much fat it has：原句 How much fat does it have? 去掉 does，動詞變 has。",["Can you tell me how much the coffee machine costs?","Guess how long it takes to fly from Tainan to Taipei."]],
+  ["One of + 複數名詞","One of + 複數名詞 + 單數動詞","<mark>One of AI's latest abilities is</mark> to collect information from pictures.","「…其中之一」。of 後面的名詞要用複數，但真正的主詞是 one，所以動詞用單數 is。",["One of my friends is from Japan.","One of the buttons doesn't work."]],
+  ["by + V-ing 藉由","by + V-ing, 主詞 + 動詞","<mark>By looking</mark> at a picture of a room, AI can help plan…","by 後面接動名詞，表示「用…的方式」。",["I learn English by watching videos.","By pushing this button, you can save the file."]]],
+ [["whether … or not","…+ whether + 主詞 + 動詞 + or not","This helps them check <mark>whether they understand the lesson or not</mark>.","whether 表示「是否」，和 if 用法相同。原本的問句是 Do they understand the lesson?",["We're not sure whether they have seen the movie or not.","Do you know whether he will write us an e-mail?"]],
+  ["how to V","show／tell／teach + 人 + how to + 原形動詞","…show them <mark>how to work out</mark> a math problem.","how to V 表示「如何做…」，常放在 show、tell、teach、know 後面。",["Can you tell me how to prepare for tests?","My dad taught me how to ride a bike."]],
+  ["When + V-ing","When + V-ing, 主詞 + 動詞","<mark>When traveling</mark> abroad, people can point their cellphone cameras at signs…","= When people travel abroad。前後主詞相同時，可以省略主詞，把動詞改成 V-ing。",["When crossing the street, look both ways.","When doing homework, I turn off my cellphone."]],
+  ["if 的兩個意思","if = 是否（名詞子句）／if = 如果（副詞子句）","check <mark>whether／if</mark> they understand the lesson","if 接在 know、ask、wonder、not sure 後面是「是否」；放在句首或用來說條件時是「如果」。",["Ask Ann if she can join the race.（是否）","If Ann joins the race, we will win.（如果）"]]],
+ [["Because of + 名詞","Because of + 名詞, … ／ because + 句子","<mark>Because of it</mark>, life is getting easier and more convenient.","because of 後面接名詞或代名詞；because 後面接完整的句子。",["Because of the rain, we stayed home.","We stayed home because it rained."]],
+  ["get／become + 比較級","be getting + 比較級 (and 比較級)","…life is <mark>getting easier and more convenient</mark>. … AI will <mark>get smarter</mark>.","get 或 become 加比較級，表示「變得越來越…」。短的形容詞加 -er，長的形容詞前面加 more。",["The weather is getting colder.","English is becoming more important."]],
+  ["expect + 受詞 + to V","expect + 人／物 + to + 原形動詞","…people can <mark>expect it to help</mark> in many new ways.","表示「期待某人或某物去做某事」。",["I expect him to come on time.","We expect the test to be easy."]]]
+];
+
+/* 題庫格式：[題型, 題目, 資料, 解析]
+   mc 選擇[正解,誘答…]／tf 是非 true|false／fill 填空 "答案"／sc 句子重組 "語塊|…"／order 排順序 "事件|…"／match 配對 [[左,右]…]／listen 聽力 [朗讀句, 正解, 誘答…] */
+const QB=[
+ {main:[
+   ["mc","Why was Cody late?",["He stayed to help Ela find her file.","He played soccer after school.","He missed the school bus.","He had a quiz with Van Gogh."],"Ela couldn't remember where she saved her file, so I stayed to help her."],
+   ["tf","Cody had a boring day at school.",false,"We had a lot of fun in art class."],
+   ["mc","What is this part of the dialogue mainly about?",["Cody tells his mom why he is late and what happened at school.","Cody and his mom buy a new blackboard.","Mrs. Wei teaches Cody how to use VR.","Ela and Cody have a fight."],"前半段說遲到的原因，後半段聊學校的 VR 美術課。"]],
+  content:[
+   ["mc","What did Cody's class do in art class?",["They visited many museums through VR.","They drew pictures with chalk.","They watched a movie about Van Gogh.","They cleaned the blackboard."],"We visited many museums through VR."],
+   ["mc","Who gave the students a quiz in VR?",["Van Gogh","Mrs. Wei","Ela","Noodle"],"Van Gogh even gave us a quiz!"],
+   ["tf","When Mrs. Wei was in school, students used VR in class.",false,"When I was in school, we only had a blackboard and chalk."],
+   ["fill","When Mrs. Wei was a student, teachers wrote on the b_________ with chalk.","blackboard","we only had a blackboard and chalk."],
+   ["mc","What does Mrs. Wei want Cody to do next time?",["Call her to say he will be late.","Come home by taxi.","Stop helping Ela.","Finish his video at home."],"Next time call to tell me you'll be late."],
+   ["order","把事情依照發生的順序排好","The class made videos.|Ela couldn't find her file.|Cody stayed to help Ela.|Cody met his mom at the school gate.","先拍影片 → Ela 找不到檔案 → Cody 留下來幫忙 → 到校門口見到媽媽。"]],
+  grammar:[
+   ["sc","你不知道現在幾點嗎？","Don't you know|what time|it|is?","間接問句：what time + 主詞 it + 動詞 is。"],
+   ["mc","Ela couldn't remember ___.",["where she saved her file","where did she save her file","where she did save her file","where saved she her file"],"去掉 did，動詞用過去式 saved。"],
+   ["mc","Do you know ___?",["when the quiz is","when is the quiz","when the quiz be","the quiz is when"],"間接問句：when + 主詞 + be 動詞。"],
+   ["sc","告訴我們是誰給你這把鑰匙。","Tell us|who|gave you|the key.","who 是主詞，後面直接接動詞。"],
+   ["fill","Where does the new refrigerator come from? → Please tell me where the new refrigerator ______ from.","comes","去掉 does，動詞加 s：comes。"],
+   ["tf","“I don't know where is my key.” 這個句子是正確的。",false,"應該是 I don't know where my key is."]]},
+ {main:[
+   ["mc","Why couldn't Mrs. Wei open the door?",["She entered the old code.","She lost her key.","The door was broken.","She forgot to push the buttons."],"That's because you're still using the old code."],
+   ["tf","Cody knew why the screen was showing “ERROR.”",true,"Cody 馬上說出原因：媽媽還在用舊密碼。"],
+   ["mc","What is this part mainly about?",["Mrs. Wei can't open the smart door lock, and Cody tells her why.","Cody forgets the code.","The family buys a new door.","Mrs. Wei teaches Cody to use the lock."],"媽媽打不開門，Cody 說明原因並告訴她新密碼。"]],
+  content:[
+   ["fill","幫魏媽媽開門！新的密碼是幾號？（輸入 4 個數字）","6757","you should enter the new code, 6757."],
+   ["mc","What did the screen show?",["ERROR","WELCOME","6757","HELLO"],"the screen is showing “ERROR”."],
+   ["mc","When does this story happen?",["on November 1","on October 1","on New Year's Day","on Mother's Day"],"Today is the first day of November."],
+   ["tf","Mrs. Wei pushed 5-2-5-7.",true,"I'm sure I pushed the right buttons, 5-2-5-7."],
+   ["mc","What can we guess about the family's door code?",["They change it at the start of a new month.","They never change it.","They change it every day.","Only Mrs. Wei knows it."],"Today is the first day of November, so you should enter the new code."]],
+  grammar:[
+   ["sc","你知道為什麼螢幕顯示「錯誤」嗎？","Do you know|why|the screen|is showing|“ERROR”?","why + 主詞 the screen + 動詞 is showing。"],
+   ["mc","A: Do you know why there's a long line in front of the ice cream shop?  B: ___",["That's because the ice cream is free today.","That's why the ice cream is free today.","Yes, I know where it is.","No, I don't know who he is."],"用 That's because + 原因 來回答 why。"],
+   ["mc","I have no idea ___ take out the garbage every day.",["why we should","why should we","we should why","should why we"],"間接問句：why + 主詞 + 助動詞。"],
+   ["fill","Why did the woman lie to us? → We don't understand why the woman ______ to us.","lied","去掉 did，動詞用過去式 lied。"],
+   ["tf","“Can you tell me where have you been?” 這個句子是正確的。",false,"應該是 Can you tell me where you have been?"],
+   ["match","把問句和它的間接問句配對",[["When is the quiz?","…when the quiz is"],["Who opened my file?","…who opened my file"],["Where have you been?","…where you have been"],["Why did she lie?","…why she lied"]],"間接問句裡，疑問詞後面是「主詞 + 動詞」。"]]},
+ {main:[
+   ["mc","Why didn't the lights turn on at first?",["Mrs. Wei used the old wake word.","The lights were broken.","Mrs. Wei spoke too quietly.","There was no Wi-Fi."],"We changed the wake word last night. It's not Google anymore."],
+   ["mc","What is this part mainly about?",["The smart house listens to a new wake word and plays Mom's favorite song.","Cody buys a new song for his mom.","Mrs. Wei doesn't like smart houses.","The lights in the living room are broken."],"喚醒字詞換成 Noodle，Noodle 開燈並播放媽媽喜歡的歌。"],
+   ["tf","At the end, Mrs. Wei loves the smart house.",true,"I love our smart house!"]],
+  content:[
+   ["mc","What is the new wake word?",["Noodle","Google","Cody","Honey"],"OK Noodle, turn on the lights…"],
+   ["mc","When did they change the wake word?",["last night","this morning","last month","two days ago"],"We changed the wake word last night."],
+   ["mc","How did Noodle know what song to play?",["It has a list of Mom's favorite songs.","Cody typed the name of the song.","Mrs. Wei sang the song first.","It asked Van Gogh."],"It has a list of your favorite songs, so it knows what to play."],
+   ["fill","Noodle played the song “You're the ______.”","One","It's the song “You're the One”!"],
+   ["tf","Mrs. Wei remembered the new wake word.",false,"Oh, right, but I forgot what it is."],
+   ["order","課本活動：把整段對話的事件依照發生順序排好","Cody and his mom changed the wake word.|Cody helped Ela find her file.|Cody helped his mom open the door.|Mrs. Wei couldn't wake up the smart house.|The smart house played a song from the list.","換喚醒字詞是「昨晚」的事，所以排第一。"],
+   ["listen","Cody 請 Noodle 做哪兩件事？",["OK Noodle, turn on the lights and play a song for Mom.","turn on the lights and play a song","turn off the lights and play a game","open the door and sing a song","turn on the TV and call Mom"],"OK Noodle, turn on the lights and play a song for Mom."]],
+  grammar:[
+   ["mc","I know ___ next.",["what to do","what do","what doing","to what do"],"疑問詞 + to + 原形動詞。"],
+   ["sc","我不確定它有沒有聽到我說話。","I'm not sure|if|it|heard|me.","if 表示「是否」，後面是主詞 + 動詞。"],
+   ["mc","How did Noodle know ___ I'd like it or not?",["whether","what","who","which"],"whether … or not：是否。"],
+   ["mc","We changed the wake word. It's not Google ___.",["anymore","already","ever","yet"],"not … anymore：不再。"],
+   ["sc","你可以告訴我怎麼下載這首歌嗎？","Can you tell me|how|to download|the song?","how to + 原形動詞。"],
+   ["fill","Does Mom like the new phone? → You can ask Mom if she ______ the new phone.","likes","去掉 does，動詞加 s：likes。"],
+   ["match","把句子的前半和後半配對",[["I don't know what","to eat for lunch."],["Can you tell me how","to prepare for tests?"],["Have you decided who","to celebrate your birthday with?"],["The students forgot which","file to upload."]],"疑問詞 + to V。"]]},
+ {main:[
+   ["mc","What is the main idea of this paragraph?",["AI is growing fast, and people use AI tools in many parts of life.","AI tools are too hard to use.","People should stop using AI.","Only a few people know about AI."],"AI 興起、新工具不斷出現，而且很好用。"],
+   ["tf","New AI tools appear every few years.",false,"new AI tools appear every few days."],
+   ["mc","“AI is making waves” means ___.",["AI is getting a lot of attention","AI can swim in the sea","AI is going away","AI makes people sick"],"make waves：引起轟動、受到很多關注。"]],
+  content:[
+   ["mc","How often do new AI tools appear?",["every few days","every few years","once a year","never"],"new AI tools appear every few days."],
+   ["fill","With the r____ of AI, new AI tools appear every few days.","rise","With the rise of AI…"],
+   ["mc","Why do people use AI tools in many parts of their lives?",["Because the tools are very useful.","Because the tools are all free.","Because teachers tell them to.","Because the tools are cute."],"These tools are so useful that people use them…"]],
+  grammar:[
+   ["mc","These tools are ___ useful ___ people use them every day.",["so; that","too; to","very; so","such; to"],"so + 形容詞 + that + 句子。"],
+   ["sc","這個盒子重到我搬不動。","The box is|so heavy|that|I can't|carry it.","so heavy that…"],
+   ["mc","The movie was so boring ___ I fell asleep.",["that","because","if","whether"],"so … that。"],
+   ["fill","He was so tired ______ he went to bed at eight.","that","so tired that…"],
+   ["tf","“With the rise of AI” 的意思是「隨著 AI 的興起」。",true,"With + 名詞：隨著…。"],
+   ["mc","The bus comes ___.",["every ten minutes","every ten minute","each ten minutes ago","ten every minutes"],"every + 數字 + 複數名詞。"]]},
+ {main:[
+   ["mc","What is the main idea of this paragraph?",["AI can get information from pictures, and this is useful at home and with food.","AI can cook dinner for people.","AI can buy lamps and couches.","Pictures are more useful than words."],"主題句在第一句，後面舉 home 和 food 兩個例子。"],
+   ["tf","This paragraph says AI can tell what is in pictures.",true,"…collect information from pictures and tell what is in them."],
+   ["mc","Why does the writer give examples in this paragraph?",["to show how AI's ability to see is used","to show that AI is dangerous","to teach people how to take pictures","to tell people where to buy food"],"For example… What's more… 用例子說明這項能力怎麼被使用。"]],
+  content:[
+   ["mc","By looking at a picture of a room, AI can help plan ___.",["where to place a lamp or a couch","how to clean the floor","when to buy a house","who to invite to a party"],"AI can help plan where to place a lamp or a couch."],
+   ["mc","What can AI tell people about food in pictures?",["how much fat it has or how to heat it up","who cooked it","how it tastes","when it was made"],"…how much fat it has or how to heat it up."],
+   ["match","AI 在各個領域能做什麼？配對看看",[["Home","plan where to place a lamp"],["Food","tell how much fat it has"],["Travel","translate signs and menus"],["Education","correct homework mistakes"]],"課本的組織圖：Home／Food／Travel／Education。"],
+   ["fill","One of AI's latest abilities is to c______ information from pictures.","collect","…is to collect information from pictures."],
+   ["tf","AI can only read words. It can't understand pictures.",false,"現在 AI 能從圖片收集資訊。"]],
+  grammar:[
+   ["mc","AI can help plan ___ a lamp.",["where to place","where place","where placing","to where place"],"where to + 原形動詞。"],
+   ["sc","AI 能說出圖片裡有什麼。","AI can tell|what|is|in the pictures.","what 是主詞，後面直接接動詞 is。"],
+   ["mc","One of AI's latest abilities ___ to collect information from pictures.",["is","are","be","were"],"主詞是 one，動詞用單數。"],
+   ["mc","___ looking at a picture, AI can help you plan your room.",["By","With","For","To"],"by + V-ing：藉由…。"],
+   ["sc","告訴我怎麼把它加熱。","Tell me|how|to heat|it up.","how to + 原形動詞。"],
+   ["fill","How much fat does it have? → AI can tell us how much fat it ______.","has","去掉 does，動詞變 has。"]]},
+ {main:[
+   ["mc","What is the main idea of this paragraph?",["AI's ability to see helps people when they travel and study.","Traveling abroad is expensive.","Students should not use cellphones.","Math is the hardest subject."],"前半說 travel，後半說 education。"],
+   ["tf","This paragraph gives examples from travel and education.",true,"When traveling abroad… In education…"],
+   ["mc","課本題：Which of these prompts needs AI to use its ability to see?",["I've uploaded a picture of a dog. Tell me what kind of dog it is.","Create a picture of a robot in a car. Make it look like a Van Gogh painting.","Translate the word “cellphone” into Chinese and make sentences with it."],"只有第一個需要 AI「看」上傳的圖片。"]],
+  content:[
+   ["mc","When traveling abroad, what can people point their cellphone cameras at?",["signs or menus","the sky","other travelers","their homework"],"…point their cellphone cameras at signs or menus."],
+   ["mc","What can AI do with a picture of homework?",["correct mistakes and show how to work out a math problem","do all the homework for students","send it to the teacher","turn it into a video"],"AI can correct their mistakes and even show them how to work out a math problem."],
+   ["tf","AI can translate the words on a menu.",true,"…signs or menus, and AI can translate the words."],
+   ["fill","People can p____ their cellphone cameras at signs or menus.","point","point … at：把…對準。"],
+   ["listen","聽句子，選出最適合的回應",["Can you show me how to work out this math problem?","Sure. Let's look at it together.","Yes, I failed the quiz.","It's eight thousand dollars.","No, I don't have a key."],"Can you show me how to work out this math problem?"]],
+  grammar:[
+   ["mc","This helps them check ___ they understand the lesson or not.",["whether","what","who","which"],"whether … or not：是否。"],
+   ["sc","我想知道他會不會幫我們上傳照片。","I want to know|whether|he will|upload the photos|for us.","whether + 主詞 + 助動詞 + 動詞。"],
+   ["mc","When ___ abroad, people can use AI to translate words.",["traveling","travel","traveled","to travel"],"When + V-ing。"],
+   ["mc","AI can show students ___ a math problem.",["how to work out","how work out","how working out","how to working out"],"how to + 原形動詞。"],
+   ["fill","Did she clean the blackboard? → She forgot if she ______ the blackboard.","cleaned","去掉 did，動詞用過去式 cleaned。"],
+   ["mc","哪一句的 if 是「是否」的意思？",["Ask Ann if she can join the race.","If Ann joins the race, we will win.","We will win if Ann joins the race.","If it rains, we will stay home."],"接在 ask、know 後面的 if 是「是否」。"]]},
+ {main:[
+   ["mc","What is the main idea of the last paragraph?",["AI makes life easier now and will help in more ways in the future.","AI will take away all the jobs.","People are getting lazier.","AI is not smart enough."],"結論：AI 是好幫手，未來會更聰明。"],
+   ["tf","The writer thinks AI will stop getting better.",false,"Over time, AI will get smarter."],
+   ["mc","How does the writer feel about AI?",["hopeful","angry","scared","bored"],"作者用 helpful friend、easier、more convenient 等正面的字。"]],
+  content:[
+   ["mc","The writer says AI is becoming ___ in people's lives.",["a helpful friend","a dangerous enemy","a strict teacher","a noisy neighbor"],"AI is becoming a helpful friend in people's lives."],
+   ["fill","Because of AI, life is getting easier and more c_________.","convenient","…easier and more convenient."],
+   ["mc","What will happen over time?",["AI will get smarter.","AI will disappear.","People will stop taking pictures.","Cellphones will get bigger."],"Over time, AI will get smarter."],
+   ["order","把整篇閱讀的四段依照順序排好","AI is making waves.|AI can tell what is in pictures.|AI helps with travel and education.|AI is becoming a helpful friend.","開場 → 看懂圖片 → 旅遊與學習 → 結論。"]],
+  grammar:[
+   ["mc","___ AI, life is getting easier.",["Because of","Because","So","Whether"],"because of + 名詞。"],
+   ["mc","We stayed home ___ it rained.",["because","because of","so that","whether"],"because + 句子。"],
+   ["mc","Life is getting easier and ___.",["more convenient","convenienter","most convenient","much convenient"],"長的形容詞用 more + 形容詞。"],
+   ["sc","人們可以期待它用很多新方式幫忙。","People can|expect|it|to help|in many new ways.","expect + 受詞 + to V。"],
+   ["fill","AI will get ______ (smart) over time.","smarter","get + 比較級：smart → smarter。"],
+   ["tf","because of 後面要接名詞，不能接完整的句子。",true,"Because of the rain…／because it rained…"]]}
+];
+/* 單字題（搶答用） */
+const QV=[
+ ["mc","猜猜我是誰：I keep food cold and help it last longer.",["refrigerator","coffee machine","fan","lamp"],"A refrigerator helps food stay cold and last longer."],
+ ["mc","猜猜我是誰：Teachers use me to write on the blackboard.",["chalk","key","button","file"],"chalk 粉筆。"],
+ ["mc","猜猜我是誰：I fly in the sky and take videos from above.",["drone","headset","couch","gate"],"drone 無人機。"],
+ ["mc","猜猜我是誰：You wear me on your head to see a virtual world.",["VR headset","smart toothbrush","smart door lock","blackboard"],"VR headset。"],
+ ["mc","猜猜我是誰：I open a lock. Don't lose me!",["key","code","list","quiz"],"key 鑰匙。"],
+ ["mc","A dozen eggs = ___ eggs.",["12","10","6","20"],"dozen：一打，十二個。"],
+ ["mc","Ms. Lynn can't open the door because she doesn't have the ___ with her.",["key","voice","e-mail"],"課本題：key。"],
+ ["fill","People can't get into the building because the g___ isn't open.","gate","gate 大門。"],
+ ["fill","Without enough h___, the water in the pot won't boil.","heat","heat 熱。"],
+ ["fill","When night falls, the moon r____ and lights up the dark sky.","rises","rise 上升；主詞是 the moon，動詞加 s。"],
+ ["fill","Dora c________ her answer after the teacher told her it was wrong.","corrected","correct 更正；過去式 corrected。"],
+ ["fill","My brother loves to c______ stamps. He keeps lots of stamps in his drawer.","collect","collect 收集。"],
+ ["fill","We couldn't u_____ pictures to the cloud because there was no Wi-Fi.","upload","upload 上傳。"],
+ ["fill","字母重組：b-o-l-i（煮沸）","boil","boil 煮沸。"],
+ ["fill","字母重組：r-e-n-e-s-c（螢幕）","screen","screen 螢幕。"],
+ ["fill","字母重組：z-o-n-e-d（一打）","dozen","dozen 一打。"],
+ ["fill","字母重組：h-o-c-u-c（沙發）","couch","couch 沙發。"],
+ ["match","英文和中文配對",[["gate","大門"],["file","檔案"],["screen","螢幕"],["button","按鈕"]],"對話字彙。"],
+ ["match","英文和中文配對",[["lamp","檯燈"],["couch","沙發"],["refrigerator","冰箱"],["key","鑰匙"]],"家裡的東西。"],
+ ["match","英文和中文配對",[["upload","上傳"],["save","儲存"],["enter","輸入"],["translate","翻譯"]],"和科技有關的動作。"],
+ ["match","Hi Noodle! 把指令的前後配對",[["turn on","the coffee machine"],["order","a dozen eggs"],["upload","the photos to the cloud"],["type","a letter for me"]],"課本 Theme Words：What can you ask your voice assistant to do?"],
+ ["tf","A “dozen” means ten.",false,"dozen 是十二。"],
+ ["tf","You can save files in the cloud.",true,"the cloud 雲端。"],
+ ["mc","Which one is NOT a machine?",["chalk","refrigerator","cellphone","drone"],"chalk 粉筆不是機器。"],
+ ["mc","“fridge” is a short word for ___.",["refrigerator","friend","Friday","file"],"refrigerator = fridge。"]
+];
+/* 聽力題（搶答用） */
+const QL=[
+ ["listen","聽句子，選出最適合的回應",["Can you tell me how to save a file?","It's easy. Just push the Save button.","Sorry. I forgot to save it.","Yes. You can save it in a bank."],"Can you tell me how to save a file?"],
+ ["listen","聽句子，選出最適合的回應",["I don't know what I should get my mother for Mother's Day.","How about a dozen roses?","It's next week.","She always calls me honey."],"I don't know what I should get my mother for Mother's Day."],
+ ["listen","聽句子，選出最適合的回應",["Mike looks unhappy. What happened?","Well, I have no idea.","He seldom makes errors.","Sounds like he enjoyed the class a lot."],"Mike looks unhappy. What happened?"],
+ ["listen","聽句子，選出最適合的回應",["Could you please take a look at this science question?","Yes, but I'm not sure if I know the answer.","Sure. I know who to ask for help.","All right. Please tell me how to answer the question."],"Could you please take a look at this science question?"],
+ ["listen","聽句子，選出最適合的回應",["Excuse me. I'd like to know if I can see Ms. Johnson now.","Sure. Please wait here for a minute.","That's correct. She's my boss.","Great. That's a wise thing to do."],"Excuse me. I'd like to know if I can see Ms. Johnson now."],
+ ["listen","聽句子，選出最適合的回應",["I forgot where I put my key again.","That's why you should always put it in the same place.","I'm not sure whether you remember or not.","Don't you know which key to use to open the gate?"],"I forgot where I put my key again."],
+ ["listen","聽句子，選出最適合的回應",["Do you know what we should get from the store?","Yes. I made a list.","No, they don't sell that there.","No, we don't need a dozen eggs."],"Do you know what we should get from the store?"],
+ ["listen","聽句子，選出聽到的密碼",["You should enter the new code, six seven five seven.","6757","5257","6577","7657"],"the new code, 6757."],
+ ["listen","聽指令，Noodle 要做什麼？",["Hi Noodle, order a dozen eggs from the supermarket.","訂一打雞蛋","煮十二顆蛋","檢查冰箱","上傳照片"],"Hi Noodle, order a dozen eggs from the supermarket."],
+ ["listen","聽指令，Noodle 要做什麼？",["Hi Noodle, upload the photos to the cloud.","把照片上傳到雲端","把照片印出來","刪除照片","把照片寄給媽媽"],"Hi Noodle, upload the photos to the cloud."]
+];
+const KLABEL={main:"大意題",content:"內容題",grammar:"文法題"},qdecks={};
+function drawQ(i,kind){const key=i+kind;if(!qdecks[key]||!qdecks[key].length){const ks=kind==="mix"?["main","content","grammar"]:[kind];qdecks[key]=shuffle(ks.flatMap(k=>QB[i][k].map(q=>({q,k:KLABEL[k]}))))}return qdecks[key].pop()}
+const ST_POS=[[-6,-8],[6,-18],[-6,-28],[6,-38],[-6,-48],[6,-58],[0,-72]];
+const W3S={collected:PARAS.map(()=>0),prog:PARAS.map(()=>0),seen:ANIMALS.map(()=>0),firstTry:0};
+try{const c=JSON.parse(localStorage.getItem("b5u4house")||"null");if(c&&c.collected&&c.collected.length===PARAS.length)Object.assign(W3S,c)}catch(e){}
+function saveW(){try{localStorage.setItem("b5u4house",JSON.stringify(W3S))}catch(e){}}
+let W3=null;
+
+function init3D(){
+  if(W3){W3.resize();return}
+  if(!window.THREE){$("#loading").textContent="3D 引擎載入失敗，請重新整理頁面。";return}
+  const host=$("#world"),wrap=$("#worldwrap");
+  const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(R.domElement);
+  const S=new THREE.Scene();S.background=new THREE.Color(0xcfe4f7);S.fog=new THREE.Fog(0xdcebfa,30,115);
+  const cam=new THREE.PerspectiveCamera(68,1,.1,200);cam.rotation.order="YXZ";
+  S.add(new THREE.HemisphereLight(0xffffff,0xa9b8cf,.9));
+  const sun=new THREE.DirectionalLight(0xfff0d8,.6);sun.position.set(5,12,4);S.add(sun);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+  const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
+  function canvasTex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+  const FONT='"Bricolage Grotesque","Noto Sans TC",sans-serif';
+  // floor & walls
+  const floorTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle="#cfd9ea";g.fillRect(0,0,w,h);g.strokeStyle="#b3c1da";g.lineWidth=6;g.strokeRect(0,0,w,h);g.fillStyle="#dde5f2";g.fillRect(8,8,w/2-12,h/2-12);g.fillRect(w/2+4,h/2+4,w/2-12,h/2-12)});
+  floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(6,25);
+  const floor=mesh(new THREE.PlaneGeometry(24,100),M(0xffffff,{map:floorTex}),0,0,-35);floor.rotation.x=-Math.PI/2;S.add(floor);
+  const wallM=M(0xe9eef8);
+  [[-12,0],[12,0]].forEach(([x])=>S.add(mesh(new THREE.BoxGeometry(.5,6,100),wallM,x,3,-35)));
+  S.add(mesh(new THREE.BoxGeometry(24,8,.5),wallM,0,4,-82));S.add(mesh(new THREE.BoxGeometry(24,8,.5),wallM,0,4,10));
+  for(let z=6;z>-82;z-=10)[-11.4,11.4].forEach(x=>S.add(mesh(new THREE.BoxGeometry(.8,8,.8),M(0xf4f7fb),x,4,z)));
+  // entrance banner
+  const banner=canvasTex(1024,256,(g,w,h)=>{g.fillStyle="#2356c5";g.fillRect(0,0,w,h);g.fillStyle="#ffffff";g.font=`800 84px ${FONT}`;g.textAlign="center";g.fillText("NOODLE SMART HOUSE",w/2,120);g.font=`500 46px ${FONT}`;g.fillText("B5 Unit 4 · Now AI Can See  走過 7 個展區",w/2,200)});
+  S.add(mesh(new THREE.PlaneGeometry(9,2.25),M(0xffffff,{map:banner,roughness:1}),0,5.2,-81.7));
+  const welcome=mesh(new THREE.PlaneGeometry(9,2.25),M(0xffffff,{map:banner,roughness:1}),0,5.4,9.7);welcome.rotation.y=Math.PI;S.add(welcome);
+  // labels
+  function label(t1,t2,col="#ffd24a"){const tex=canvasTex(640,200,(g,w,h)=>{g.fillStyle="rgba(15,28,23,.85)";g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,28):g.rect(4,4,w-8,h-8);g.fill();g.strokeStyle=col;g.lineWidth=6;g.stroke();g.textAlign="center";g.fillStyle=col;g.font=`800 72px ${FONT}`;g.fillText(t1,w/2,92,w-48);g.fillStyle="#EEF3EF";g.font=`500 50px ${FONT}`;g.fillText(t2,w/2,160,w-48)});
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(3.2,1,1);return s}
+  function sign(lines,bg,fg,w=3,h=2){const tex=canvasTex(768,512,(g,cw,ch)=>{g.fillStyle=bg;g.fillRect(0,0,cw,ch);g.textAlign="center";g.fillStyle=fg;let y=ch/2-(lines.length-1)*55;lines.forEach(([t,sz,wt])=>{g.font=`${wt||700} ${sz}px ${FONT}`;g.fillText(t,cw/2,y);y+=110})});return mesh(new THREE.PlaneGeometry(w,h),M(0xffffff,{map:tex,roughness:1}))}
+  const tube=(pts,r,m)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),24,r,8),m);
+  const anim=[];
+  function plate(lines,bg,fg,w,h){const cw=Math.round(256*w),ch=Math.round(256*h),tex=canvasTex(cw,ch,g=>{g.fillStyle=bg;g.fillRect(0,0,cw,ch);g.textAlign="center";g.textBaseline="middle";g.fillStyle=fg;const tot=lines.reduce((a,l)=>a+l[1],0)*1.25;let y=(ch-tot*ch)/2;lines.forEach(([t,f,wt])=>{g.font=`${wt||700} ${f*ch}px ${FONT}`;y+=f*ch*.625;g.fillText(t,cw/2,y,cw*.92);y+=f*ch*.625})});return mesh(new THREE.PlaneGeometry(w,h),M(0xffffff,{map:tex,roughness:1}))}
+  // ---- scenery: glass-roof hall at dusk ----
+  const skyTex=canvasTex(1024,512,(g,w,h)=>{const hz=h*.56,gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,"#2a78e4");gr.addColorStop(.6,"#7fb6f5");gr.addColorStop(1,"#dff0ff");g.fillStyle=gr;g.fillRect(0,0,w,hz);g.fillStyle="#b9c8dc";g.fillRect(0,hz,w,h);
+    g.fillStyle="rgba(255,255,255,.92)";for(let n=0;n<26;n++){const cx=Math.random()*w,cy=h*(.1+Math.random()*.32),s=16+Math.random()*28;for(let k=0;k<5;k++){g.beginPath();g.ellipse(cx+(k-2)*s*.7,cy+Math.sin(k*2)*s*.18,s,s*.55,0,0,7);g.fill()}}});
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(120,32,20),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.set(0,0,-35);S.add(sky);
+  const brass=M(0xf4f7fb,{metalness:.3,roughness:.45});
+  const glowTex=canvasTex(128,128,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,"rgba(255,232,180,1)");r.addColorStop(.3,"rgba(255,210,140,.5)");r.addColorStop(1,"rgba(255,200,120,0)");g.fillStyle=r;g.fillRect(0,0,w,h)});
+  const lampM=new THREE.MeshBasicMaterial({color:0xffe2ae}),glowM=new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
+  for(let z=6;z>-82;z-=10){const a=mesh(new THREE.TorusGeometry(11.4,.16,8,48,Math.PI),brass,0,8,z);a.scale.y=.45;S.add(a);
+    S.add(mesh(new THREE.CylinderGeometry(.02,.02,2.3,6),brass,0,12,z));S.add(mesh(new THREE.SphereGeometry(.28,12,10),lampM,0,10.7,z));
+    const gl=new THREE.Sprite(glowM);gl.position.set(0,10.7,z);gl.scale.set(3.4,3.4,1);S.add(gl)}
+  S.add(mesh(new THREE.BoxGeometry(.2,.2,100),brass,0,13.15,-35));
+  [-1,1].forEach(sd=>{S.add(mesh(new THREE.BoxGeometry(.08,.08,100),new THREE.MeshBasicMaterial({color:0x2f9fe0}),sd*11.7,.25,-35));S.add(mesh(new THREE.BoxGeometry(.7,.2,100),brass,sd*12,6.1,-35))});
+  const runTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle="#1c47a8";g.fillRect(0,0,w,h);g.fillStyle="#e8b92e";g.fillRect(0,0,14,h);g.fillRect(w-14,0,14,h);g.strokeStyle="rgba(240,200,140,.4)";g.lineWidth=8;g.lineCap="round";g.beginPath();g.moveTo(w/2-40,h/2+24);g.lineTo(w/2,h/2-24);g.lineTo(w/2+40,h/2+24);g.stroke()});
+  runTex.wrapT=THREE.RepeatWrapping;runTex.repeat.set(1,30);
+  const run=mesh(new THREE.PlaneGeometry(3.2,98),M(0xffffff,{map:runTex,roughness:.95}),0,.012,-35);run.rotation.x=-Math.PI/2;S.add(run);
+  const potG=new THREE.CylinderGeometry(.42,.32,.6,12),potM=M(0x8a5a3c),leafG=new THREE.SphereGeometry(.5,8,6),leafM=[M(0x3f8a5a),M(0x2f6f48),M(0x58a66c)];
+  for(let z=-3;z>-82;z-=10)[-10.4,10.4].forEach(x=>{const pg=new THREE.Group();pg.position.set(x,0,z);pg.add(mesh(potG,potM,0,.3,0));
+    for(let n=0;n<5;n++){const l=mesh(leafG,leafM[n%3],(Math.random()-.5)*.6,.95+Math.random()*1.1,(Math.random()-.5)*.6);l.scale.set(.55+Math.random()*.4,1+Math.random()*.6,.55+Math.random()*.4);pg.add(l)}S.add(pg)});
+  const spots=ANIMALS.map(an=>{const [x,z]=an.pos,a=an.en.toUpperCase(),b=an.short,c=an.color,sx=x+(x>0?-2:2);
+    const tex=canvasTex(512,720,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle=c;g.fillRect(28,28,w-56,h*.55);g.lineWidth=3;g.strokeStyle="rgba(255,255,255,.22)";for(let n=0;n<6;n++){g.beginPath();g.arc(w/2,28+h*.275,40+n*30,0,7);g.stroke()}
+      g.textAlign="center";g.fillStyle="#fff";g.font=`800 30px ${FONT}`;g.fillText("SMART TECH",w/2,28+h*.275+10);
+      const sp=a.lastIndexOf(" "),lines=a.length>16?[a.slice(0,sp),a.slice(sp+1)]:[a];g.fillStyle="#1d2a23";g.font=`800 40px ${FONT}`;lines.forEach((t,n)=>g.fillText(t,w/2,h*.55+92+n*48));
+      g.fillStyle="#5d6b63";g.font=`500 28px ${FONT}`;g.fillText(b,w/2,h-44)});
+    S.add(mesh(new THREE.BoxGeometry(.12,3.3,2.4),brass,x,3.2,z));const ps=mesh(new THREE.PlaneGeometry(2.1,2.95),M(0xffffff,{map:tex,roughness:1}),x+(x>0?-.07:.07),3.2,z);ps.rotation.y=x>0?-Math.PI/2:Math.PI/2;S.add(ps);
+    const rg=mesh(new THREE.RingGeometry(.6,.82,36),new THREE.MeshBasicMaterial({color:0xd9522b,transparent:true,opacity:.8,side:THREE.DoubleSide}),sx,.03,z);rg.rotation.x=-Math.PI/2;S.add(rg);
+    return {x:sx,z,ring:rg}});
+  const FN=200,fpos=new Float32Array(FN*3),fseed=[];for(let n=0;n<FN;n++)fseed.push([(Math.random()-.5)*22,.6+Math.random()*6,8-Math.random()*88,Math.random()*6.28,.3+Math.random()*.6]);
+  const fgeo=new THREE.BufferGeometry();fgeo.setAttribute("position",new THREE.BufferAttribute(fpos,3));
+  const flies=new THREE.Points(fgeo,new THREE.PointsMaterial({map:glowTex,color:0xffe6a0,size:.32,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));flies.frustumCulled=false;S.add(flies);
+  anim.push(t=>{for(let n=0;n<FN;n++){const s=fseed[n];fpos[n*3]=s[0]+Math.sin(t*s[4]+s[3])*.8;fpos[n*3+1]=s[1]+Math.sin(t*s[4]*1.7+s[3])*.5;fpos[n*3+2]=s[2]+Math.cos(t*s[4]+s[3])*.8}fgeo.attributes.position.needsUpdate=true});
+  // exhibit builders
+  const EX=[
+    g=>{const post=M(0xd9522b);[-1.4,1.4].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.35,3,.35),post,x,1.5,-.6)));g.add(mesh(new THREE.BoxGeometry(3.4,.55,.4),post,0,3.25,-.6));
+      const s=plate([["SCHOOL GATE",.6,800]],"#d9522b","#ffffff",2.6,.45);s.position.set(0,3.25,-.39);g.add(s);
+      g.add(mesh(new THREE.BoxGeometry(2.4,1.5,.08),M(0x8a5a3c),0,1.75,-.52));const bb=plate([["Where did she",.26,700],["save her file?",.26,700]],"#1f4d3a","#f4f4e8",2.2,1.3);bb.position.set(0,1.75,-.47);g.add(bb);
+      const vr=new THREE.Group();vr.add(mesh(new THREE.BoxGeometry(.7,.36,.4),M(0x222a3a)));vr.add(mesh(new THREE.BoxGeometry(.6,.26,.02),M(0x3fd0ff,{emissive:0x1f88bb}),0,0,.21));const st=mesh(new THREE.TorusGeometry(.38,.035,8,24),M(0x444c5e),0,0,-.25);st.rotation.x=Math.PI/2;vr.add(st);vr.position.set(.9,1.3,.9);g.add(vr);
+      anim.push(t=>{vr.position.y=1.3+Math.sin(t*2)*.12;vr.rotation.y=t*.8})},
+    g=>{g.add(mesh(new THREE.BoxGeometry(1.9,3.3,.1),M(0xf4f7fb),-.5,1.65,-.4));g.add(mesh(new THREE.BoxGeometry(1.5,3,.14),M(0x3a5fa8),-.5,1.5,-.32));g.add(mesh(new THREE.SphereGeometry(.08,10,8),M(0xffd24a,{metalness:.6,roughness:.3}),.05,1.4,-.2));
+      g.add(mesh(new THREE.BoxGeometry(1,1.45,.08),M(0x222a3a),1.1,1.6,-.32));const pad=plate([["ERROR",.2,800],["1   2   3",.13],["4   5   6",.13],["7   8   9",.13]],"#10192e","#ff6b5a",.9,1.3);pad.position.set(1.1,1.6,-.27);g.add(pad);
+      const s=plate([["5-2-5-7 ?",.42,800],["the old code",.24]],"#ffd24a","#16213a",1.9,.7);s.position.set(.3,3.75,-.3);g.add(s);
+      const led=mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xff3b30}),1.1,2.42,-.25);g.add(led);anim.push(t=>led.visible=Math.sin(t*6)>0)},
+    g=>{const cu=M(0x4d7bd6);g.add(mesh(new THREE.BoxGeometry(2,.45,.9),cu,-.4,.45,-.3));g.add(mesh(new THREE.BoxGeometry(2,.7,.25),cu,-.4,.9,-.65));[-1.45,.65].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.25,.7,.9),cu,x,.6,-.3)));
+      const gm=M(0x555e70);g.add(mesh(new THREE.CylinderGeometry(.04,.04,1.9,8),gm,1.4,.95,-.5));g.add(mesh(new THREE.CylinderGeometry(.25,.3,.06,16),gm,1.4,.03,-.5));
+      const shade=mesh(new THREE.ConeGeometry(.42,.5,20,1,true),new THREE.MeshBasicMaterial({color:0xffe29a,side:THREE.DoubleSide}),1.4,2.1,-.5);g.add(shade);const lp=new THREE.PointLight(0xffd98a,1,6);lp.position.set(1.4,1.9,-.5);g.add(lp);
+      g.add(mesh(new THREE.CylinderGeometry(.3,.3,.12,20),M(0xf4f7fb),.6,.06,.7));g.add(mesh(new THREE.CylinderGeometry(.22,.22,.4,20),M(0x222a3a),.6,.32,.7));
+      const ring=mesh(new THREE.TorusGeometry(.22,.03,8,24),new THREE.MeshBasicMaterial({color:0x3fd0ff}),.6,.53,.7);ring.rotation.x=Math.PI/2;g.add(ring);
+      const s=plate([["OK Noodle!",.55,800]],"#10192e","#3fd0ff",1.7,.5);s.position.set(.6,1.3,.7);g.add(s);
+      anim.push(t=>{const on=Math.sin(t*1.2)>-.3;shade.material.color.set(on?0xffe29a:0x8a8f99);lp.intensity=on?1:0;ring.scale.setScalar(1+Math.sin(t*5)*.12);s.position.y=1.3+Math.sin(t*2)*.06})},
+    g=>{g.add(mesh(new THREE.SphereGeometry(.55,24,18),M(0x2356c5,{emissive:0x12307a}),0,1.9,0));const s=plate([["AI",.7,800]],"#2356c5","#ffffff",.6,.6);s.position.set(0,1.9,.57);g.add(s);
+      const rings=[0,1,2].map(()=>{const r=mesh(new THREE.TorusGeometry(1,.035,8,48),new THREE.MeshBasicMaterial({color:0x2f9fe0,transparent:true}),0,1.9,0);g.add(r);return r});
+      anim.push(t=>rings.forEach((r,n)=>{const k=(t*.5+n/3)%1;r.scale.setScalar(.6+k*1.6);r.material.opacity=1-k}));
+      const b=plate([["new AI tools",.3,700],["every few days",.3,700]],"#ffd24a","#16213a",2,.75);b.position.set(0,3.9,0);g.add(b)},
+    g=>{const eye=new THREE.Group();eye.add(mesh(new THREE.SphereGeometry(.5,24,18),M(0xffffff)));eye.add(mesh(new THREE.SphereGeometry(.26,20,14),M(0x2356c5),0,0,.3));eye.add(mesh(new THREE.SphereGeometry(.13,16,10),M(0x10192e),0,0,.47));eye.position.set(-1.1,2.3,.3);g.add(eye);
+      const ptex=canvasTex(512,384,(c,w,h)=>{c.fillStyle="#e9f0fb";c.fillRect(0,0,w,h);c.fillStyle="#c9a77a";c.fillRect(0,h*.7,w,h*.3);c.fillStyle="#4d7bd6";c.fillRect(60,h*.5,230,h*.22);c.fillRect(40,h*.42,270,h*.14);c.fillStyle="#555e70";c.fillRect(400,h*.3,8,h*.42);c.fillStyle="#ffd24a";c.beginPath();c.moveTo(370,h*.32);c.lineTo(438,h*.32);c.lineTo(420,h*.16);c.lineTo(388,h*.16);c.fill();c.strokeStyle="#d9522b";c.lineWidth=5;c.setLineDash([12,8]);c.strokeRect(30,h*.38,290,h*.38);c.strokeRect(356,h*.12,96,h*.62);c.setLineDash([]);c.fillStyle="#d9522b";c.font=`800 30px ${FONT}`;c.fillText("couch",36,h*.35);c.fillText("lamp",368,h*.09)});
+      g.add(mesh(new THREE.BoxGeometry(2,1.55,.08),M(0xf4f7fb),.75,1.75,-.32));g.add(mesh(new THREE.PlaneGeometry(1.8,1.35),M(0xffffff,{map:ptex,roughness:1}),.75,1.75,-.27));[.1,1.4].forEach(x=>g.add(mesh(new THREE.CylinderGeometry(.04,.04,1,6),M(0x8a5a3c),x,.5,-.32)));
+      const b=plate([["What is in the picture?",.5,800]],"#2356c5","#ffffff",2.8,.5);b.position.set(0,3.6,0);g.add(b);
+      anim.push(t=>{eye.rotation.y=.55+Math.sin(t*1.3)*.35;eye.position.y=2.3+Math.sin(t*2)*.06})},
+    g=>{g.add(mesh(new THREE.CylinderGeometry(.05,.05,2.8,8),M(0x555e70),-1.2,1.4,-.3));const s1=plate([["SORTIE",.6,800]],"#2e6a4e","#ffffff",1.3,.5);s1.position.set(-1.2,2.5,-.24);g.add(s1);const s2=plate([["→ EXIT",.6,800]],"#ffd24a","#16213a",1.3,.5);s2.position.set(-1.2,1.9,-.24);g.add(s2);
+      const ph=new THREE.Group();ph.add(mesh(new THREE.BoxGeometry(.6,1.1,.06),M(0x16213a)));const sc=plate([["SORTIE",.18,800],["= EXIT",.18,800],["出口",.18,700]],"#eaf2ff","#2356c5",.52,1);sc.position.z=.035;ph.add(sc);ph.position.set(-.1,1.5,.6);ph.rotation.y=-.3;g.add(ph);
+      g.add(mesh(new THREE.BoxGeometry(1.5,1.3,.06),M(0x8a5a3c),1.25,1.6,-.27));const hw=plate([["Homework",.15,800],["2 + 3 = 6  ?",.2,700],["AI: 2 + 3 = 5",.2,800]],"#ffffff","#d9522b",1.35,1.15);hw.position.set(1.25,1.6,-.23);g.add(hw);g.add(mesh(new THREE.CylinderGeometry(.04,.04,.95,6),M(0x8a5a3c),1.25,.47,-.27));
+      anim.push(t=>ph.position.y=1.5+Math.sin(t*2)*.08)},
+    g=>{const ring=mesh(new THREE.TorusGeometry(1.5,.12,12,48),M(0xffd24a,{emissive:0x9a7a10}),0,1.9,-.5);g.add(ring);const core=mesh(new THREE.CircleGeometry(1.4,40),M(0x3fd0ff,{emissive:0x1f88bb,transparent:true,opacity:.3,side:THREE.DoubleSide}),0,1.9,-.5);g.add(core);
+      const bot=new THREE.Group(),wh=M(0xf4f7fb),bl=M(0x2356c5);bot.add(mesh(new THREE.BoxGeometry(.8,.9,.5),wh,0,.95,0));bot.add(mesh(new THREE.SphereGeometry(.42,20,16),wh,0,1.8,0));[-.15,.15].forEach(x=>bot.add(mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x1f88bb}),x,1.85,.38)));bot.add(mesh(new THREE.CylinderGeometry(.02,.02,.3,6),bl,0,2.32,0));bot.add(mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:0xff6b5a}),0,2.5,0));
+      const armL=mesh(new THREE.BoxGeometry(.16,.6,.16),bl,-.52,1.05,0),armR=mesh(new THREE.BoxGeometry(.16,.6,.16),bl,.52,1.25,0);bot.add(armL,armR);[-.2,.2].forEach(x=>bot.add(mesh(new THREE.BoxGeometry(.22,.5,.22),bl,x,.25,0)));g.add(bot);
+      const s=plate([["A HELPFUL FRIEND",.55,800]],"#2356c5","#ffffff",2.8,.5);s.position.set(0,3.95,-.5);g.add(s);
+      anim.push(t=>{ring.rotation.z=t*.4;core.material.opacity=.22+Math.sin(t*2)*.1;armR.rotation.z=Math.sin(t*4)*.5-.6;bot.position.y=Math.abs(Math.sin(t*2))*.08})}
+  ];
+  const stations=ST_POS.map(([x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);
+    if(i<6)g.rotation.y=x<0?Math.PI/2:-Math.PI/2;
+    g.add(mesh(new THREE.CylinderGeometry(2.1,2.3,.12,40),M(0x2356c5),0,.06,0));
+    const ring=mesh(new THREE.RingGeometry(2.4,2.6,48),new THREE.MeshBasicMaterial({color:0xF0A257,transparent:true,opacity:.5,side:THREE.DoubleSide}),0,.02,0);ring.rotation.x=-Math.PI/2;
+    const rw=new THREE.Group();rw.add(ring);rw.rotation.y=-g.rotation.y;g.add(rw);
+    const ex=new THREE.Group();EX[i](ex);g.add(ex);
+    const lb=label(`${PARAS[i].tag} ${PARAS[i].en}`,PARAS[i].role);lb.position.set(0,i===6?5.3:4.9,0);g.add(lb);
+    const pl=new THREE.PointLight(i%2?0xF0A257:0x9fe3c0,.9,9);pl.position.set(0,4,0);g.add(pl);
+    S.add(g);return{g,ring,x,z,label:lb}});
+  // controls
+  const P={x:0,z:6,yaw:0,pitch:-.05,bob:0},keys={},joy={x:0,y:0};let panelOpen=false,near=-1,started=false;
+  addEventListener("keydown",e=>{if($("#v-read").hidden||panelOpen||wheelOpen)return;if(e.target.tagName==="INPUT")return;keys[e.key.toLowerCase()]=1;if((e.key==="e"||e.key==="E"||e.key===" ")&&near>=0){e.preventDefault();interactNow()}if(e.key.startsWith("Arrow"))e.preventDefault()});
+  addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
+  const jb=$("#joy"),kn=$("#knob");let jid=null,lid=null,lx=0,ly=0;
+  jb.addEventListener("pointerdown",e=>{jid=e.pointerId;jb.setPointerCapture(jid);moveJ(e)});
+  jb.addEventListener("pointermove",e=>{if(e.pointerId===jid)moveJ(e)});
+  const endJ=e=>{if(e.pointerId===jid){jid=null;joy.x=joy.y=0;kn.style.transform=""}};jb.addEventListener("pointerup",endJ);jb.addEventListener("pointercancel",endJ);
+  function moveJ(e){const r=jb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2-20;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);if(d>max){dx*=max/d;dy*=max/d}joy.x=dx/max;joy.y=dy/max;kn.style.transform=`translate(${dx}px,${dy}px)`}
+  const cv=R.domElement;cv.addEventListener("pointerdown",e=>{if(lid!==null)return;lid=e.pointerId;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(lid)});
+  cv.addEventListener("pointermove",e=>{if(e.pointerId!==lid)return;const k=e.pointerType==="mouse"?.004:.006;P.yaw-=(e.clientX-lx)*k;P.pitch=Math.max(-1.1,Math.min(1.1,P.pitch-(e.clientY-ly)*k));lx=e.clientX;ly=e.clientY});
+  const endL=e=>{if(e.pointerId===lid)lid=null};cv.addEventListener("pointerup",endL);cv.addEventListener("pointercancel",endL);
+  $("#interact").onclick=()=>interactNow();
+  $("#btnFull").onclick=()=>{wrap.classList.toggle("full");$("#btnFull").textContent=wrap.classList.contains("full")?"離開全螢幕":"全螢幕";setFS(wrap.classList.contains("full"));resize()};
+  $("#btnHelp").onclick=()=>{$("#help").hidden=false};
+  $("#helpGo").onclick=()=>{$("#help").hidden=true;started=true};
+  $("#btnReset").onclick=()=>{const b=$("#btnReset");if(b.dataset.arm){W3S.collected=PARAS.map(()=>0);W3S.prog=PARAS.map(()=>0);W3S.seen=ANIMALS.map(()=>0);W3S.firstTry=0;saveW();P.x=0;P.z=6;P.yaw=0;updateHud();b.textContent="重新開始";delete b.dataset.arm}else{b.dataset.arm=1;b.textContent="確定重來？";setTimeout(()=>{b.textContent="重新開始";delete b.dataset.arm},3000)}};
+  function updateHud(){$("#frags").innerHTML=W3S.collected.map((c,i)=>`<button class="frag ${c?"got":""}" data-i="${i}" title="傳送到 ${PARAS[i].tag}">${PARAS[i].tag}</button>`).join("")+`<span class="fragsum">晶片 ${W3S.collected.filter(Boolean).length}/${PARAS.length} · 圖鑑 ${W3S.seen.filter(Boolean).length}/${ANIMALS.length}</span>`;
+    $("#frags").querySelectorAll(".frag").forEach(b=>b.onclick=()=>teleport(+b.dataset.i));
+    stations.forEach((s,i)=>s.ring.material.color.set(W3S.collected[i]?0x72C199:0xF0A257));spots.forEach((s,k)=>s.ring.material.color.set(W3S.seen[k]?0x1f9a5c:0xd9522b));
+    const nx=W3S.collected.indexOf(0);$("#objective").firstChild.textContent=nx<0?"7 片 AI 晶片到手！到 R4 機器人前查看結語":`任務：走到 ${PARAS[nx].tag}「${PARAS[nx].role}」展區，按查看並完成挑戰`}
+  function teleport(i){const [x,z]=ST_POS[i];if(i===6){P.x=0;P.z=z+3.6;P.yaw=0}else{P.x=x<0?x+3.6:x-3.6;P.z=z;P.yaw=x<0?Math.PI/2:-Math.PI/2}P.pitch=-.08}
+  // station panel
+  function openStation(i){panelOpen=true;for(const k in keys)keys[k]=0;const p=PARAS[i];let tab="text",ckind="mix";
+    const pnl=$("#panel");pnl.hidden=false;pnl.scrollTop=0;
+    const TABS=[["text","1 讀課文"],["ana","2 重點整理"],["gram","3 文法重點"],["talk","4 小組討論"],["chal","5 出題挑戰"]];
+    const textHtml=()=>p.dlg?`<div class="dlg">${p.s.map(l=>{const m=l.match(/^([^:(]+):\s*(.*)$/);return m?`<p class="dl"><b class="${m[1].startsWith("Cody")?"spk2":"spk1"}">${m[1]}</b><span>${glossify(m[2])}</span></p>`:`<p class="dl note">${esc(l)}</p>`}).join("")}</div>`:`<p class="ptext">${glossify(p.s.join(" "))}</p>`;
+    function body(){if(tab==="text")return `${textHtml()}<div class="gloss" id="gloss">點有底線的單字看中文意思</div><div class="row"><button class="btn" id="readp">朗讀課文</button></div>`;
+      if(tab==="ana")return `<div class="side"><div><h3>Main idea 大意</h3><p class="mainen">${esc(p.main)}</p><p style="color:var(--muted)">${p.zh}</p></div><div><h3>Key points 重點</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>Language focus 語言焦點</h3><div class="lang">${p.lang}</div></div></div>`;
+      if(tab==="gram")return `<div class="gram">${GR[i].map((g,k)=>`<section class="gcard"><div class="gh"><span class="gnum">${k+1}</span><div style="min-width:0"><div class="gt">${g[0]}</div><code class="gpat">${g[1]}</code></div></div><p class="gex">${g[2]}</p><p class="gzh">${g[3]}</p><ul class="gmore">${g[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}<div class="row"><span class="cat">講解完，馬上出題</span><span class="spacer"></span><button class="btn primary" id="gquiz">出文法題考同學</button></div></div>`;
+      if(tab==="talk")return `<div class="talk"><div class="cat">小組討論 · 建議 1 分鐘</div><p class="talkq">${p.q}</p><details class="reveal"><summary>老師揭曉參考答案</summary><p style="margin-top:8px">${p.a}</p></details></div>`;
+      return `<div id="chal" class="chal"></div>`}
+    function draw(){pnl.innerHTML=`<div class="phead"><span class="pnum">${p.tag}</span><div style="min-width:0"><div class="cat">${p.en}</div><div class="role">${p.role}</div></div><span class="spacer"></span><button class="btn" id="pclose">回到展廳</button></div>
+      <div class="ptabs">${TABS.map(([k,n])=>`<button data-t="${k}" aria-selected="${k===tab}">${n}${k==="chal"&&W3S.collected[i]?" ✓":""}</button>`).join("")}</div><div class="pbody">${body()}</div>`;
+      pnl.querySelectorAll(".ptabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+      $("#pclose").onclick=closePanel;
+      pnl.querySelectorAll(".w").forEach(b=>b.onclick=()=>{pnl.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#gloss").innerHTML=`<b>${esc(b.dataset.g)}</b>　${GLOSS[b.dataset.g]}`;speak(b.dataset.g)});
+      if($("#readp"))$("#readp").onclick=()=>speak(p.s.map(l=>l.replace(/^[^:(]+:\s*/,"").replace(/^\(.*\)$/,"")).join(" "));
+      if($("#gquiz"))$("#gquiz").onclick=()=>{ckind="grammar";tab="chal";draw()};
+      if(tab==="chal")challenge()}
+    function challenge(){const box=$("#chal");if(!box)return;const {q,k}=drawQ(i,ckind);const [type,text,x,why]=q;
+      const KN=[["mix","綜合"],["main","大意題"],["content","內容題"],["grammar","文法題"]];
+      const dots=()=>{const n=W3S.collected[i]?3:(W3S.prog[i]||0);return `晶片進度 ${[0,1,2].map(d=>`<i class="${d<n?"on":""}"></i>`).join("")}`};
+      box.innerHTML=`<div class="row"><div class="seg" id="ckind">${KN.map(([a,b])=>`<button data-k="${a}" aria-pressed="${a===ckind}">${b}</button>`).join("")}</div><span class="spacer"></span><span class="dots" id="qdots" title="答對 3 題取得這一區的 AI 晶片">${dots()}</span></div>
+        <div class="row"><span class="qkind">${k} · ${QNAME[type]} +${QBASE[type]}</span><span class="spacer"></span><span class="turnbadge" id="qturn"></span></div>
+        <div class="prompt">${esc(text)}</div><div id="qbody"></div><div class="feedback" id="fb"></div><div class="why" id="why" hidden></div><div class="row" id="nx"></div>`;
+      box.querySelectorAll("#ckind button").forEach(b=>b.onclick=()=>{ckind=b.dataset.k;challenge()});
+      const turn=()=>{const t=$("#qturn");if(!t)return;t.hidden=!teams.n;t.textContent=`作答：${curTeamName()}`};turn();
+      function finishQ(ok,pts){const ti=teams.cur;let got=false;
+        if(ok){award(pts);state.streak++;if(!W3S.collected[i]){W3S.prog[i]=(W3S.prog[i]||0)+1;if(W3S.prog[i]>=3){W3S.collected[i]=1;got=true;beepOk()}saveW();updateHud()}}else state.streak=0;
+        updateStats();$("#qdots").innerHTML=dots();
+        $("#fb").className="feedback "+(ok?"ok":"no");$("#fb").textContent=ok?`Correct!${teams.n?` ${teams.names[ti]} +${pts}`:""}`:"答案揭曉";
+        $("#why").hidden=false;$("#why").innerHTML=(got?`<b>取得 ${p.tag} 的 AI 晶片！</b><br>`:"")+esc(why);
+        const all=W3S.collected.every(Boolean);
+        $("#nx").innerHTML=`<span class="spacer"></span>${got?(all?`<button class="btn" id="fin">看結語</button>`:`<button class="btn" id="go2">前往下一展區</button>`):""}<button class="btn primary" id="nq">下一題 →</button>`;
+        $("#nq").onclick=challenge;
+        if($("#fin"))$("#fin").onclick=()=>{closePanel();finale()};
+        if($("#go2"))$("#go2").onclick=()=>{closePanel();const nx=W3S.collected.indexOf(0);if(nx>=0)teleport(nx)};
+        if(ok)wheelTick(ti)}
+      askQ($("#qbody"),q,{right:t=>finishQ(true,t===1?QBASE[type]:1),
+        wrong:()=>{state.streak=0;updateStats();nextTeam();turn();$("#fb").className="feedback no";$("#fb").textContent=teams.n?`答錯了，換 ${curTeamName()} 試試（答對 +1）`:"再想想，回課文找線索"},
+        reveal:()=>finishQ(false,0)})}
+    draw()}
+  function openAnimal(k){panelOpen=true;for(const q in keys)keys[q]=0;const a=ANIMALS[k],N=ANIMALS.length,pnl=$("#panel");pnl.hidden=false;pnl.scrollTop=0;
+    if(!W3S.seen[k]){W3S.seen[k]=1;saveW();updateHud()}
+    const order=shuffle([0,1,2,3]);let done=false,tries=0;
+    const fact=(h,v)=>`<div><h3>${h}</h3><b>${esc(v[0])}</b><span>${v[1]}</span></div>`;
+    const text=esc(a.text).replace(GRE,m=>`<button class="w" data-g="${m}">${m}</button>`);
+    pnl.innerHTML=`<div class="phead"><div style="min-width:0"><div class="cat">Smart tech ${k+1} / ${N}</div><div class="aname">${a.en}</div><div class="role">${a.zh}</div></div><span class="spacer"></span><button class="btn" id="pclose">回到展廳</button></div>
+      <div class="afacts">${fact("What 是什麼",a.when)}${fact("How 怎麼用",a.where)}${fact("Why 為什麼好用",a.why)}</div>
+      <p class="ptext">${text}</p><div class="gloss" id="gloss">點有底線的單字看中文意思</div>
+      <div class="row"><button class="btn" id="aread">朗讀介紹</button>${a.para>=0?`<button class="btn" id="apara">課文 ${PARAS[a.para].tag} 提到它</button>`:""}<span class="spacer"></span><button class="btn" id="aprev">← 上一種</button><button class="btn" id="anext">下一種 →</button></div>
+      <details class="reveal"><summary>中文翻譯</summary><p style="margin-top:8px">${a.tr}</p></details>
+      <div class="aquiz"><div class="row"><span class="qkind">Quick check · 答對 +2</span><span class="spacer"></span><span class="turnbadge" id="qturn"></span></div>
+        <div class="prompt">${esc(a.q[0])}</div><div class="opts">${order.map((n,j)=>`<button class="opt" data-k="${n}">(${"ABCD"[j]}) ${esc(a.q[1][n])}</button>`).join("")}</div><div class="feedback" id="fb"></div></div>`;
+    const turn=()=>{const t=$("#qturn");t.hidden=!teams.n;t.textContent=`作答：${curTeamName()}`};turn();
+    $("#pclose").onclick=closePanel;$("#aread").onclick=()=>speak(a.text);
+    $("#aprev").onclick=()=>openAnimal((k+N-1)%N);$("#anext").onclick=()=>openAnimal((k+1)%N);
+    if($("#apara"))$("#apara").onclick=()=>{teleport(a.para);openStation(a.para)};
+    pnl.querySelectorAll(".w").forEach(b=>b.onclick=()=>{pnl.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#gloss").innerHTML=`<b>${esc(b.dataset.g)}</b>　${GLOSS[b.dataset.g]}`;speak(b.dataset.g)});
+    pnl.querySelectorAll(".aquiz .opt").forEach(b=>b.onclick=()=>{if(done)return;tries++;const fb=$("#fb"),all=pnl.querySelectorAll(".aquiz .opt");
+      if(+b.dataset.k===0){done=true;b.classList.add("ok");all.forEach(o=>o.disabled=true);const ti=teams.cur,pts=tries===1?2:1;award(pts);state.streak++;updateStats();
+        fb.className="feedback ok";fb.textContent=`Correct!${teams.n?` ${teams.names[ti]} +${pts}`:""}　${a.q[2]}`;wheelTick(ti)}
+      else{b.classList.add("no");b.disabled=true;state.streak=0;updateStats();nextTeam();turn();fb.className="feedback no";
+        if(tries>=3){done=true;all.forEach(o=>{o.disabled=true;if(+o.dataset.k===0)o.classList.add("ok")});fb.textContent=`答案揭曉　${a.q[2]}`}
+        else fb.textContent=teams.n?`答錯了，換 ${curTeamName()} 搶答（答對 +1）`:"再讀一次介紹找線索"}})}
+  function openDex(){panelOpen=true;for(const q in keys)keys[q]=0;const pnl=$("#panel");pnl.hidden=false;pnl.scrollTop=0;
+    pnl.innerHTML=`<div class="phead"><div style="min-width:0"><div class="cat">Smart tech gallery · ${W3S.seen.filter(Boolean).length} / ${ANIMALS.length} 已認識</div><div class="aname">智慧科技圖鑑</div></div><span class="spacer"></span><button class="btn" id="pclose">回到展廳</button></div>
+      <p style="margin:0;color:var(--muted)">展廳兩側牆上有 ${ANIMALS.length} 張海報，走到海報前的橘色光圈就能查看；也可以直接從這裡點選。</p>
+      <div class="dex">${ANIMALS.map((a,k)=>`<button class="dexcard" data-k="${k}" style="--c:${a.color}"><span class="dexyear">${a.short}</span><b>${a.en}</b><span class="dexzh">${a.zh}${W3S.seen[k]?" ✓":""}</span></button>`).join("")}</div>`;
+    $("#pclose").onclick=closePanel;pnl.querySelectorAll(".dexcard").forEach(b=>b.onclick=()=>openAnimal(+b.dataset.k))}
+  $("#btnDex").onclick=openDex;
+  function interactNow(){if(near>=100)openAnimal(near-100);else if(near>=0)openStation(near)}
+  function closePanel(){$("#panel").hidden=true;panelOpen=false;try{speechSynthesis.cancel()}catch(e){}}
+  function finale(){const pnl=$("#panel");panelOpen=true;pnl.hidden=false;
+    pnl.innerHTML=`<div class="result"><div class="cat">All 7 AI chips collected</div><div class="big">Smart House unlocked!</div>
+     <p class="mainen" style="max-width:680px">Smart tech and AI are becoming helpful friends. They make life easier and more convenient, and they will get even smarter.</p>
+     <p style="color:var(--muted)">智慧科技和 AI 正成為生活中的好幫手，讓生活更輕鬆方便，而且會越來越聰明。</p>
+     <div class="flowmini">${PARAS.map((p,i)=>`<span><b>${PARAS[i].tag}</b> ${p.role}</span>`).join("<i>→</i>")}</div>
+     ${teams.n?`<div class="row" style="justify-content:center">${teams.names.slice(0,teams.n).map((n,i)=>`<span class="turnbadge">${esc(n)}：${teams.score[i]} 分</span>`).join("")}</div>`:""}
+     <div class="row" style="justify-content:center"><button class="btn" id="fclose">留在展廳</button><button class="btn primary" id="fgames">去搶答擂台</button></div></div>`;
+    $("#fclose").onclick=closePanel;$("#fgames").onclick=()=>{closePanel();showView("games")}}
+  function beepOk(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,k)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+k*.12;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}}
+  // loop
+  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  let last=performance.now();
+  function frame(now){requestAnimationFrame(frame);if($("#v-read").hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+    if(!panelOpen){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,st=(keys.d?1:0)-(keys.a?1:0)+joy.x;
+      if(keys.arrowleft)P.yaw+=1.8*dt;if(keys.arrowright)P.yaw-=1.8*dt;
+      const len=Math.hypot(f,st);if(len>1){f/=len;st/=len}const sp=4.2*dt;
+      P.x+=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*st)*sp;P.z+=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*st)*sp;
+      P.x=Math.max(-11,Math.min(11,P.x));P.z=Math.max(-80.5,Math.min(8.5,P.z));
+      stations.forEach(s=>{const dx=P.x-s.x,dz=P.z-s.z,d=Math.hypot(dx,dz);if(d<2.5&&d>0){P.x=s.x+dx/d*2.5;P.z=s.z+dz/d*2.5}});
+      if(len>.05)P.bob+=dt*9}
+    cam.position.set(P.x,1.65+Math.sin(P.bob)*.04,P.z);cam.rotation.set(P.pitch,P.yaw,0);
+    let nb=-1,nd=4.2;stations.forEach((s,i)=>{const d=Math.hypot(P.x-s.x,P.z-s.z);if(d<nd){nd=d;nb=i}s.ring.material.opacity=.35+Math.sin(t*3+i)*.15+(i===nb?.4:0)});
+    if(nb<0)spots.forEach((s,k)=>{const d=Math.hypot(P.x-s.x,P.z-s.z);if(d<2.6&&d<nd){nd=d;nb=100+k}});
+    if(nb!==near){near=nb;const b=$("#interact");b.hidden=near<0;if(near>=100){const A=ANIMALS[near-100];b.innerHTML=`認識 ${A.en} ${A.zh}<small>按 E 或點這裡</small>`}else if(near>=0)b.innerHTML=`查看 ${PARAS[near].tag} ${PARAS[near].role}<small>按 E 或點這裡</small>`}
+    anim.forEach(fn=>fn(t));R.render(S,cam)}
+  updateHud();$("#loading").hidden=true;requestAnimationFrame(frame);
+  W3={resize};
+}
+
+
+/* ================= U5 文法教室：The Man Who Shook Hands with Me Is My Favorite Star ================= */
+const G5=(()=>{
+const host=$("#g5body");
+const say=t=>`<button class="gsay" data-say="${esc(t)}" aria-label="朗讀" title="朗讀">🔊</button>`;
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;:]/g,"").replace(/\s+/g," ").trim();
+const hl=(s,parts)=>{let h=esc(s);parts.forEach(p=>{h=h.replace(esc(p),`<mark>${esc(p)}</mark>`)});return h};
+function relVariants(a){const out=new Set([a]);[" who "," which "].forEach(w=>{if(a.includes(w))out.add(a.replace(w," that "))});return [...out]}
+let sub="learn";try{const s=localStorage.getItem("b5u5sub");if(["learn","games","sheet","teacher"].includes(s))sub=s}catch(e){}
+
+/* ---------- 1. 文法講解 ---------- */
+const QP=[["The girl ___ long hair is my sister.",["with"]],["The boy ___ a blue T-shirt is Kevin.",["in"]],["The cat ___ the table is sleeping.",["under"]],["The woman ___ glasses is our teacher.",["with"]],["The bank ___ the supermarket is new.",["next to","across from"]],["The student ___ a black backpack is Jack.",["with"]],["The girl ___ white is my cousin.",["in"]],["The book ___ the desk belongs to me.",["on"]]];
+const QPOPT=["in","with","on","under","next to","across from"];
+function learnHTML(){
+ const ex=(arr)=>`<ul class="g5ex">${arr.map(([s,m,zh])=>`<li>${say(s)}<span>${hl(s,m)}</span>${zh?`<span class="zh">${zh}</span>`:""}</li>`).join("")}</ul>`;
+ return `
+ <div class="g5card">
+  <h2>🎯 本課學習目標<small>Unit 5 · The Man Who Shook Hands with Me Is My Favorite Star</small></h2>
+  <div class="g5scroll"><table class="g5tbl"><tr><th>Learning Objectives</th><th>學習目標</th></tr>
+   <tr><td>Describe people and things using prepositional phrases.</td><td>用介系詞片語描述人物及物品</td></tr>
+   <tr><td>Use <b>who</b>, <b>which</b>, and <b>that</b> correctly.</td><td>正確使用關係代名詞</td></tr>
+   <tr><td>Combine two sentences into one sentence.</td><td>將兩個句子合併成一句</td></tr>
+   <tr><td>Change relative clauses into prepositional phrases.</td><td>關係子句 → 介系詞片語</td></tr>
+   <tr><td>Identify and correct common grammar mistakes.</td><td>辨識並訂正常見錯誤</td></tr></table></div>
+ </div>
+
+ <div class="g5card">
+  <h2>① Prepositional Phrases 介系詞片語<small>放在名詞後面，補充說明人或物的特徵、位置、穿著</small></h2>
+  <div class="g5formula">Noun ＋ Preposition ＋ Noun</div>
+  <div class="g5diagram"><span class="n">The girl<small>名詞</small></span><span class="m">with long hair<small>介系詞片語（修飾前面的名詞）</small></span><span class="r">is my sister.<small>動詞＋其他</small></span></div>
+  <h3>常見介系詞</h3>
+  <div class="g5scroll"><table class="g5tbl"><tr><th>介系詞</th><th>用法</th><th>範例</th></tr>
+   ${[["in","穿著","the girl in a red dress"],["with","特徵、配件","the boy with glasses"],["on","在……上面","the book on the desk"],["under","在……下面","the cat under the chair"],["behind","在……後面","the man behind the door"],["next to","在……旁邊","the shop next to the school"],["between","在……之間","the girl between two boys"],["across from","在……對面","the bank across from the park"],["at","在某個位置","the woman at the door"],["from","來源","the gift from my uncle"],["during","在……期間","the activities during the weekend"]].map(r=>`<tr><td><span class="g5k">${r[0]}</span></td><td>${r[1]}</td><td>${say(r[2])} ${esc(r[2])}</td></tr>`).join("")}
+  </table></div>
+  <h3>⚠️ in 還是 with？</h3>
+  <div class="g5two">
+   <div class="g5box"><b>in</b>＝穿著、衣服顏色<br>in a yellow dress · in blue jeans · in a school uniform · in black · in red shoes</div>
+   <div class="g5box"><b>with</b>＝身體特徵、配件、攜帶物品<br>with long hair · with big eyes · with glasses · with a backpack · with a round face</div>
+  </div>
+  <div class="g5note">帽子、圍巾等穿戴物品，in 或 with 都可能使用，要看句意判斷。</div>
+  <h3>例句：描述人物</h3>
+  ${ex([["The boy with short hair is my brother.",["with short hair"],"短頭髮的男孩是我哥哥。"],["The girl in a pink dress is Amy.",["in a pink dress"],"穿粉紅色洋裝的女孩是 Amy。"],["The man with a black bag is my teacher.",["with a black bag"],"拿黑色包包的男士是我的老師。"],["The woman next to the window is my mother.",["next to the window"],"窗戶旁邊的女士是我媽媽。"]])}
+  <h3>例句：描述物品</h3>
+  ${ex([["The book on the desk is mine.",["on the desk"],"桌上的書是我的。"],["The house with a big garden is beautiful.",["with a big garden"],"有大花園的房子很漂亮。"],["The cat under the table is sleeping.",["under the table"],"桌子下的貓正在睡覺。"],["The restaurant across from the school is popular.",["across from the school"],"學校對面的餐廳很受歡迎。"]])}
+  <h3>✍️ 小試身手 Quick Practice</h3>
+  <div id="g5qp" class="g5sec">${QP.map((q,i)=>`<div class="g5item" data-i="${i}"><div class="qt">${i+1}. ${esc(q[0]).replace("___",'<span class="g5k">＿＿＿</span>')}</div><div class="g5chips">${QPOPT.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><div class="ans" hidden></div></div>`).join("")}</div>
+ </div>
+
+ <div class="g5card">
+  <h2>② Relative Clauses 關係子句<small>又叫形容詞子句，放在名詞（先行詞 Antecedent）後面修飾它</small></h2>
+  <div class="g5formula">Noun ＋ who / which / that ＋ Verb</div>
+  <div class="g5diagram"><span class="n">The boy<small>先行詞</small></span><span class="m">who plays basketball<small>關係子句</small></span><span class="r">is my friend.<small>主要子句的動詞</small></span></div>
+  <div class="g5scroll"><table class="g5tbl"><tr><th>關係代名詞</th><th>先行詞</th><th>範例</th></tr>
+   <tr><td><span class="g5k">who</span></td><td>人 People</td><td>${say("a boy who plays basketball")} a boy <mark>who</mark> plays basketball</td></tr>
+   <tr><td><span class="g5k">which</span></td><td>動物、事物 Animals / Things</td><td>${say("a dog which has short legs")} a dog <mark>which</mark> has short legs</td></tr>
+   <tr><td><span class="g5k">that</span></td><td>人、動物、事物都可以</td><td>${say("a book that explains grammar")} a book <mark>that</mark> explains grammar</td></tr></table></div>
+  <div class="g5two"><div class="g5box">👤 <b>People 人</b><br>who ／ that</div><div class="g5box">🐶📘 <b>Animals / Things 動物、事物</b><br>which ／ that</div></div>
+  <div class="g5note">本單元學的是「關係代名詞當關係子句的主詞」，所以後面直接接動詞。</div>
+  <h3>主詞與動詞一致 Subject-Verb Agreement</h3>
+  <p>關係子句裡的動詞，要跟著<b>先行詞</b>的單複數變化。</p>
+  <div class="g5scroll"><table class="g5tbl"><tr><th>單數 Singular</th><th>複數 Plural</th></tr>
+   <tr><td>The boy who <mark>plays</mark> soccer</td><td>The boys who <mark>play</mark> soccer</td></tr>
+   <tr><td>The girl who <mark>has</mark> long hair</td><td>The girls who <mark>have</mark> long hair</td></tr>
+   <tr><td>The student who <mark>is</mark> studying</td><td>The students who <mark>are</mark> studying</td></tr>
+   <tr><td>The dog which <mark>likes</mark> meat</td><td>The dogs which <mark>like</mark> meat</td></tr></table></div>
+  <h3>合併兩個句子：三步驟</h3>
+  <div class="g5two"><div class="g5box"><b>Step 1</b><br>找出重複的名詞</div><div class="g5box"><b>Step 2</b><br>選擇 who / which / that</div></div>
+  <div class="g5box"><b>Step 3</b>　把第二句變成關係子句，緊貼在名詞後面</div>
+  <ul class="g5ex">
+   <li><span class="zh">The <u>boy</u> is my brother. ＋ The <u>boy</u> plays basketball.</span>${say("The boy who plays basketball is my brother.")}<span>The boy <mark>who plays basketball</mark> is my brother.</span></li>
+   <li><span class="zh">I have a <u>dog</u>. ＋ The <u>dog</u> has big ears.</span>${say("I have a dog which has big ears.")}<span>I have a dog <mark>which has big ears</mark>.</span></li>
+   <li><span class="zh">The <u>woman</u> is a famous singer. ＋ The <u>woman</u> is wearing a red dress.</span>${say("The woman who is wearing a red dress is a famous singer.")}<span>The woman <mark>who is wearing a red dress</mark> is a famous singer.</span></li>
+  </ul>
+ </div>
+
+ <div class="g5card">
+  <h2>③ 常見錯誤 Common Mistakes<small>考試最愛考的地方</small></h2>
+  <ul class="g5ex">
+   ${[["The boy which plays soccer is Tom.","The boy who plays soccer is Tom.","人要用 who / that"],["The dog who has big ears is cute.","The dog which has big ears is cute.","動物要用 which / that"],["The girl who have long hair is Amy.","The girl who has long hair is Amy.","girl 是單數 → has"],["The boys who is playing soccer are my friends.","The boys who are playing soccer are my friends.","boys 是複數 → are"],["The man who he works here is my father.","The man who works here is my father.","who 已經是主詞，不能再加 he"],["The girl has long hair is my sister.","The girl who has long hair is my sister.","當主詞的關係代名詞不能省略"]].map(r=>`<li><span class="g5bad">❌ ${esc(r[0])}</span><span class="g5good">✔ ${esc(r[1])}</span>${say(r[1])}<span class="zh">${r[2]}</span></li>`).join("")}
+  </ul>
+  <div class="g5note"><b>Remember!</b> 關係代名詞當主詞時，<b>不可以省略</b>，也<b>不需要</b>再加另一個主詞。</div>
+ </div>
+
+ <div class="g5card">
+  <h2>④ 句子轉換 Sentence Transformation<small>有些關係子句可以縮短成介系詞片語，意思不變</small></h2>
+  <div class="g5scroll"><table class="g5tbl"><tr><th>規則</th><th>關係子句</th><th>介系詞片語</th></tr>
+   <tr><td><b>Rule 1 位置</b><br>who/which/that ＋ be ＋ 介系詞片語 → 保留介系詞片語</td><td>the book <s>which is</s> on the desk<br>the cat <s>that is</s> under the chair<br>the man <s>who is</s> at the door</td><td>the book <mark>on the desk</mark><br>the cat <mark>under the chair</mark><br>the man <mark>at the door</mark></td></tr>
+   <tr><td><b>Rule 2 特徵、配件</b><br>who/which/that ＋ has / have / is carrying → <b>with</b></td><td>the girl who has long hair<br>the boy who has big eyes<br>the house which has a garden<br>the man who is carrying a bag</td><td>the girl <mark>with</mark> long hair<br>the boy <mark>with</mark> big eyes<br>the house <mark>with</mark> a garden<br>the man <mark>with</mark> a bag</td></tr>
+   <tr><td><b>Rule 3 穿著</b><br>who/that ＋ is / are wearing → <b>in</b></td><td>the girl who is wearing a red dress<br>the boy who is wearing blue jeans<br>the man who is wearing a black suit</td><td>the girl <mark>in</mark> a red dress<br>the boy <mark>in</mark> blue jeans<br>the man <mark>in</mark> a black suit</td></tr></table></div>
+  <div class="g5note">注意：不是所有關係子句都能轉換。例如 <b>who plays basketball</b> 就不能用上面的規則改成介系詞片語。</div>
+  <div class="row"><button class="btn primary" data-go="games">去玩文法遊戲 →</button><button class="btn" data-go="sheet">直接寫練習卷 →</button></div>
+ </div>`;
+}
+function bindLearn(){
+ host.querySelectorAll("#g5qp .g5item").forEach(it=>{const q=QP[+it.dataset.i];
+  it.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=q[1].includes(b.dataset.o);
+   it.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));it.className="g5item "+(ok?"ok":"no");
+   const a=it.querySelector(".ans");a.hidden=false;a.className="ans"+(ok?"":" bad");a.textContent=ok?"✔ 答對了！":"✘ 正確答案："+q[1].join(" / ")})});
+}
+
+/* ---------- 2. 文法遊戲 ---------- */
+const GAMES=[
+ {id:"g1",name:"猜猜我是誰",en:"Guess the Character",stars:1},
+ {id:"g2",name:"文法分類挑戰",en:"Grammar Sorting",stars:1},
+ {id:"g3",name:"句子拼圖",en:"Sentence Puzzle",stars:2},
+ {id:"g4",name:"文法偵探",en:"Grammar Detective",stars:3},
+ {id:"g5",name:"職業猜謎",en:"Who Am I?",stars:2},
+ {id:"g6",name:"轉換接力賽",en:"Transformation Race",stars:4}];
+const CHAR=[["The character with a straw hat.","Luffy"],["The character with big ears and a light sword.","Yoda"],["The character with one big eye.","Mike"],["The character with purple spots and blue fur.","Sulley"],["The character in a long black robe with a mask.","No-Face"],["The character with a long neck and no hair.","E.T."],["The character in a red and blue suit with a spider symbol.","Spider-Man"],["The character with a round blue body and a magic pocket.","Doraemon"]];
+const SORT=[["teacher","P"],["doctor","P"],["singer","P"],["cosplayer","P"],["shopkeeper","P"],["dog","A"],["elephant","A"],["rabbit","A"],["tiger","A"],["cat","A"],["dictionary","T"],["computer","T"],["bicycle","T"],["camera","T"],["workbook","T"]];
+const SORTQ=[["A teacher ___ helps students.","P"],["A dog ___ has short legs.","A"],["A camera ___ takes pictures.","T"],["A singer ___ sings English songs.","P"],["A dictionary ___ explains words.","T"]];
+const PUZ=[[["is","the boy","my brother","with glasses"],["The boy with glasses is my brother.","My brother is the boy with glasses."]],
+ [["the girl","is","in a red dress","Amy"],["The girl in a red dress is Amy.","Amy is the girl in a red dress."]],
+ [["who","the boy","soccer","plays","is Tom"],["The boy who plays soccer is Tom."]],
+ [["is mine","which","the book","on the desk","is"],["The book which is on the desk is mine."]],
+ [["the woman","is","who","English","teaches","my aunt"],["The woman who teaches English is my aunt."]],
+ [["I","which","has","have","big ears","a dog"],["I have a dog which has big ears."]],
+ [["are","who","the students","my classmates","are singing"],["The students who are singing are my classmates."]],
+ [["the house","a big garden","which","has","is beautiful"],["The house which has a big garden is beautiful."]]];
+const DET=[["The boy which plays basketball is Jack.",2,["who","whose","what"],"人要用 who / that。"],
+ ["The girl who have long hair is Amy.",3,["has","having","is"],"girl 是單數，動詞用 has。"],
+ ["The boys who is running are my friends.",3,["are","am","be"],"boys 是複數，be 動詞用 are。"],
+ ["The girl with a red dress is Amy.",2,["in","on","at"],"描述穿著（衣服），本課用 in。"],
+ ["The book who is on the desk is mine.",2,["which","whom","where"],"book 是物品，用 which / that。"],
+ ["The man who he works here is my uncle.",3,["（刪除 he）","him","his"],"who 已經是主詞，要刪掉 he。"],
+ ["The dog which have big ears is cute.",3,["has","having","are"],"dog 是單數，動詞用 has。"],
+ ["The girl who wearing a uniform is my sister.",3,["is wearing","wears is","to wear"],"進行式需要 be 動詞：who is wearing。"],
+ ["The students who likes English are in my class.",3,["like","liking","is like"],"students 是複數，動詞用原形 like。"],
+ ["The woman who is carry a bag is my mother.",4,["carrying","carries","to carry"],"be 動詞後面接 V-ing：is carrying。"]];
+const WHO=[["A person who teaches students.","teacher"],["A person who helps sick people.","doctor"],["A person who cooks food in a restaurant.","chef"],["A person who flies airplanes.","pilot"],["A person who takes pictures.","photographer"],["A person who writes books.","writer"],["A person who catches fish.","fisherman"],["A person who owns or runs a shop.","shopkeeper"],["A book which explains the meanings of words.","dictionary"],["A machine which washes clothes.","washing machine"],["A person who dresses up as a character.","cosplayer"],["A place which sells books.","bookstore"]];
+const TR=[["The girl who has long hair","The girl with long hair"],["The boy who is wearing a blue shirt","The boy in a blue shirt"],["The dog which is under the table","The dog under the table"],["The man who is carrying a bag","The man with a bag"],["The house which has a big garden","The house with a big garden"],["The woman who is wearing a black dress","The woman in a black dress"],["The book which is on the desk","The book on the desk"],["The student who is next to the teacher","The student next to the teacher"]];
+
+let game=null,gtimer=null;
+function stopTimer(){if(gtimer){clearInterval(gtimer);gtimer=null}}
+function gamesHTML(){return `<div class="g5card"><h2>🎮 文法遊戲<small>個人練習或分隊競賽都可以：上方選「2–6 隊」，答對自動幫目前的隊伍加分，答錯換下一隊</small></h2>
+ <div class="g5chips" id="g5pick">${GAMES.map(g=>`<button data-g="${g.id}">${g.name}<br><small style="font-weight:500">${g.en} ${"★".repeat(g.stars)}</small></button>`).join("")}</div></div>
+ <div class="g5card g5play" id="g5play"></div>`}
+function bindGames(){host.querySelectorAll("#g5pick button").forEach(b=>b.onclick=()=>startGame(b.dataset.g));startGame(game&&game.id||"g1")}
+function startGame(id){stopTimer();host.querySelectorAll("#g5pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
+ const mk={g1:()=>shuffle(CHAR),g2:()=>[...shuffle(SORT).slice(0,8).map(x=>({t:"sort",x})),...shuffle(SORTQ).map(x=>({t:"rel",x}))],g3:()=>PUZ.map(x=>x),g4:()=>shuffle(DET),g5:()=>shuffle(WHO),g6:()=>shuffle(TR)}[id]();
+ game={id,list:mk,i:0,right:0,stage:0};renderGame()}
+const P=()=>$("#g5play");
+function top(){const g=GAMES.find(x=>x.id===game.id);return `<div class="g5top"><span><b>${g.name}</b> · ${g.en}</span><span>${teams.n?`<span class="turnbadge">輪到：${esc(curTeamName())}</span> `:""}第 ${game.i+1} / ${game.list.length} 題 · 答對 ${game.right}</span></div>`}
+function fb(ok,txt,why){return `<div class="g5fb ${ok?"ok":"no"}">${ok?"✔ 答對了！":"✘ 再想想！"} ${txt||""}${why?`<span class="why">${why}</span>`:""}</div>`}
+function nextBtn(){return `<div class="row"><span class="spacer"></span><button class="btn primary" id="g5next">${game.i+1<game.list.length?"下一題 →":"看結果"}</button></div>`}
+function after(ok,html){game.right+=ok?1:0;bump(ok);P().insertAdjacentHTML("beforeend",html+nextBtn());const n=$("#g5next");n.onclick=()=>{game.i++;game.stage=0;renderGame()};n.focus()}
+function mc(opts,correct,onDone){const box=P().querySelector(".g5opts");box.innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("");
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=Array.isArray(correct)?correct.includes(b.dataset.o):b.dataset.o===correct;
+  box.querySelectorAll("button").forEach(x=>{x.disabled=true;if(Array.isArray(correct)?correct.includes(x.dataset.o):x.dataset.o===correct)x.classList.add("ok")});if(!ok)b.classList.add("no");onDone(ok,b.dataset.o)})}
+function renderGame(){stopTimer();const p=P();
+ if(game.i>=game.list.length){const pct=Math.round(game.right/game.list.length*100);
+  p.innerHTML=`<div class="g5end"><div style="font-size:calc(54px * var(--fs))">${pct>=80?"🏆":pct>=50?"👍":"💪"}</div><div class="g5big">${game.right} / ${game.list.length}</div><div>${pct>=80?"太厲害了！文法高手！":pct>=50?"不錯喔，再挑戰一次會更好！":"先回「文法講解」複習，再來挑戰！"}</div><div class="row" style="justify-content:center"><button class="btn primary" id="g5again">再玩一次</button><button class="btn" id="g5learn">回文法講解</button></div></div>`;
+  $("#g5again").onclick=()=>startGame(game.id);$("#g5learn").onclick=()=>setSub("learn");return}
+ const it=game.list[game.i];
+ if(game.id==="g1"){p.innerHTML=top()+`<div class="g5qzh">讀英文線索，猜出是哪一個角色</div><div class="g5q">${say(it[0])} ${hl(it[0],[it[0].replace(/^The character /,"").replace(/\.$/,"")])}</div><div class="g5opts"></div>`;
+  const opts=shuffle([it[1],...shuffle(CHAR.filter(c=>c[1]!==it[1])).slice(0,3).map(c=>c[1])]);
+  mc(opts,it[1],ok=>after(ok,fb(ok,ok?"":"答案是 "+it[1],"加分挑戰：用完整句子描述這個角色，例如 "+it[1]+" is the character "+it[0].replace(/^The character /,""))))}
+ else if(game.id==="g2"){if(it.t==="sort"){const[w,c]=it.x;
+   p.innerHTML=top()+`<div class="g5qzh">這個名詞屬於哪一類？</div><div class="g5q" style="text-align:center">${say(w)} ${w}</div><div class="g5bins"><button data-c="P">👤 People<small>人</small></button><button data-c="A">🐶 Animals<small>動物</small></button><button data-c="T">📘 Things<small>事物</small></button></div>`;
+   p.querySelectorAll(".g5bins button").forEach(b=>b.onclick=()=>{p.querySelectorAll(".g5bins button").forEach(x=>{x.disabled=true;if(x.dataset.c===c)x.style.borderColor="var(--good)"});const ok=b.dataset.c===c;if(!ok)b.style.borderColor="var(--bad)";
+    after(ok,fb(ok,"",c==="P"?`人 → 用 <b>who</b> 或 <b>that</b>：a ${w} who …`:`${c==="A"?"動物":"事物"} → 用 <b>which</b> 或 <b>that</b>：a ${w} which …`))})}
+  else{const[s,c]=it.x;const ans=c==="P"?["who","that"]:["which","that"];
+   p.innerHTML=top()+`<div class="g5qzh">選出正確的關係代名詞（可能不只一個對，選一個就好）</div><div class="g5q">${esc(s).replace("___",'<span class="g5k">＿＿＿</span>')}</div><div class="g5opts"></div>`;
+   mc(["who","which","that","where"],ans,ok=>after(ok,fb(ok,"正確答案："+ans.join(" / "),s.replace("___",ans[0]))))}}
+ else if(game.id==="g3"){const[tiles,answers]=it;const sh=shuffle(tiles.map((t,k)=>({t,k})));let picked=[];
+  p.innerHTML=top()+`<div class="g5qzh">點選詞塊，排出正確的句子（點上方的詞塊可以拿掉）</div><div class="g5line" id="g5line"></div><div class="g5tiles" id="g5tiles">${sh.map(o=>`<button class="g5tile" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div><div class="row"><button class="btn" id="g5clr">清除</button><span class="spacer"></span><button class="btn primary" id="g5chk">檢查答案</button></div>`;
+  const draw=()=>{$("#g5line").innerHTML=picked.map((k,j)=>`<button class="g5tile" data-j="${j}">${esc(tiles[k])}</button>`).join("")||'<span style="color:var(--muted)">把詞塊放到這裡…</span>';
+   p.querySelectorAll("#g5tiles .g5tile").forEach(b=>b.classList.toggle("used",picked.includes(+b.dataset.k)));
+   p.querySelectorAll("#g5line .g5tile").forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.j,1);draw()})};
+  p.querySelectorAll("#g5tiles .g5tile").forEach(b=>b.onclick=()=>{picked.push(+b.dataset.k);draw()});
+  $("#g5clr").onclick=()=>{picked=[];draw()};draw();
+  $("#g5chk").onclick=()=>{if(picked.length<tiles.length){$("#g5chk").textContent="還有詞塊沒用完";return}
+   const s=picked.map(k=>tiles[k]).join(" ");const ok=answers.some(a=>norm(a)===norm(s));
+   p.querySelectorAll(".g5tile,#g5chk,#g5clr").forEach(x=>x.disabled=true);
+   after(ok,fb(ok,"",`${say(answers[0])} ${esc(answers[0])}`))}}
+ else if(game.id==="g4"){const[s,wi,opts,why]=it;const words=s.split(" ");
+  const fixW=opts[0];const show=()=>{p.innerHTML=top()+`<div class="g5qzh">${game.stage===0?"🔍 步驟 1：點出句子裡<b>錯誤</b>的那個字":"🛠 步驟 2：選出正確的訂正"}</div><div class="g5words">${words.map((w,k)=>`<button data-k="${k}" ${game.stage?"disabled":""}>${esc(w)}</button>`).join("")}</div><div class="g5opts"></div>`};
+  show();p.querySelectorAll(".g5words button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const ok=k===wi;
+   if(!ok){b.classList.add("no");game.miss=(game.miss||0)+1;if(game.miss<2)return}
+   game.stage=1;const firstOk=game.miss?0:1;game.miss=0;show();p.querySelector(`.g5words button[data-k="${wi}"]`).classList.add("no");
+   p.querySelector(".g5opts").insertAdjacentHTML("beforebegin",firstOk?'<div class="g5fb ok">找到錯誤了！</div>':'<div class="g5fb no">錯誤在紅色那個字。</div>');
+   mc(shuffle(opts),fixW,ok2=>{const fixed=fixW.startsWith("（")?words.filter((_,k)=>k!==wi).join(" "):words.map((w,k)=>k===wi?(w.endsWith(".")?fixW+".":fixW):w).join(" ");
+    after(ok2,fb(ok2,"",`${why}<br>${say(fixed)} <b>${esc(fixed)}</b>`))})})}
+ else if(game.id==="g5"){const[d,a]=it;
+  p.innerHTML=top()+`<div class="g5qzh">讀定義，猜猜是什麼？</div><div class="g5q">${say(d)} ${hl(d,[d.match(/(who|which|that) .*$/)[0].replace(/\.$/,"")])}</div><div class="g5opts"></div>`;
+  const pool=WHO.map(w=>w[1]).filter(x=>x!==a);mc(shuffle([a,...shuffle(pool).slice(0,3)]),a,ok=>after(ok,fb(ok,ok?"":"答案是 "+a,`句型：A ${a} is ${d.charAt(0).toLowerCase()+d.slice(1)}`)))}
+ else if(game.id==="g6"){const[q,a]=it;let t=30;
+  p.innerHTML=top()+`<div class="row"><div class="g5qzh">把關係子句改成介系詞片語（打字作答）</div><span class="spacer"></span><span class="g5timer" id="g5t">⏱ 30</span></div><div class="g5q">${esc(q)}</div><input class="g5in" id="g5ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：The girl with …"><div class="row"><button class="btn" id="g5hint">提示</button><span class="spacer"></span><button class="btn primary" id="g5chk">送出</button></div>`;
+  const inp=$("#g5ans");inp.focus();const done=(ok,msg)=>{stopTimer();inp.disabled=true;$("#g5chk").disabled=$("#g5hint").disabled=true;inp.classList.add(ok?"ok":"no");after(ok,fb(ok,msg||"",`${say(a)} 正確：<b>${esc(a)}</b>`))};
+  $("#g5chk").onclick=()=>{if(!inp.value.trim())return;done(norm(inp.value)===norm(a))};inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#g5chk").click()}};
+  $("#g5hint").onclick=()=>{$("#g5hint").textContent=/wearing/.test(q)?"穿著 → in":/has|carrying/.test(q)?"特徵、配件 → with":"位置 → 刪掉 who/which ＋ is"};
+  gtimer=setInterval(()=>{t--;const el=$("#g5t");if(!el){stopTimer();return}el.textContent="⏱ "+t;el.classList.toggle("hot",t<=10);if(t<=0)done(false,"時間到！")},1000)}
+}
+
+/* ---------- 3. 學生練習卷 ---------- */
+const SA=[["The girl ___ long hair is my sister.",["in","with","at","from"],1],["The boy ___ a blue jacket is Peter.",["in","on","under","from"],0],["The man ___ teaches English is my uncle.",["which","what","who","where"],2],["The book ___ has a red cover is mine.",["who","which","where","when"],1],["The students who ___ basketball are my friends.",["plays","play","playing","is playing"],1],["The girl who ___ long hair is Amy.",["have","having","has","are"],2],["The dogs which ___ sleeping are cute.",["is","am","are","be"],2],["The woman ___ the door is our teacher.",["with","at","from","during"],1],["I like the movie ___ tells a funny story.",["who","where","when","that"],3],["The man who ___ wearing glasses is my father.",["are","is","am","be"],1]];
+const SB=[["A teacher is a person ___ helps students.","P"],["A dictionary is a book ___ explains words.","T"],["The boy ___ is playing soccer is my brother.","P"],["The computer ___ is on the desk is new.","T"],["The woman ___ lives next door is a doctor.","P"],["The dog ___ has short legs is cute.","T"],["A chef is a person ___ cooks food.","P"],["The students ___ are singing are my classmates.","P"],["The movie ___ tells a love story is popular.","T"],["The shopkeeper ___ works here is friendly.","P"]];
+const SC=[["The girl is my sister. The girl has long hair.","The girl who has long hair is my sister."],["I have a dog. The dog has big ears.","I have a dog which has big ears."],["The woman is a doctor. The woman lives next door.","The woman who lives next door is a doctor."],["The book is interesting. The book is on the desk.","The book which is on the desk is interesting."],["The students are my classmates. The students are playing basketball.","The students who are playing basketball are my classmates."]];
+const SD=[["The girl who has long hair is my sister.","The girl with long hair is my sister."],["The boy who is wearing a blue shirt is Tom.","The boy in a blue shirt is Tom."],["The cat which is under the table is sleeping.","The cat under the table is sleeping."],["The house which has a big garden is beautiful.","The house with a big garden is beautiful."],["The woman who is carrying a black bag is my mother.","The woman with a black bag is my mother."]];
+const KEY="b5u5sheet";
+let sheet={name:"",cls:"",no:"",a:{},b:{},c:{},d:{},e:"",done:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)sheet=Object.assign(sheet,s)}catch(e){}
+const saveS=()=>{try{localStorage.setItem(KEY,JSON.stringify(sheet))}catch(e){}};
+const bOk=(i,v)=>(SB[i][1]==="P"?["who","that"]:["which","that"]).includes(norm(v));
+const cOk=(i,v)=>relVariants(SC[i][1]).some(a=>norm(a)===norm(v));
+const dOk=(i,v)=>norm(v)===norm(SD[i][1]);
+function sheetHTML(){const blank=s=>esc(s).replace("___",'<span class="g5k">＿＿＿</span>');
+ return `<div class="g5card"><h2>✏️ Unit 5 Grammar Challenge<small>學生練習卷 · 作答會自動儲存在這台裝置 · 交卷後立即批改</small></h2>
+ <div class="g5id"><label>姓名 Name<input data-f="name" value="${esc(sheet.name)}"></label><label>班級 Class<input data-f="cls" value="${esc(sheet.cls)}"></label><label>座號 No.<input data-f="no" value="${esc(sheet.no)}" inputmode="numeric"></label></div></div>
+ <div class="g5card g5sec" data-s="a"><h3>Section A. Choose the Correct Answer 選擇題 <small>每題 2 分，共 20 分</small></h3>
+  ${SA.map((q,i)=>`<div class="g5item" data-i="${i}"><div class="qt">${i+1}. ${blank(q[0])}</div><div class="ab">${q[1].map((o,k)=>`<label><input type="radio" name="sa${i}" value="${k}" ${sheet.a[i]==k?"checked":""}> (${"ABCD"[k]}) ${esc(o)}</label>`).join("")}</div><div class="ans" hidden></div></div>`).join("")}</div>
+ <div class="g5card g5sec" data-s="b"><h3>Section B. Fill in the Blanks 填入關係代名詞 <small>每題 2 分，共 20 分</small></h3>
+  ${SB.map((q,i)=>`<div class="g5item" data-i="${i}"><div class="qt">${i+1}. ${blank(q[0])}</div><input class="g5in" data-b="${i}" value="${esc(sheet.b[i]||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="who / which / that"><div class="ans" hidden></div></div>`).join("")}</div>
+ <div class="g5card g5sec" data-s="c"><h3>Section C. Combine the Sentences 用關係代名詞合併句子 <small>每題 4 分，共 20 分</small></h3>
+  <div class="g5note">Example: The boy is my friend. The boy plays soccer.<br>→ The boy <b>who plays soccer</b> is my friend.</div>
+  ${SC.map((q,i)=>`<div class="g5item" data-i="${i}"><div class="qt">${i+1}. ${esc(q[0])}</div><input class="g5in" data-c="${i}" value="${esc(sheet.c[i]||"")}" autocomplete="off" spellcheck="false" placeholder="→"><div class="ans" hidden></div></div>`).join("")}</div>
+ <div class="g5card g5sec" data-s="d"><h3>Section D. Rewrite the Sentences 把關係子句改成介系詞片語 <small>每題 4 分，共 20 分</small></h3>
+  ${SD.map((q,i)=>`<div class="g5item" data-i="${i}"><div class="qt">${i+1}. ${esc(q[0])}</div><input class="g5in" data-d="${i}" value="${esc(sheet.d[i]||"")}" autocomplete="off" spellcheck="false" placeholder="→"><div class="ans" hidden></div></div>`).join("")}</div>
+ <div class="g5card g5sec"><h3>Section E. Creative Writing：My Favorite Character <small>20 分 · 由老師評分</small></h3>
+  <p>選一個你最喜歡的電影、動漫或電玩角色，寫出<b>五個句子</b>描述他。至少使用：<b>兩個介系詞片語</b>、<b>兩個關係子句</b>、<b>一句說明你喜歡他的原因</b>。</p>
+  <details><summary style="cursor:pointer;font-weight:700">看範文 Sample Writing</summary><ul class="g5ex" style="margin-top:8px">${["My favorite character is Doraemon.","He is the character with a round blue body.","He is a robot who comes from the future.","He has a pocket which contains many useful gadgets.","He is the one with a red nose and a yellow bell.","I like him because he always tries to help his friends."].map(s=>`<li>${say(s)}${esc(s)}</li>`).join("")}</ul></details>
+  <div class="g5item"><textarea id="g5e" placeholder="My favorite character is ...">${esc(sheet.e)}</textarea><ul class="g5check" id="g5echk"></ul></div></div>
+ <div class="g5score" id="g5score"></div>`}
+function writingCheck(){const t=$("#g5e").value;const sents=t.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=3);
+ const rel=(t.match(/\b(who|which|that)\b/gi)||[]).length;const pp=(t.match(/\b(with|in|on|under|behind|next to|between|across from|at|from)\s+(a|an|the|his|her|my|long|short|big|small|round|red|blue|black|white|yellow|green|pink|purple)\b/gi)||[]).length;
+ const because=/\bbecause\b/i.test(t);
+ $("#g5echk").innerHTML=[[sents.length>=5,`句子數：${sents.length} / 5`],[pp>=2,`介系詞片語：${pp} / 2（with … / in … / on …）`],[rel>=2,`關係子句：${rel} / 2（who / which / that）`],[because,"有寫喜歡的原因（because …）"]].map(([ok,s])=>`<li style="color:${ok?"var(--good)":"var(--muted)"}">${ok?"✅":"⬜"} ${s}</li>`).join("")}
+function grade(){let a=0,b=0,c=0,d=0;
+ SA.forEach((q,i)=>{if(+sheet.a[i]===q[2]&&sheet.a[i]!==undefined&&sheet.a[i]!=="")a+=2});SB.forEach((q,i)=>{if(bOk(i,sheet.b[i]||""))b+=2});SC.forEach((q,i)=>{if(cOk(i,sheet.c[i]||""))c+=4});SD.forEach((q,i)=>{if(dOk(i,sheet.d[i]||""))d+=4});
+ return {a,b,c,d,total:a+b+c+d}}
+function showMarks(){host.querySelectorAll(".g5sec[data-s]").forEach(sec=>{const s=sec.dataset.s;sec.querySelectorAll(".g5item").forEach(it=>{const i=+it.dataset.i;let ok,right;
+  if(s==="a"){ok=sheet.a[i]!==undefined&&+sheet.a[i]===SA[i][2];right=`(${"ABCD"[SA[i][2]]}) ${SA[i][1][SA[i][2]]}`}
+  if(s==="b"){ok=bOk(i,sheet.b[i]||"");right=SB[i][1]==="P"?"who / that":"which / that"}
+  if(s==="c"){ok=cOk(i,sheet.c[i]||"");right=SC[i][1]}
+  if(s==="d"){ok=dOk(i,sheet.d[i]||"");right=SD[i][1]}
+  it.className="g5item "+(sheet.done?(ok?"ok":"no"):"");const an=it.querySelector(".ans");an.hidden=!sheet.done;an.className="ans"+(ok?"":" bad");an.innerHTML=ok?"✔ 正確":"✘ 正確答案："+esc(right)})});
+ const g=grade();const sc=$("#g5score");
+ sc.innerHTML=sheet.done?`<span>📊 <b>${g.total} / 80</b>　A ${g.a}・B ${g.b}・C ${g.c}・D ${g.d}・E 待老師評分</span><span class="row"><button class="btn" id="g5mail">寄給老師</button><button class="btn" id="g5redo">重新作答</button></span>`
+  :`<span>完成後按「交卷批改」</span><button class="btn primary" id="g5submit">交卷批改</button>`;
+ if(sheet.done){$("#g5redo").onclick=()=>{if(!confirm("要清除所有作答重新開始嗎？"))return;Object.assign(sheet,{a:{},b:{},c:{},d:{},e:"",done:false});saveS();render()};
+  $("#g5mail").onclick=()=>{const body=`姓名：${sheet.name}　班級：${sheet.cls}　座號：${sheet.no}\nUnit 5 Grammar Challenge 自動批改：${g.total} / 80（A ${g.a}、B ${g.b}、C ${g.c}、D ${g.d}）\n\nSection E — My Favorite Character：\n${sheet.e}`;
+   location.href=`mailto:misteryun25@tshcmc.edu.vn?subject=${encodeURIComponent(`B5U5 文法練習卷 ${sheet.cls} ${sheet.no} ${sheet.name}`)}&body=${encodeURIComponent(body)}`}}
+ else $("#g5submit").onclick=()=>{if(!sheet.name.trim()){alert("請先填寫姓名");host.querySelector('[data-f="name"]').focus();return}
+  const blank=SA.filter((_,i)=>sheet.a[i]===undefined).length+SB.filter((_,i)=>!(sheet.b[i]||"").trim()).length+SC.filter((_,i)=>!(sheet.c[i]||"").trim()).length+SD.filter((_,i)=>!(sheet.d[i]||"").trim()).length;
+  if(blank&&!confirm(`還有 ${blank} 題沒寫，確定要交卷嗎？`))return;sheet.done=true;saveS();showMarks();sc.scrollIntoView({block:"nearest"})};
+ host.querySelectorAll(".g5sec input,.g5sec textarea").forEach(x=>x.disabled=sheet.done&&x.id!=="g5e")}
+function bindSheet(){host.querySelectorAll("[data-f]").forEach(x=>x.oninput=()=>{sheet[x.dataset.f]=x.value;saveS()});
+ host.querySelectorAll('input[type="radio"]').forEach(x=>x.onchange=()=>{sheet.a[+x.name.slice(2)]=+x.value;saveS()});
+ host.querySelectorAll("[data-b]").forEach(x=>x.oninput=()=>{sheet.b[x.dataset.b]=x.value;saveS()});
+ host.querySelectorAll("[data-c]").forEach(x=>x.oninput=()=>{sheet.c[x.dataset.c]=x.value;saveS()});
+ host.querySelectorAll("[data-d]").forEach(x=>x.oninput=()=>{sheet.d[x.dataset.d]=x.value;saveS()});
+ $("#g5e").oninput=()=>{sheet.e=$("#g5e").value;saveS();writingCheck()};writingCheck();showMarks()}
+
+/* ---------- 4. 教師區 ---------- */
+function teacherHTML(){return `<div class="g5card"><h2>🧑‍🏫 教師區<small>教學流程與解答（點模糊處顯示）</small></h2>
+ <h3>建議教學流程（兩節課，各 45 分鐘）</h3>
+ <div class="g5scroll"><table class="g5tbl"><tr><th>時間</th><th>第一節：介系詞片語</th><th>第二節：關係子句</th></tr>
+  ${[["5 分","猜猜我是誰","文法分類挑戰"],["10 分","文法講解 ①","文法講解 ②"],["10 分","in / with 小試身手","句子轉換 ④"],["10 分","句子拼圖","文法偵探"],["5 分","人物描述練習","轉換接力賽"],["5 分","Exit Ticket","Exit Ticket（練習卷 Section A）"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
+ <h3>練習卷解答</h3>
+ <div class="g5hide" id="g5key"><b>A.</b> ${SA.map((q,i)=>`${i+1}.${"ABCD"[q[2]]}`).join("　")}<br><b>B.</b> ${SB.map((q,i)=>`${i+1}. ${q[1]==="P"?"who/that":"which/that"}`).join("　")}<br><b>C.</b><br>${SC.map((q,i)=>`${i+1}. ${esc(q[1])}`).join("<br>")}<br><b>D.</b><br>${SD.map((q,i)=>`${i+1}. ${esc(q[1])}`).join("<br>")}<br><b>E. 評分：</b>介系詞片語 5・關係子句 5・文法拼字 5・內容創意 5</div>
+ <div class="g5note">C 題接受 who／which 與 that 互換；B 題接受 who/that 或 which/that。學生按「寄給老師」會開啟郵件程式，寄到 misteryun25@tshcmc.edu.vn。分數只存在學生自己的裝置。</div>
+ <h3>重點提醒</h3><p>本單元以國中程度為主，聚焦主格關係代名詞與介系詞片語轉換，暫不教受格關係代名詞、非限定關係子句。</p></div>`}
+
+/* ---------- 子分頁 ---------- */
+function setSub(s){sub=s;try{localStorage.setItem("b5u5sub",s)}catch(e){}render();$("#v-grammar").scrollIntoView({block:"start"})}
+function render(){stopTimer();document.querySelectorAll("#g5nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===sub));
+ if(sub==="learn"){host.innerHTML=learnHTML();bindLearn()}
+ else if(sub==="games"){host.innerHTML=gamesHTML();bindGames()}
+ else if(sub==="sheet"){host.innerHTML=sheetHTML();bindSheet()}
+ else{host.innerHTML=teacherHTML();$("#g5key").onclick=e=>e.currentTarget.classList.remove("g5hide")}
+ host.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setSub(b.dataset.go))}
+document.querySelectorAll("#g5nav button").forEach(b=>b.onclick=()=>setSub(b.dataset.s));
+host.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();speak(b.dataset.say)}});
+let inited=false;
+return {show(){if(!inited){inited=true;render()}},hide:stopTimer};
+})();
+
+renderTeams();renderDecks();render();showView(curView);
+</script>
+
+</body></html>
