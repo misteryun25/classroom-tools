@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>希臘羅馬神話樂園</title>
+<meta name="claude:search" content="中英雙語的希臘羅馬神話教學網站，含神話起源、奧林帕斯十二主神詳細檔案（附古典雕像與名畫照片）、神話故事、伊里亞德與奧德賽，以及高中英文第三冊 Unit 10 特洛伊戰爭課程專區（單字、句型、帕里斯的抉擇）。附創世排序、眾神翻牌、米諾陶迷宮、奧德賽航海與單字挑戰等互動遊戲和 TED-Ed 影片連結。愛琴海藍白配色、大字體。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a33);--ink:light-dark(#0f1f3d,#eef3ff);--soft:light-dark(#4a5a78,#b8c6e6);--blue:#1f56c4;--sea:light-dark(#e8f0ff,#132a52);--line:light-dark(#d3def5,#2a4478);--terra:#e0612a;--gold:#f2b632;--card:light-dark(#ffffff,#112447);--lk:light-dark(#1f56c4,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}h2{font-size:clamp(36px,6vw,58px);font-weight:900}h3{font-size:clamp(25px,3.4vw,32px)}
+.en{font-family:Cinzel,serif;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}p{margin:0 0 1em;max-width:46em}a{color:var(--lk)}
+img{max-width:100%;display:block}
+button{font:inherit;font-size:20px;min-height:48px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--ink);padding:8px 18px;cursor:pointer}
+button:hover{background:var(--sea)}button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
+nav.top .wrap{display:flex;gap:4px;align-items:center;padding-block:10px}
+nav.top b{font-size:22px;margin-right:10px;white-space:nowrap}
+nav.top a{color:#fff;text-decoration:none;font-size:19px;font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:10px;flex:none}
+nav.top a:hover{background:#ffffff26}
+nav.top a.u10{background:var(--terra)}
+</style>
+<nav class="top"><div class="wrap scroll">
+<b class="en">MYTHOS</b>
+<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#videos">影片</a>
+</div></nav>
+
+<style>
+.hero{background:#1f56c4;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:580px;padding-block:44px}
+.hero h1{font-size:clamp(46px,8vw,84px);font-weight:900;margin:0 0 .2em}
+.hero .en{font-size:clamp(22px,3vw,30px);color:var(--gold);margin-bottom:16px;display:block}
+.hero p{font-size:22px;color:#e6eeff}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.hero figcaption{position:absolute;left:14px;bottom:12px;background:#0f1f3dcc;padding:6px 14px;border-radius:10px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips a{background:#fff;color:#0e3a91;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.chips a.hot{background:var(--terra);color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>希臘羅馬<br>神話樂園</h1>
+<span class="en">Greek &amp; Roman Mythology</span>
+<p>從混沌誕生世界，到奧林帕斯山上的十二主神，再到特洛伊戰爭與奧德修斯的十年返鄉路。讀故事、看名畫與雕像、玩遊戲，最後連結課本第三冊 Unit 10。</p>
+<div class="chips"><a class="hot" href="#unit10">Unit 10 課程專區</a><a href="#gods">十二主神檔案</a><a href="#g-memory">眾神翻牌</a><a href="#g-maze">米諾陶迷宮</a><a href="#g-ody">奧德賽航海</a></div>
+</div>
+<figure><img src="img/olympus.jpg" alt="希臘奧林帕斯山，山頂覆蓋白雪" width="960" height="720"><figcaption>奧林帕斯山 Mount Olympus，希臘最高峰（2,918 公尺）</figcaption></figure>
+</div></header>
+
+<style>
+.unit{display:inline-block;background:var(--terra);color:#fff;font-weight:900;font-size:19px;padding:4px 14px;border-radius:8px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:24px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 24px}
+.box h3{color:var(--lk)}
+.gen{display:grid;gap:12px;margin:26px 0}
+.gen div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:center;background:var(--sea);border-radius:14px;padding:14px 18px}
+.gen b{font-size:22px;color:var(--terra)}
+.vocab{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.vocab span{background:var(--sea);border-radius:10px;padding:4px 12px;font-size:19px}
+@media(max-width:600px){.gen div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="origin"><div class="wrap">
+<span class="unit">第一部分</span>
+<h2>希臘神話的起源</h2>
+<p>希臘神話是古希臘人用來解釋世界的故事：太陽為何東升西落？四季為何更替？人類從哪裡來？西元前八世紀左右，詩人<b>赫西俄德（Hesiod）</b>在《神譜》（<span class="en">Theogony</span>）中寫下眾神的家族史，<b>荷馬（Homer）</b>則留下兩部史詩《伊里亞德》與《奧德賽》。這些故事原本是口耳相傳，在節慶、宴會上由吟遊詩人吟唱。</p>
+<div class="gen">
+<div><b>① 混沌</b><span><span class="en">Chaos</span>：世界最初是一片無邊無際的黑暗虛空。</span></div>
+<div><b>② 原始神</b><span>大地之母 <span class="en">Gaia</span> 誕生，又生出天空之神 <span class="en">Uranus</span>，兩人生下十二位泰坦巨神。</span></div>
+<div><b>③ 泰坦時代</b><span>泰坦之子 <span class="en">Cronus</span> 推翻父親成為王，但他害怕被自己的孩子推翻，於是把孩子一個個吞進肚子。</span></div>
+<div><b>④ 泰坦之戰</b><span>母親瑞亞（<span class="en">Rhea</span>）把最小的 <span class="en">Zeus</span> 藏起來。宙斯長大後救出兄姊，打了十年的「泰坦之戰」（<span class="en">Titanomachy</span>）。</span></div>
+<div><b>⑤ 奧林帕斯</b><span>眾神獲勝，以 <span class="en">Mount Olympus</span> 為家。宙斯管天空、波賽頓管海洋、黑帝斯管冥界。</span></div>
+</div>
+<div class="grid2">
+<div class="box"><h3>希臘神話 → 羅馬神話</h3><p>羅馬人征服希臘後，很喜歡這些故事，便把希臘神明配上自己的神名：宙斯變成朱比特（<span class="en">Jupiter</span>）、雅典娜變成密涅瓦（<span class="en">Minerva</span>）。故事大同小異，名字不同。羅馬詩人維吉爾的《埃涅阿斯紀》更把羅馬的祖先接到特洛伊英雄身上。</p></div>
+<div class="box"><h3>神話活在今天</h3><p>行星名稱（<span class="en">Mars, Venus, Jupiter</span>）、運動品牌 <span class="en">Nike</span>（勝利女神）、星期六 <span class="en">Saturday</span>（農神 <span class="en">Saturn</span>）、英文片語 <span class="en">Achilles' heel</span>（致命弱點）都來自神話。</p>
+<div class="vocab"><span class="en">myth</span><span class="en">mythology</span><span class="en">mortal</span><span class="en">immortal</span><span class="en">Titan</span><span class="en">epic</span></div></div>
+</div>
+
+<style>
+.game{background:var(--blue);color:#fff;border-radius:24px;padding:28px;margin-top:34px}
+.game h3{color:#fff;font-size:clamp(28px,4vw,38px)}
+.game p{color:#e6eeff}
+.game button{background:#fff;color:#0e3a91;border-color:#fff;font-weight:700}
+.game button:hover{background:#ffe9b0}
+.game button.wrong{background:#ffd2c2;border-color:var(--terra)}
+.game button.right{background:#c9f2d6;border-color:#2e9e5b}
+.msg{font-size:22px;font-weight:700;min-height:1.7em;color:var(--gold)}
+.pool{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.done{display:grid;gap:10px;margin:10px 0 16px;counter-reset:n}
+.done div{background:#ffffff1f;border-radius:12px;padding:12px 16px;counter-increment:n}
+.done div::before{content:counter(n) ". ";font-weight:900;color:var(--gold)}
+</style>
+<div class="game" id="g-order">
+<h3>遊戲一：創世時間軸</h3>
+<p>依照神話發生的先後順序，點選下面的事件。點錯會變色，再試一次！</p>
+<div class="done" id="ordDone"></div>
+<div class="pool" id="ordPool"></div>
+<div class="msg" id="ordMsg"></div>
+<button id="ordReset">重新開始</button>
+</div>
+</div></section>
+
+<style>
+#gods{background:var(--sea)}
+.godbar{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;margin-top:20px}
+.godbar button{flex:none;scroll-snap-align:start;width:112px;padding:6px;display:grid;gap:4px;justify-items:center;font-size:17px;line-height:1.25;border-color:var(--line);background:var(--card)}
+.godbar button img{width:96px;height:96px;object-fit:cover;object-position:top;border-radius:10px}
+.godbar button[aria-pressed=true]{border-color:var(--terra);background:var(--terra);color:#fff}
+.prof{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:28px;background:var(--card);border-radius:24px;padding:26px;border-top:10px solid var(--c,#1f56c4)}
+@media(max-width:860px){.prof{grid-template-columns:1fr}}
+.prof figure{margin:0}
+.prof figure img{width:100%;max-height:600px;object-fit:contain;background:#0f1f3d;border-radius:16px}
+.prof figcaption{font-size:16px;color:var(--soft);margin-top:8px}
+.prof h3{font-size:clamp(40px,6vw,56px);margin:0}
+.prof .nm{font-size:22px;color:var(--soft);margin:4px 0 12px}
+.prof .role{font-size:24px;font-weight:700;color:var(--c,#1f56c4);margin-bottom:14px}
+:root[data-theme=dark] .prof .role{filter:brightness(1.5)}
+.facts{display:grid;gap:8px;margin:0 0 18px}
+.facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.facts b{color:var(--soft)}
+.prof h4{font-size:22px;margin:16px 0 8px}
+.prof ul{margin:0;padding-left:1.2em}.prof li{margin-bottom:8px}
+.tip{background:var(--sea);border-radius:12px;padding:12px 16px;margin-top:14px}
+.u10tag{display:inline-block;background:var(--terra);color:#fff;border-radius:10px;padding:10px 16px;margin-top:14px;text-decoration:none;font-weight:700}
+.pnav{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.note{font-size:18px;color:var(--soft);margin-top:18px}
+</style>
+<section id="gods"><div class="wrap">
+<span class="unit">第二部分</span>
+<h2>奧林帕斯十二主神</h2>
+<p>點選下方的神明，查看他的詳細檔案：身分、家人、代表物、個性、經典故事，以及跟英文單字有關的小知識。標有 <b style="color:var(--terra)">Unit 10</b> 的神明在課本裡出場！也可以用鍵盤左右鍵切換。</p>
+<div class="godbar" id="godBar" role="toolbar" aria-label="選擇神明"></div>
+<article class="prof" id="prof" aria-live="polite"></article>
+<p class="note">註：有些古代版本把爐灶女神赫斯提亞（<span class="en">Hestia / Vesta</span>）列入十二主神，而不是酒神戴歐尼修斯。冥王黑帝斯（<span class="en">Hades / Pluto</span>）住在冥界，通常不算在十二主神內。雕像多為羅馬時代仿希臘原作的大理石像，依古典藝術傳統，部分為裸像。</p>
+
+<style>
+#memBoard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:760px){#memBoard{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#memBoard button{min-height:110px;padding:6px;font-size:18px;line-height:1.3;background:#0e3a91;color:#fff;border:2px solid #ffffff55;display:grid;place-items:center;gap:4px}
+#memBoard button img{width:56px;height:56px;object-fit:cover;object-position:top;border-radius:8px}
+#memBoard button.open{background:#fff;color:#0e3a91}
+#memBoard button.done{background:var(--gold);color:#0e3a91;border-color:var(--gold)}
+#memBoard small{display:block;font-size:15px}
+.stat{display:flex;gap:24px;flex-wrap:wrap;font-size:22px;font-weight:700}
+</style>
+<div class="game" id="g-memory">
+<h3>遊戲二：眾神翻牌配對</h3>
+<p>每次翻兩張牌，把「希臘神（附雕像）」和它的「羅馬神名」配成一對。全部配對成功就過關！</p>
+<div class="stat"><span>翻牌次數：<b id="memTry">0</b></span><span>已配對：<b id="memOk">0</b> / 12</span></div>
+<div id="memBoard"></div>
+<div class="msg" id="memMsg"></div>
+<button id="memReset">重新洗牌</button>
+</div>
+</div></section>
+
+<style>
+.tales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;margin-top:26px}
+.tale{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.tale h3{color:var(--terra)}
+.tale .en{color:var(--soft);font-size:18px;display:block;margin:-6px 0 10px}
+.tale p{font-size:19px}
+.tale .lesson{background:var(--sea);border-radius:10px;padding:8px 14px;font-size:18px;margin-top:auto}
+.tale a.vid{display:inline-block;margin-top:12px;font-weight:700}
+</style>
+<section id="tales"><div class="wrap">
+<span class="unit">第三部分</span>
+<h2>希臘神明的傳說故事</h2>
+<p>神話裡的神明和英雄會犯錯、會嫉妒、也會勇敢。每個故事都藏著一個古希臘人想告訴我們的道理。</p>
+<div class="tales" id="taleGrid"></div>
+
+<style>
+.mazebox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+@media(max-width:820px){.mazebox{grid-template-columns:1fr}}
+#maze{width:100%;aspect-ratio:1;background:#0a2d75;border-radius:14px;touch-action:none;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;margin:16px 0}
+.pad button{font-size:28px;min-height:72px;padding:0}
+</style>
+<div class="game" id="g-maze">
+<h3>遊戲三：忒修斯闖米諾陶迷宮</h3>
+<div class="mazebox">
+<canvas id="maze" width="600" height="600" aria-label="迷宮遊戲畫面"></canvas>
+<div>
+<p>你是雅典王子忒修斯（<span class="en">Theseus</span>）。公主阿里阿德涅（<span class="en">Ariadne</span>）給了你一團紅線。走進迷宮找到牛頭人米諾陶，再沿著紅線回到入口！</p>
+<p>⬤ 白點＝你　🐂＝米諾陶　🚪＝入口<br>操作：方向鍵、WASD、在迷宮上滑動，或按下方按鈕。</p>
+<div class="pad">
+<span></span><button data-d="0,-1" aria-label="上">▲</button><span></span>
+<button data-d="-1,0" aria-label="左">◀</button><button data-d="0,1" aria-label="下">▼</button><button data-d="1,0" aria-label="右">▶</button>
+</div>
+<div class="msg" id="mazeMsg"></div>
+<button id="mazeNew">新的迷宮</button>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#epics{background:#0e3a91;color:#fff}
+#epics p{color:#e6eeff}
+#epics .box{background:#ffffff14;border-color:#ffffff33}
+#epics .box h3{color:var(--gold)}
+.steps{display:grid;gap:10px;margin-top:12px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;font-size:19px;counter-increment:s}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--terra);color:#fff;font-weight:900;display:grid;place-items:center}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
+.pics figure{margin:0;background:#ffffff14;border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:280px;object-fit:cover}
+.pics figcaption{padding:12px 16px;font-size:17px;color:#e6eeff}
+</style>
+<section id="epics"><div class="wrap">
+<span class="unit">第四部分</span>
+<h2>伊里亞德與奧德賽</h2>
+<p>荷馬的兩部史詩是西方文學的起點。《伊里亞德》（<span class="en">The Iliad</span>）寫特洛伊戰爭最後一年裡英雄的憤怒與榮耀；《奧德賽》（<span class="en">The Odyssey</span>）寫奧德修斯戰後花了十年才回到家鄉。</p>
+<div class="grid2">
+<div class="box"><h3>《伊里亞德》 The Iliad</h3>
+<ol class="steps">
+<li><span>金蘋果之爭：三位女神爭奪「給最美的人」的金蘋果，特洛伊王子帕里斯把它判給愛神，換來世上最美的女子海倫。（課本 Unit 10 的主題！）</span></li>
+<li><span>海倫是斯巴達王后，帕里斯把她帶回特洛伊，希臘聯軍出兵，圍城十年。</span></li>
+<li><span>統帥阿伽門農搶走阿基里斯的戰利品，阿基里斯憤怒退出戰場（史詩第一個字就是「憤怒」）。</span></li>
+<li><span>好友帕特羅克洛斯穿上阿基里斯的盔甲出戰，被特洛伊王子赫克托殺死。</span></li>
+<li><span>阿基里斯重返戰場殺死赫克托；老國王普里阿摩斯深夜來求回兒子的遺體，史詩在葬禮中結束。</span></li>
+</ol>
+<p style="margin-top:14px;font-size:18px">特洛伊木馬的計謀不在《伊里亞德》裡，而是在《奧德賽》與羅馬詩人維吉爾的《埃涅阿斯紀》中提到。</p>
+</div>
+<div class="box"><h3>《奧德賽》 The Odyssey</h3>
+<ol class="steps">
+<li><span>獨眼巨人波呂斐摩斯：奧德修斯自稱「沒有人」（<span class="en">Nobody</span>），弄瞎巨人逃出洞穴，卻得罪海神波賽頓。</span></li>
+<li><span>風神送他一袋逆風，船員好奇打開，船又被吹回原處。</span></li>
+<li><span>女巫喀耳刻把船員變成豬；奧德修斯靠荷米斯的藥草救回大家。</span></li>
+<li><span>海妖賽蓮的歌聲：船員用蜂蠟塞耳，奧德修斯把自己綁在桅杆上。</span></li>
+<li><span>回到伊薩卡，他喬裝成乞丐，用只有他拉得開的弓證明身分，與妻子潘妮洛普和兒子團聚。</span></li>
+</ol>
+</div>
+</div>
+<div class="pics">
+<figure><img src="img/helen.jpg" alt="畫中身穿紅衣的海倫站在城牆邊" loading="lazy"><figcaption>〈特洛伊的海倫〉，伊芙琳·德·摩根，1898 年</figcaption></figure>
+<figure><img src="img/trojanhorse.jpg" alt="特洛伊人拖著巨大的木馬進城" loading="lazy"><figcaption>〈木馬進入特洛伊〉，提埃波羅，約 1760 年</figcaption></figure>
+<figure><img src="img/mykonos.jpg" alt="陶罐浮雕上的木馬，窗口露出士兵" loading="lazy"><figcaption>米克諾斯陶罐，約西元前 670 年，現存最早的木馬圖像之一，木馬身上的小窗露出士兵</figcaption></figure>
+<figure><img src="img/sirens.jpg" alt="紅繪陶罐上，奧德修斯被綁在桅杆上，海妖在旁飛翔" loading="lazy"><figcaption>「賽蓮畫家」紅繪陶罐，約西元前 480 年，奧德修斯被綁在桅杆上</figcaption></figure>
+</div>
+
+<style>
+.ody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:10px}
+@media(max-width:820px){.ody{grid-template-columns:1fr}}
+#odyMap{width:100%;height:auto;background:#0a2d75;border-radius:14px}
+#odyChoices{display:grid;gap:12px;margin:16px 0}
+#odyChoices button{text-align:left}
+.crew{font-size:22px;font-weight:700}
+.bar{height:16px;background:#ffffff2a;border-radius:8px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+</style>
+<div class="game" id="g-ody" style="background:#1f56c4">
+<h3>遊戲四：奧德賽航海冒險</h3>
+<div class="ody">
+<div>
+<svg id="odyMap" viewBox="0 0 400 300" aria-label="航海地圖"></svg>
+<div class="crew">船員：<span id="odyCrew">60</span> 人</div>
+<div class="bar"><i id="odyBar" style="width:100%"></i></div>
+</div>
+<div>
+<h3 id="odyTitle" style="font-size:28px"></h3>
+<p id="odyStory"></p>
+<div id="odyChoices"></div>
+<div class="msg" id="odyMsg"></div>
+<button id="odyReset">重新啟航</button>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#unit10{background:light-dark(#fff4ec,#2a1a12)}
+.u10head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.u10head{grid-template-columns:1fr}}
+.u10head h2 .en{display:block;font-size:clamp(22px,3vw,30px);color:var(--terra);margin-top:8px}
+.quote{border-left:6px solid var(--terra);padding:6px 18px;font-size:21px;font-style:italic;margin:14px 0}
+.plot{display:grid;gap:12px;margin-top:26px}
+.plot div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;background:var(--card);border-radius:14px;padding:16px 20px;border:2px solid var(--line)}
+.plot b{color:var(--terra);font-size:21px}
+.plot small{display:block;color:var(--soft);font-size:17px}
+@media(max-width:600px){.plot div{grid-template-columns:1fr;gap:4px}}
+.paris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+@media(max-width:700px){.paris{grid-template-columns:1fr}}
+.paris button{display:grid;gap:8px;padding:12px;text-align:left;align-content:start}
+.paris img{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:10px}
+.paris b{font-size:24px}
+.paris span{font-size:18px;font-weight:400}
+.say{background:#ffffff1f;border-radius:14px;padding:16px 20px;margin-top:10px;font-size:20px}
+.say b{color:var(--gold)}
+#u10Q{font-size:24px;font-weight:700;margin:16px 0;color:#fff}
+#u10Opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){#u10Opts{grid-template-columns:1fr}}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}
+.wl div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-size:18px}
+.wl b{font-size:22px;color:var(--lk)}
+.wl i{color:var(--soft);font-style:normal}
+.gram{display:grid;gap:16px;margin-top:20px}
+.gram div{background:var(--card);border-radius:16px;padding:18px 22px;border-left:8px solid var(--blue)}
+.gram h4{font-size:22px;margin:0 0 6px;color:var(--lk)}
+.gram p{margin:4px 0;font-size:19px}
+.gram .ex{font-size:20px}
+.pn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pn span{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 14px;font-size:18px}
+</style>
+<section id="unit10"><div class="wrap">
+<div class="u10head">
+<div>
+<span class="unit">課程專區・英文第三冊 Unit 10</span>
+<h2>一場因眾神爭執而起的人間戰爭<span class="en">A Human War for a Dispute Among Gods</span></h2>
+<p>課文開頭引用馬羅（<span class="en">Christopher Marlowe</span>）劇作《浮士德博士》，把海倫形容成「讓一千艘戰船出航的臉」。課文接著告訴我們：真正燒毀特洛伊的，不是帕里斯的愛，也不是斯巴達國王的怒火，而是三位女神的一場爭執。</p>
+<p class="quote en">"Was this the face that launched a thousand ships…?"</p>
+<p style="font-size:18px;color:var(--soft)">閱讀策略：<b>Picture Walk</b>。先看標題和圖片，用 wh- 問題預測故事，再讀課文驗證。下面的名畫和雕像正好可以拿來練習。</p>
+</div>
+<figure style="margin:0"><img src="img/trojanhorse.jpg" alt="提埃波羅畫作：特洛伊人拖木馬進城" style="border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption style="font-size:16px;color:var(--soft);margin-top:6px">Picture Walk 練習：What is going on in this picture? Who are these people?</figcaption></figure>
+</div>
+
+<h3 style="margin-top:44px">故事結構 Story Map</h3>
+<div class="plot">
+<div><b>Introduction<small>引言（第 1 段）</small></b><span>引用《浮士德博士》，點出海倫的美貌被視為戰爭的導火線（<span class="en">spark</span>）。</span></div>
+<div><b>Background<small>背景（第 2 段）</small></b><span>帕里斯說服已婚的海倫跟他私奔，斯巴達國王向特洛伊宣戰（<span class="en">declare war</span>）。但禍根早已種下：三位女神之間的爭吵（<span class="en">quarrel</span>）。</span></div>
+<div><b>Rising Action<small>發展（第 3–5 段）</small></b><span>希拉、雅典娜、愛芙羅黛蒂爭奪刻著 <span class="en">"For the Fairest"</span> 的金蘋果。宙斯怕得罪（<span class="en">offend</span>）任何一位，命令帕里斯來評判，這就是「帕里斯的審判」。</span></div>
+<div><b>Climax<small>高潮（第 6 段）</small></b><span>打了十年仍攻不下特洛伊，希臘人求助雅典娜。她給了暗示（<span class="en">hint</span>）：<span class="en">"What began with an apple must end with a horse."</span></span></div>
+<div><b>Falling Action<small>收尾（第 6 段）</small></b><span>奧德修斯造出中空（<span class="en">hollow</span>）的木馬，藏入武裝（<span class="en">armed</span>）士兵；希臘軍假裝（<span class="en">pretend</span>）撤退，特洛伊人把木馬拖（<span class="en">drag</span>）進城慶祝，半夜城門被打開。</span></div>
+<div><b>Conclusion<small>結論（第 7 段）</small></b><span>作者的反思：人類就像眾神手中的棋子（<span class="en">chess pieces</span>），對眾神而言，這場可怕的戰爭只是一場遊戲。</span></div>
+</div>
+
+<div class="game" id="g-paris" style="background:#b3471c">
+<h3>遊戲五：如果你是帕里斯 If You Were Paris</h3>
+<p>三位女神都向你保證（<span class="en">assure</span>）一份禮物，只要你把金蘋果給她。你會選誰？（對應課本 Think Critically 第 1 題）</p>
+<div class="paris" id="parisOpts"></div>
+<div class="msg" id="parisMsg"></div>
+<div class="say" id="parisSay" hidden></div>
+</div>
+
+<div class="game" id="g-u10order" style="background:#1f56c4">
+<h3>遊戲六：課文事件排序</h3>
+<p>依照課文的時間順序，點出事件（對應課本 Comprehension Check）。</p>
+<div class="done" id="u10Done"></div>
+<div class="pool" id="u10Pool"></div>
+<div class="msg" id="u10OMsg"></div>
+<button id="u10OReset">重新開始</button>
+</div>
+
+<h3 style="margin-top:48px">Unit 10 核心單字（26 個）</h3>
+<p>例句都改寫成神話情境，幫助學生把單字和故事連在一起。</p>
+<div class="wl" id="wordList"></div>
+
+<div class="game" id="g-vocab">
+<h3>遊戲七：神話單字挑戰 Vocabulary Challenge</h3>
+<p>選出最適合填入空格的單字。每輪 10 題，題目隨機出。</p>
+<div class="stat"><span>第 <b id="vNum">1</b> / 10 題</span><span>答對：<b id="vScore">0</b></span></div>
+<div id="u10Q"></div>
+<div id="u10Opts"></div>
+<div class="msg" id="vMsg"></div>
+<button id="vNext" hidden>下一題 ➜</button> <button id="vReset">重新挑戰</button>
+</div>
+
+<h3 style="margin-top:48px">句型解析 Sentence Patterns</h3>
+<p>課本句型搭配神話例句，學生可以模仿造句。</p>
+<div class="gram" id="gramList"></div>
+
+<h3 style="margin-top:44px">課文專有名詞</h3>
+<div class="pn">
+<span><b class="en">Ilium</b> 古特洛伊城（拉丁名）</span><span><b class="en">Helen</b> 海倫</span><span><b class="en">Paris</b> 帕里斯</span><span><b class="en">Sparta</b> 斯巴達</span><span><b class="en">Troy / Trojan</b> 特洛伊／特洛伊人</span><span><b class="en">Hera</b> 希拉</span><span><b class="en">Athena</b> 雅典娜</span><span><b class="en">Aphrodite</b> 愛芙羅黛蒂</span><span><b class="en">Zeus</b> 宙斯</span><span><b class="en">Odysseus</b> 奧德修斯</span><span><b class="en">ally</b> 盟友</span><span><b class="en">mortal / immortal</b> 凡人／不朽的</span><span><b class="en">mythology</b> 神話</span><span><b class="en">chess piece</b> 棋子</span>
+</div>
+<div class="tip" style="margin-top:22px"><b>討論題（Think Critically）：</b>希臘神明和你所知道的其他神話（例如中國的盤古、女媧，或越南的神話）有什麼相同與不同？眾神會吵架、嫉妒、記仇，這和你想像中的「神」一樣嗎？</div>
+</div></section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.vid{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink)}
+.vid:hover{border-color:var(--blue)}
+.vid .tag{font-size:16px;font-weight:700;color:#fff;background:var(--terra);border-radius:6px;padding:2px 10px}
+.vid b{display:block;font-size:21px;margin:10px 0 4px}
+.vid span.d{font-size:18px;color:var(--soft)}
+.howto{background:var(--sea);border-radius:16px;padding:18px 22px;margin-top:20px}
+</style>
+<section id="videos"><div class="wrap">
+<h2>英文影片推薦</h2>
+<p>以下是 TED-Ed、Crash Course 等教育頻道的英文影片。點卡片會在新分頁開啟。</p>
+<div class="howto"><b>開中文字幕：</b>在 YouTube 播放時點右下角 ⚙ 設定 → 字幕 → 選「中文（台灣）」。TED-Ed 影片大多有志工翻譯的繁體中文字幕；若沒有，可選「自動翻譯 → 中文（繁體）」。</div>
+<div class="vids" id="vidGrid"></div>
+</div></section>
+
+<style>
+footer{background:#0f1f3d;color:#b8c6e6;padding:40px 0;font-size:17px}
+footer h3{color:#fff;font-size:22px}
+footer a{color:#8fb4ff}
+footer ul{padding-left:1.2em;margin:8px 0 18px}
+</style>
+<footer><div class="wrap">
+<h3>圖片來源</h3>
+<p>所有圖片皆來自 Wikimedia Commons，依各自授權使用；點連結可查看原始檔案與作者。</p>
+<ul id="credits"></ul>
+<p>希臘羅馬神話樂園 · 課堂教學用。故事內容整理自赫西俄德《神譜》、荷馬史詩與奧維德《變形記》等古典版本，各版本細節略有不同。Unit 10 內容依課本課文整理，例句為本站改寫。</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Gods (detailed) ---------- */
+const gods=[
+{id:'zeus',zh:'宙斯',gr:'Zeus',ro:'Jupiter（Jove）',c:'#1f56c4',role:'眾神之王・天空與雷電之神',
+ par:'泰坦克洛諾斯（Cronus）與瑞亞（Rhea）的么兒',fam:'妻子希拉；子女包括雅典娜、阿波羅、阿提米絲、阿瑞斯、荷米斯、戴歐尼修斯，以及英雄海克力士、柏修斯',sym:'閃電（雷霆）、老鷹、橡樹',per:'威嚴、維持秩序與正義，但脾氣火爆，常常偷偷愛上別人，惹得希拉大吃醋。',
+ myths:['出生後被母親藏在克里特島的山洞，長大後逼父親吐出兄姊，帶領眾神打贏泰坦之戰。','普羅米修斯偷火給人類，宙斯把他鎖在山上懲罰，並送來潘朵拉。','金蘋果之爭時，他不想得罪任何一位女神，拒絕當裁判，改命令帕里斯評判。'],
+ word:'英文 jovial（快活的）來自羅馬名 Jove，古人認為在木星（Jupiter）下出生的人個性開朗。木星是太陽系最大的行星，正好配上眾神之王。',u10:'宙斯拒絕當評審，命令（command）帕里斯處理這個難題。',img:'zeus',cap:'〈士麥那的朱比特〉，羅馬時代大理石像，羅浮宮'},
+{id:'hera',zh:'希拉',gr:'Hera',ro:'Juno',c:'#7a3fb0',role:'天后・婚姻與家庭女神',
+ par:'克洛諾斯與瑞亞之女，宙斯的姊姊',fam:'丈夫宙斯；子女有戰神阿瑞斯、火神赫菲斯托斯、青春女神赫柏',sym:'孔雀、王冠、石榴',per:'高貴、守護婚姻與婦女，但嫉妒心很強，常報復宙斯的情人和他們的孩子。',
+ myths:['她派百眼巨人阿耳戈斯看守宙斯的情人；巨人死後，希拉把他的一百隻眼睛放在孔雀尾巴上。','她一直討厭宙斯的私生子海克力士，讓他吃盡苦頭。','金蘋果之爭輸了以後，她在特洛伊戰爭中站在希臘人這一邊。'],
+ word:'六月 June 是以羅馬名 Juno 命名的，所以西方人喜歡在六月結婚，祈求婚姻女神祝福。',u10:'她向帕里斯保證（guarantee），他會成為強大的統治者（a powerful ruler）。',img:'hera',cap:'〈巴貝里尼的希拉〉，羅馬時代大理石像，梵蒂岡博物館'},
+{id:'poseidon',zh:'波賽頓',gr:'Poseidon',ro:'Neptune',c:'#0d8a9a',role:'海洋之神・地震與馬之神',
+ par:'克洛諾斯與瑞亞之子，宙斯的哥哥',fam:'妻子是海洋女神安菲特里忒；兒子有人魚特里同、獨眼巨人波呂斐摩斯',sym:'三叉戟、馬、海豚',per:'脾氣像大海一樣陰晴不定，生氣時會掀起暴風和地震，被稱為「撼動大地者」。',
+ myths:['他和雅典娜爭奪一座城市：波賽頓用三叉戟變出鹹水泉，雅典娜種出橄欖樹，人民選了橄欖樹，城市就叫雅典。','奧德修斯弄瞎了他的兒子獨眼巨人，波賽頓一路用風暴阻撓他回家，這就是《奧德賽》十年漂流的原因。'],
+ word:'海王星 Neptune 是以他的羅馬名命名，因為它是藍色的。化學元素 neptunium（錼）也來自這個名字。',img:'poseidon',cap:'〈阿提密遜青銅像〉，約西元前 460 年，雅典國家考古博物館（也有學者認為是宙斯）'},
+{id:'demeter',zh:'狄蜜特',gr:'Demeter',ro:'Ceres',c:'#b8860b',role:'農業與豐收女神',
+ par:'克洛諾斯與瑞亞之女',fam:'女兒波瑟芬妮（父親是宙斯）',sym:'麥穗、火把、豐饒角',per:'溫柔、照顧大地萬物，但失去女兒時悲傷到讓世界停止生長。',
+ myths:['冥王黑帝斯把她的女兒波瑟芬妮帶到冥界。狄蜜特拿著火把四處尋找，大地因此枯萎。','波瑟芬妮吃了冥界的石榴籽，每年必須回冥界住一段時間：母女分離時是冬天，團聚時就是春天。'],
+ word:'英文 cereal（穀片、穀物）就來自她的羅馬名 Ceres，你早餐吃的麥片其實是「農業女神的食物」！',img:'demeter',cap:'狄蜜特大理石像，羅馬阿爾滕普斯宮'},
+{id:'athena',zh:'雅典娜',gr:'Athena',ro:'Minerva',c:'#4a5a78',role:'智慧、戰略與工藝女神',
+ par:'宙斯之女，從宙斯的頭裡全副武裝地跳出來',fam:'終身未婚；她是雅典城的守護神',sym:'貓頭鷹、橄欖樹、頭盔與盾牌（埃癸斯）',per:'冷靜聰明，打仗靠計謀而不是蠻力；也擅長紡織，但很討厭驕傲的人。',
+ myths:['用橄欖樹贏得雅典城，雅典衛城上的帕德嫩神殿就是獻給她的。','織女阿拉克涅誇口織布比她好，被她變成蜘蛛。','她幫助過許多英雄：借盾牌給柏修斯打倒梅杜莎，一路保護奧德修斯回家。'],
+ word:'貓頭鷹是她的聖鳥，所以西方把貓頭鷹當作智慧的象徵。英文 wisdom（智慧）正是 Unit 10 裡她送給帕里斯的禮物。',u10:'她提供帕里斯偉大的智慧與作戰技巧（great wisdom and skills in battle）；後來又給希臘人暗示：「從蘋果開始的，必以木馬結束。」',img:'athena',cap:'〈馬泰的雅典娜〉，羅馬時代大理石像，羅浮宮'},
+{id:'apollo',zh:'阿波羅',gr:'Apollo',ro:'Apollo',c:'#e0a000',role:'光明、音樂、詩歌、醫藥與預言之神',
+ par:'宙斯與女神勒托（Leto）之子',fam:'雙胞胎姊姊是阿提米絲；兒子是醫神阿斯克勒庇俄斯',sym:'七弦琴、月桂冠、銀弓',per:'英俊、多才多藝，但也很驕傲，誰敢跟他比音樂就會受罰。',
+ myths:['德爾菲神殿是他的神諭所，古希臘人會去請女祭司轉達他的預言。','他追求仙女達芙妮，達芙妮變成月桂樹，從此他頭戴月桂冠。奧運冠軍戴月桂冠的傳統就從這裡來。','特洛伊戰爭中他站在特洛伊這一邊，用箭射出瘟疫懲罰希臘軍。'],
+ word:'羅馬人沒有替他改名，所以希臘名和羅馬名都是 Apollo。美國把載人登月計畫取名為 Apollo（阿波羅計畫）。',img:'apollo',cap:'〈觀景殿的阿波羅〉，羅馬時代大理石像，梵蒂岡博物館'},
+{id:'artemis',zh:'阿提米絲',gr:'Artemis',ro:'Diana',c:'#2e7d5b',role:'狩獵、荒野與月亮女神',
+ par:'宙斯與勒托之女',fam:'阿波羅的雙胞胎姊姊；終身未婚',sym:'弓箭、鹿、月亮',per:'獨立、熱愛自由的山林，保護野生動物與少女，但不容許別人冒犯。',
+ myths:['獵人阿克特翁不小心看到她在泉水洗澡，被她變成鹿。','希臘聯軍出發攻打特洛伊前，統帥阿伽門農得罪了她，她讓海上沒有風，船隊無法出航。'],
+ word:'美國 NASA 新一代登月計畫叫 Artemis（阿提米絲計畫），因為她是阿波羅的姊姊，又是月亮女神。',img:'artemis',cap:'〈凡爾賽的黛安娜〉，羅馬時代大理石像，羅浮宮'},
+{id:'ares',zh:'阿瑞斯',gr:'Ares',ro:'Mars',c:'#c0392b',role:'戰爭之神',
+ par:'宙斯與希拉之子',fam:'情人是愛芙羅黛蒂；兒子有恐懼之神福波斯（Phobos）',sym:'長矛、頭盔、盾牌、禿鷹',per:'勇猛衝動，喜歡打打殺殺，連父親宙斯都不太喜歡他；和冷靜的雅典娜正好相反。',
+ myths:['特洛伊戰爭中他幫助特洛伊人，結果被雅典娜協助的希臘英雄刺傷，哭著逃回奧林帕斯。','羅馬人非常尊敬馬爾斯，相傳他是羅馬建城者羅慕路斯與雷穆斯的父親。'],
+ word:'三月 March、火星 Mars、形容詞 martial（軍事的，如 martial arts 武術）都來自他的羅馬名。火星是紅色的，像戰場上的血。英文 phobia（恐懼症）則來自他的兒子 Phobos。',img:'ares',cap:'〈路德維西的阿瑞斯〉（局部），羅馬時代大理石像，羅馬阿爾滕普斯宮'},
+{id:'aphrodite',zh:'愛芙羅黛蒂',gr:'Aphrodite',ro:'Venus',c:'#d4508a',role:'愛與美的女神',
+ par:'赫西俄德說她從海浪泡沫中誕生；荷馬則說她是宙斯與狄俄涅之女',fam:'丈夫是火神赫菲斯托斯；兒子是小愛神厄洛斯（羅馬名丘比特 Cupid）',sym:'鴿子、玫瑰、扇貝殼、天鵝',per:'美麗迷人，能讓任何人陷入愛河，也很在意自己是不是「最美的」。',
+ myths:['她贏得金蘋果，為了遵守承諾，對海倫施了魔法，讓她跟帕里斯去特洛伊。','特洛伊戰爭中她保護帕里斯和特洛伊人，甚至在戰場上親自把帕里斯救走。'],
+ word:'金星 Venus 是夜空中最亮的行星，所以用最美的女神命名。她的兒子 Cupid 拿弓箭射人，被射中就會愛上別人。',u10:'她答應（gave him her word）幫帕里斯贏得世上最美女子的芳心（capture the heart），並得到金蘋果。',img:'aphrodite',cap:'〈米洛的維納斯〉，約西元前 150 年，羅浮宮'},
+{id:'hephaestus',zh:'赫菲斯托斯',gr:'Hephaestus',ro:'Vulcan',c:'#e0612a',role:'火、鍛造與工匠之神',
+ par:'希拉之子（有的版本說父親是宙斯）',fam:'妻子是愛芙羅黛蒂',sym:'鐵鎚、鐵砧、火鉗、火山',per:'外表不出眾、走路跛腳，卻是眾神中最厲害的發明家和工匠，個性勤勞踏實。',
+ myths:['他出生後被扔下奧林帕斯山，摔斷了腿，後來在火山底下建造工坊。','他打造眾神的宮殿和武器，也用泥土做出第一位女子潘朵拉。','在《伊里亞德》裡，他為阿基里斯打造一面刻滿城市與田園圖案的神盾。'],
+ word:'英文 volcano（火山）來自他的羅馬名 Vulcan，古羅馬人相信火山底下就是他的鍛造爐。',img:'hephaestus',cap:'〈火神的鍛造坊〉，委拉斯奎茲，1630 年，普拉多美術館（左邊頭戴月桂的是阿波羅）'},
+{id:'hermes',zh:'荷米斯',gr:'Hermes',ro:'Mercury',c:'#3a86c8',role:'眾神信使・旅行、商業與機智之神',
+ par:'宙斯與仙女邁亞（Maia）之子',fam:'兒子是牧神潘（Pan）',sym:'有翼涼鞋、有翼帽、雙蛇杖',per:'跑得最快、最聰明調皮，也是小偷和商人的守護神，還負責帶亡魂到冥界。',
+ myths:['出生第一天就偷走阿波羅的牛，又用龜殼發明七弦琴送給阿波羅賠罪。','金蘋果之爭時，是他奉宙斯之命，帶三位女神到山上找帕里斯。','他送給奧德修斯神奇藥草，讓喀耳刻的魔法失效。'],
+ word:'水星 Mercury 繞太陽跑得最快，就像飛毛腿信使；液態金屬「水銀」英文也叫 mercury。形容詞 mercurial 是「善變的」。',img:'hermes',cap:'〈荷米斯〉，羅馬時代大理石像，梵蒂岡博物館'},
+{id:'dionysus',zh:'戴歐尼修斯',gr:'Dionysus',ro:'Bacchus',c:'#6b2d7a',role:'酒、歡慶與戲劇之神',
+ par:'宙斯與凡人公主塞墨勒之子，是唯一母親是凡人的奧林帕斯神',fam:'妻子是克里特公主阿里阿德涅（就是幫忒修斯走出迷宮的那位）',sym:'葡萄、常春藤、酒杯、豹',per:'熱情奔放、愛熱鬧，帶來歡樂，也可能帶來瘋狂。',
+ myths:['母親死後，宙斯把未出生的他縫在自己的大腿裡，直到他出生。','點石成金的邁達斯國王，他的願望就是戴歐尼修斯實現的。','雅典人在他的節慶上演出戲劇，悲劇和喜劇就是這樣誕生的。'],
+ word:'西方戲劇起源於祭祀他的節慶，雅典衛城旁至今還有「戴歐尼修斯劇場」遺址。',img:'dionysus',cap:'戴歐尼修斯大理石像，羅馬時代，羅浮宮'}
+];
+let gi=0;
+$('godBar').innerHTML=gods.map((g,i)=>`<button data-i="${i}" aria-pressed="false"><img src="img/${g.img}.jpg" alt="" loading="lazy">${g.zh}<span class="en" style="font-size:14px">${g.gr}</span></button>`).join('');
+function godShow(i,scroll){
+  gi=(i+gods.length)%gods.length;save.gi=gi;const g=gods[gi];
+  document.querySelectorAll('#godBar button').forEach((b,k)=>b.setAttribute('aria-pressed',k===gi));
+  const p=$('prof');p.style.setProperty('--c',g.c);
+  p.innerHTML=`<figure><img src="img/${g.img}.jpg" alt="${g.zh}的雕像或畫作"><figcaption>${g.cap}</figcaption></figure>
+  <div><h3>${g.zh}</h3><div class="nm">希臘名 <b class="en">${g.gr}</b>　·　羅馬名 <b class="en">${g.ro}</b></div>
+  <div class="role">${g.role}</div>
+  <div class="facts"><div><b>出身</b><span>${g.par}</span></div><div><b>家人</b><span>${g.fam}</span></div><div><b>代表物</b><span>${g.sym}</span></div><div><b>個性</b><span>${g.per}</span></div></div>
+  <h4>經典故事</h4><ul>${g.myths.map(m=>`<li>${m}</li>`).join('')}</ul>
+  <div class="tip"><b>英文小知識：</b>${g.word}</div>
+  ${g.u10?`<a class="u10tag" href="#unit10">Unit 10 課文：${g.u10}</a>`:''}
+  <div class="pnav"><button id="gPrev">◀ 上一位</button><button id="gNext">下一位 ▶</button></div></div>`;
+  $('gPrev').onclick=()=>godShow(gi-1);$('gNext').onclick=()=>godShow(gi+1);
+  if(scroll)document.querySelector(`#godBar button[data-i="${gi}"]`).scrollIntoView({block:'nearest',inline:'center'});
+}
+$('godBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)godShow(+b.dataset.i)});
+
+/* ---------- Tales ---------- */
+const tales=[
+['普羅米修斯盜火','Prometheus','泰坦普羅米修斯用泥土造人，看見人類寒冷無助，便從天上偷火送給人類。宙斯大怒，把他鎖在高加索山上，每天讓老鷹啄食他的肝。','勇氣與犧牲；知識的力量。','U_u91SjrEOE'],
+['潘朵拉的盒子','Pandora\'s Box','眾神創造第一位女子潘朵拉，送她一個不能打開的罐子。她忍不住好奇打開，疾病、痛苦全飛了出來，只剩「希望」留在裡面。','好奇心的代價；希望永遠都在。','pMdJxVjZMRI'],
+['波瑟芬妮與四季','Persephone','冥王黑帝斯把狄蜜特的女兒波瑟芬妮帶到冥界。她吃了冥界的石榴籽，每年必須在冥界待上一段時間。母親悲傷時大地枯萎，就成了冬天。','古希臘人用來解釋四季。',null],
+['柏修斯與梅杜莎','Perseus & Medusa','梅杜莎的頭髮是毒蛇，看她一眼就會變成石頭。英雄柏修斯借來雅典娜的盾牌當鏡子，從倒影中砍下她的頭。','用智慧取勝，而不只是蠻力。',null],
+['忒修斯與米諾陶','Theseus & the Minotaur','克里特島國王把牛頭人米諾陶關在迷宮裡，雅典每年要送年輕人去餵牠。忒修斯靠公主給的紅線走出迷宮。','勇氣加上別人的幫助。','2aoIs-5zqoI'],
+['伊卡洛斯的翅膀','Icarus & Daedalus','發明家代達羅斯用蠟和羽毛做翅膀，帶兒子伊卡洛斯逃離克里特島。伊卡洛斯飛得太高，太陽融化了蠟，他墜入大海。','不要驕傲自大（hubris）。','3s2QPQnuaGk'],
+['海克力士十二試煉','Heracles / Hercules','宙斯之子海克力士力大無窮，必須完成十二項不可能的任務，例如打倒涅墨亞獅子、斬殺九頭蛇、清理三十年沒洗的牛棚。','堅持與贖罪。羅馬人稱他 Hercules。',null],
+['奧菲斯與尤麗狄絲','Orpheus & Eurydice','音樂家奧菲斯走進冥界救回妻子，冥王答應了，條件是回到人間前不能回頭。就在出口前，他忍不住回頭，妻子永遠消失。','信任與等待。',null],
+['點石成金的邁達斯','King Midas','邁達斯國王許願：碰到的東西都變成黃金。結果食物、水，連他心愛的女兒都變成金子。','貪心的代價。',null],
+['織女阿拉克涅','Arachne','阿拉克涅自誇織布比雅典娜好，兩人比賽。她織出嘲笑眾神的圖案，雅典娜把她變成蜘蛛，永遠織網。','驕傲會帶來懲罰；英文 arachnid（蛛形動物）由此而來。',null]
+];
+$('taleGrid').innerHTML=tales.map(t=>`<article class="tale"><h3>${t[0]}</h3><span class="en">${t[1]}</span><p>${t[2]}</p><div class="lesson"><b>寓意：</b>${t[3]}</div>${t[4]?`<a class="vid" href="${yt(t[4])}" target="_blank" rel="noopener">▶ 看英文影片（TED-Ed）</a>`:''}</article>`).join('');
+
+/* ---------- Videos ---------- */
+const vids=[
+['第一部分','The myth of Prometheus','TED-Ed · 約 5 分鐘 · 泰坦與人類的起源',yt('U_u91SjrEOE')],
+['第一部分','The Birth of the Gods – The Ancient Greek Creation Myth','World History Encyclopedia · 從混沌到奧林帕斯眾神','https://www.worldhistory.org/video/2929/the-birth-of-the-gods---the-ancient-greek-creation/'],
+['第二部分','Greek Mythology Family Tree: Primordials, Titans & Olympians','UsefulCharts · 眾神家族樹','https://www.worldhistory.org/video/2146/greek-mythology-family-tree-primordials-titans--ol/'],
+['第三部分','The myth of Pandora\'s box','TED-Ed · 約 4 分鐘',yt('pMdJxVjZMRI')],
+['第三部分','The myth of Icarus and Daedalus','TED-Ed · 約 5 分鐘',yt('3s2QPQnuaGk')],
+['第三部分','The scientific origins of the Minotaur','TED-Ed · 約 5 分鐘 · 米諾陶傳說與克里特島地震',yt('2aoIs-5zqoI')],
+['第四部分・Unit 10','Did ancient Troy really exist?','TED-Ed · 約 5 分鐘 · 對應課本「特洛伊戰爭」單字補充','https://www.ted.com/talks/einav_zamir_dembin_did_ancient_troy_really_exist?language=zh-tw'],
+['第四部分・Unit 10','Greek mythology\'s greatest warrior (Achilles)','TED-Ed · 阿基里斯與特洛伊戰爭','https://ed.ted.com/lessons/greek-mythology-s-greatest-warrior-iseult-gillespie'],
+['第四部分','The Odyssey: Crash Course Literature 201','Crash Course · 約 12 分鐘 · 適合國高中',yt('MS4jk5kavy4')]
+];
+$('vidGrid').innerHTML=vids.map(v=>`<a class="vid" href="${v[3]}" target="_blank" rel="noopener"><span class="tag">${v[0]}</span><b class="en">${v[1]}</b><span class="d">${v[2]}</span></a>`).join('');
+
+/* ---------- Credits ---------- */
+const cr=[
+['奧林帕斯山','Mount_Olympus.jpg','Public domain'],['宙斯','Jupiter_Smyrna_Louvre_Ma13.jpg','Public domain'],['希拉','Hera_Barberini_Pio-Clementino_Inv254.jpg','Public domain'],
+['波賽頓','Artemision_Bronze.jpg','CC BY-SA 4.0 · Ismoon'],['狄蜜特','Demeter_Altemps_Inv8546.jpg','CC BY 2.5'],['雅典娜','Mattei_Athena_Louvre_Ma530_n2.jpg','Public domain'],
+['阿波羅','Belvedere_Apollo_Pio-Clementino_Inv1015.jpg','Public domain'],['阿提米絲','Diane_de_Versailles_Leochares.jpg','Public domain'],['阿瑞斯','Ares_Ludovisi_Altemps_Inv8602.jpg','Public domain'],
+['愛芙羅黛蒂','Venus_de_Milo_Louvre_Ma399_n4.jpg','Public domain'],['赫菲斯托斯','Velázquez_-_La_Fragua_de_Vulcano_(Museo_del_Prado,_1630).jpg','Public domain'],['荷米斯','Hermes_Ingenui_Pio-Clementino_Inv544.jpg','Public domain'],
+['戴歐尼修斯','Dionysos_Louvre_Ma87_n2.jpg','CC BY 2.5 · Jastrow'],['特洛伊的海倫','Helen_of_Troy.jpg','Public domain'],['木馬進入特洛伊','The_Procession_of_the_Trojan_Horse_in_Troy_by_Giovanni_Domenico_Tiepolo_(cropped).jpg','Public domain'],
+['米克諾斯陶罐','Mykonos_vase.jpg','CC BY-SA 2.0 · Travelling Runes'],['賽蓮陶罐','Odysseus_Sirens_BM_E440.jpg','Public domain']
+];
+$('credits').innerHTML=cr.map(c=>`<li>${c[0]}：<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1])}" target="_blank" rel="noopener">${c[1].replace(/_/g,' ')}</a>（${c[2]}）</li>`).join('');
+
+const hot=window.claude?.hot;
+const save={};
+hot?.snapshot(()=>save);
+
+/* ---------- Ordering games (shared) ---------- */
+function orderGame(key,events,doneId,poolId,msgId,resetId,finish){
+  let step=0,order=[];
+  const draw=()=>{
+    $(doneId).innerHTML=events.slice(0,step).map(e=>`<div><b>${e[0]}</b>${e[1]?' — '+e[1]:''}</div>`).join('');
+    $(poolId).innerHTML=order.filter(i=>i>=step).map(i=>`<button data-i="${i}">${events[i][0]}</button>`).join('');
+    if(step===events.length)$(msgId).textContent=finish;
+  };
+  const init=k=>{step=k?.step||0;order=k?.order||shuffle(events.map((_,i)=>i));save[key]={step,order};$(msgId).textContent='';draw()};
+  $(poolId).addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(+b.dataset.i===step){step++;save[key].step=step;$(msgId).textContent='答對了！';draw()}
+    else{b.classList.add('wrong');$(msgId).textContent='還不是這一個，再想想！';setTimeout(()=>b.classList.remove('wrong'),700)}
+  });
+  $(resetId).onclick=()=>init();
+  return init;
+}
+const ordInit=orderGame('ord',[
+['混沌 Chaos：一片黑暗虛空','世界從虛空開始。'],['大地之母 Gaia 誕生','Gaia 生出天空 Uranus。'],['十二泰坦 Titans 出生','Gaia 與 Uranus 的孩子。'],
+['Cronus 推翻父親成為王','他後來吞下自己的孩子。'],['宙斯被藏在克里特島長大','母親用石頭代替嬰兒騙過 Cronus。'],['泰坦之戰 Titanomachy','十年大戰，眾神獲勝。'],
+['眾神定居奧林帕斯山','三兄弟分管天、海、冥界。'],['普羅米修斯盜火給人類','人類開始擁有文明。'],['潘朵拉打開罐子','災難散布人間，只留下希望。']
+],'ordDone','ordPool','ordMsg','ordReset','完成！你已經掌握了希臘神話的創世順序 🎉');
+const u10Init=orderGame('u10o',[
+['Three goddesses competed for a golden apple.','三位女神爭奪金蘋果'],['Zeus commanded that Paris be the judge.','宙斯命令帕里斯當評審'],
+['Paris awarded the apple to Aphrodite.','帕里斯把蘋果判給愛芙羅黛蒂'],['Paris brought Helen to Troy.','帕里斯把海倫帶回特洛伊'],
+['The king of Sparta declared war on Troy.','斯巴達國王向特洛伊宣戰'],['Athena dropped a hint about a horse.','雅典娜給了關於木馬的暗示'],
+['Odysseus had his men build a hollow wooden horse.','奧德修斯命人建造中空木馬'],['The Trojans dragged the horse into their city.','特洛伊人把木馬拖進城'],
+['Greek soldiers crept out and opened the gate.','希臘士兵溜出來打開城門']
+],'u10Done','u10Pool','u10OMsg','u10OReset','完成！你已經能用英文說出整課的故事順序了 🎉');
+
+/* ---------- Game 2: memory ---------- */
+let mem=[],memOpen=[],memTry=0,memOk=0,memLock=false;
+function memInit(){
+  mem=[];gods.forEach((g,i)=>{mem.push({p:i,t:`<img src="img/${g.img}.jpg" alt=""><span class="en">${g.gr}</span><small>${g.zh}</small>`});mem.push({p:i,t:`<span class="en">${g.ro.split('（')[0]}</span><small>羅馬名</small>`})});
+  shuffle(mem);memOpen=[];memTry=0;memOk=0;memLock=false;
+  $('memBoard').innerHTML=mem.map((c,i)=>`<button data-i="${i}" aria-label="蓋著的牌">？</button>`).join('');
+  $('memTry').textContent=0;$('memOk').textContent=0;$('memMsg').textContent='';
+}
+$('memBoard').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||memLock||b.classList.contains('open')||b.classList.contains('done'))return;
+  const i=+b.dataset.i;b.classList.add('open');b.innerHTML=mem[i].t;memOpen.push(b);
+  if(memOpen.length<2)return;
+  memTry++;$('memTry').textContent=memTry;
+  const [x,y]=memOpen;
+  if(mem[x.dataset.i].p===mem[y.dataset.i].p){
+    x.className=y.className='done';memOpen=[];memOk++;$('memOk').textContent=memOk;
+    const g=gods[mem[x.dataset.i].p];$('memMsg').textContent=`配對成功：${g.zh} = ${g.gr} = ${g.ro}`;
+    if(memOk===12)$('memMsg').textContent=`全部完成！共翻了 ${memTry} 次。`;
+  }else{memLock=true;setTimeout(()=>{for(const c of memOpen){c.className='';c.textContent='？'}memOpen=[];memLock=false},1000)}
+});
+$('memReset').onclick=memInit;
+
+/* ---------- Game 3: maze ---------- */
+const cv=$('maze'),ctx=cv.getContext('2d'),N=9;
+let walls,me,mino,phase,trail;
+const D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+function mazeNew(){
+  walls=[...Array(N*N)].map(()=>[1,1,1,1]);
+  const seen=new Set([0]),st=[0];
+  while(st.length){
+    const c=st[st.length-1],x=c%N,y=(c/N)|0;
+    const opts=D.filter(d=>{const nx=x+d[0],ny=y+d[1];return nx>=0&&ny>=0&&nx<N&&ny<N&&!seen.has(ny*N+nx)});
+    if(!opts.length){st.pop();continue}
+    const d=opts[(Math.random()*opts.length)|0],n=(y+d[1])*N+x+d[0];
+    walls[c][d[2]]=0;walls[n][d[3]]=0;seen.add(n);st.push(n);
+  }
+  const dist=Array(N*N).fill(-1);dist[0]=0;const q=[0];
+  while(q.length){const c=q.shift(),x=c%N,y=(c/N)|0;D.forEach(d=>{if(walls[c][d[2]])return;const n=(y+d[1])*N+x+d[0];if(dist[n]<0){dist[n]=dist[c]+1;q.push(n)}})}
+  mino=dist.indexOf(Math.max(...dist));me=0;phase=0;trail=[0];
+  $('mazeMsg').textContent='放出紅線，出發尋找米諾陶！';mazeDraw();
+}
+function mazeDraw(){
+  const s=cv.width/N;ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='#e0612a';ctx.lineWidth=s*.14;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+  trail.forEach((c,i)=>{const X=(c%N+.5)*s,Y=(((c/N)|0)+.5)*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=4;ctx.beginPath();
+  walls.forEach((w,c)=>{const x=(c%N)*s,y=((c/N)|0)*s;
+    if(w[0]){ctx.moveTo(x,y);ctx.lineTo(x+s,y)}if(w[1]){ctx.moveTo(x+s,y);ctx.lineTo(x+s,y+s)}
+    if(w[2]){ctx.moveTo(x,y+s);ctx.lineTo(x+s,y+s)}if(w[3]&&c!==0){ctx.moveTo(x,y);ctx.lineTo(x,y+s)}});
+  ctx.stroke();
+  ctx.font=`${s*.62}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('🚪',s*.5,s*.5);
+  if(phase===0)ctx.fillText('🐂',(mino%N+.5)*s,(((mino/N)|0)+.5)*s);
+  ctx.fillStyle=phase===2?'#f2b632':'#fff';ctx.beginPath();ctx.arc((me%N+.5)*s,(((me/N)|0)+.5)*s,s*.28,0,7);ctx.fill();
+}
+function mazeMove(dx,dy){
+  if(phase===2)return;
+  const x=me%N,y=(me/N)|0,k=dx>0?1:dx<0?3:dy>0?2:0;
+  if(walls[me][k])return;
+  me=(y+dy)*N+x+dx;
+  if(trail.length>1&&trail[trail.length-2]===me)trail.pop();else trail.push(me);
+  if(phase===0&&me===mino){phase=1;$('mazeMsg').textContent='你打敗了米諾陶！現在沿著紅線回到入口 🚪'}
+  else if(phase===1&&me===0){phase=2;$('mazeMsg').textContent='成功逃出迷宮！但忒修斯忘了把黑帆換成白帆，父親愛琴斯以為兒子死了，傷心跳海。愛琴海（Aegean Sea）就以他命名。'}
+  mazeDraw();
+}
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const[d1,d2]=b.dataset.d.split(',').map(Number);mazeMove(d1,d2)});
+const inView=id=>{const r=$(id).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(inView('g-maze')){const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){e.preventDefault();mazeMove(...m);return}}
+  if(inView('prof')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();godShow(gi+(e.key==='ArrowRight'?1:-1),true)}
+});
+let t0=null;
+cv.addEventListener('pointerdown',e=>{t0=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?mazeMove(Math.sign(dx),0):mazeMove(0,Math.sign(dy))});
+$('mazeNew').onclick=mazeNew;
+
+/* ---------- Game 4: Odyssey ---------- */
+const stops=[
+{n:'特洛伊',x:330,y:70,t:'圍城第十年',s:'希臘大軍包圍特洛伊已經十年，城牆仍然攻不破。身為最聰明的國王奧德修斯，你要怎麼做？',c:[
+ ['造一匹中空的木馬，把武裝士兵藏在裡面',0,'特洛伊人以為木馬是和平的禮物，把它拖進城。半夜士兵溜出打開城門，戰爭結束！現在，啟航回家吧。'],
+ ['再強攻一次城門',-10,'城牆太堅固，損失慘重。最後還是靠木馬計攻下城池。']]},
+{n:'獨眼巨人島',x:250,y:150,t:'獨眼巨人波呂斐摩斯',s:'你們被困在獨眼巨人的洞穴裡，他每天吃掉兩名船員。巨人問你叫什麼名字？',c:[
+ ['回答「我叫沒有人（Nobody）」，等他睡著再刺瞎他',-6,'巨人大喊「沒有人傷害我！」其他巨人以為沒事。你們躲在羊肚子下逃出，但你得罪了海神波賽頓。'],
+ ['報上真名，正面對決',-16,'巨人力大無窮，你失去很多同伴才逃出來。']]},
+{n:'風神島',x:150,y:120,t:'風神的袋子',s:'風神送你一個皮袋，裝著所有逆風。家鄉伊薩卡已經看得見了！船員卻懷疑袋子裡是黃金……',c:[
+ ['整晚不睡，親自看守袋子',0,'你守住了袋子，但疲累的你最後還是睡著了。船員打開袋子，狂風把船吹回原處！（故事中這一段無法避免）'],
+ ['放心去睡',-4,'船員打開袋子，暴風把船隊吹散，還折損了人手。']]},
+{n:'喀耳刻島',x:90,y:200,t:'女巫喀耳刻',s:'女巫喀耳刻把你的船員變成了豬。荷米斯出現，遞給你一株藥草。',c:[
+ ['吃下藥草，再去找喀耳刻',0,'魔法對你無效！喀耳刻把船員變回人，還告訴你接下來的危險。'],
+ ['直接拔劍衝進去',-8,'你差點也被變成豬，幸好最後還是用了藥草。']]},
+{n:'賽蓮海峽',x:170,y:250,t:'海妖賽蓮的歌聲',s:'前方是海妖賽蓮，她們的歌聲會讓水手跳進海裡。你很想聽聽看……',c:[
+ ['讓船員用蜂蠟塞耳朵，把自己綁在桅杆上',0,'你聽見了最美的歌，船員們安全划過海峽！'],
+ ['大家都想聽，不塞耳朵',-14,'好幾個船員跳進海裡，再也沒有回來。']]},
+{n:'海怪海峽',x:240,y:230,t:'斯庫拉與卡律布狄斯',s:'窄窄的海峽一邊是六頭怪斯庫拉，一邊是會吞下整艘船的大漩渦卡律布狄斯。',c:[
+ ['靠近斯庫拉那一側快速划過',-6,'斯庫拉抓走了六名船員，但整艘船保住了。這是喀耳刻給你的建議。'],
+ ['靠近漩渦那一側',-20,'漩渦幾乎吞掉整艘船，損失非常慘重。']]},
+{n:'伊薩卡',x:60,y:80,t:'回到伊薩卡',s:'二十年後你終於回家，宮殿裡卻擠滿想娶你妻子潘妮洛普的求婚者。',c:[
+ ['喬裝成乞丐，參加拉弓比賽',0,'只有你拉得開自己的弓，箭穿過十二把斧頭的孔。你揭開身分，與家人團聚！'],
+ ['直接衝進宮殿說「我回來了」',-2,'求婚者人多勢眾，你只好退出，再改用喬裝的計策，最後才成功。']]}
+];
+let oi=0,crew=60,picked=false;
+function odyMap(){
+  const pts=stops.map(s=>`${s.x},${s.y}`).join(' ');
+  $('odyMap').innerHTML=`<path d="M0 0H130Q100 40 40 30Z M300 0H400V120Q360 90 320 60Z M0 240Q60 270 110 300H0Z" fill="#2f6a3e"/>
+  <polyline points="${pts}" fill="none" stroke="#ffffff55" stroke-width="3" stroke-dasharray="6 6"/>
+  ${stops.map((s,i)=>`<circle cx="${s.x}" cy="${s.y}" r="${i===oi?11:7}" fill="${i<oi?'#f2b632':i===oi?'#e0612a':'#fff'}"/><text x="${s.x}" y="${s.y+(s.y>200?26:-16)}" fill="#fff" font-size="15" text-anchor="middle">${s.n}</text>`).join('')}`;
+}
+function odyShow(){
+  const s=stops[oi];picked=false;save.ody={oi,crew};
+  $('odyTitle').textContent=`第 ${oi+1} 站：${s.t}`;$('odyStory').textContent=s.s;$('odyMsg').textContent='';
+  $('odyChoices').innerHTML=s.c.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+  $('odyCrew').textContent=crew;$('odyBar').style.width=crew/60*100+'%';odyMap();
+}
+$('odyChoices').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(picked){if(b.dataset.next!==undefined){oi++;oi<stops.length?odyShow():odyEnd()}return}
+  picked=true;const c=stops[oi].c[+b.dataset.i];crew=Math.max(1,crew+c[1]);
+  $('odyStory').textContent=c[2];$('odyMsg').textContent=c[1]?`損失 ${-c[1]} 名船員`:'做得好，船員都平安！';
+  $('odyCrew').textContent=crew;$('odyBar').style.width=crew/60*100+'%';save.ody={oi,crew};
+  $('odyChoices').innerHTML=`<button data-next>${oi<stops.length-1?'繼續航行 ➜':'看結局 ➜'}</button>`;
+});
+function odyEnd(){
+  oi=stops.length-1;odyMap();$('odyTitle').textContent='航程結束';
+  $('odyStory').textContent=`你帶著 ${crew} 名船員的記憶回到家。（史詩中，奧德修斯的同伴最後全部喪命，只有他一人回到伊薩卡。）`;
+  $('odyMsg').textContent=crew>=40?'評價：智慧如雅典娜！':crew>=20?'評價：勇敢的航海者':'評價：下次多用一點智慧吧';
+  $('odyChoices').innerHTML='';save.ody={oi:stops.length,crew};
+}
+$('odyReset').onclick=()=>{oi=0;crew=60;odyShow()};
+
+/* ---------- Game 5: Judgment of Paris ---------- */
+const offers=[
+{zh:'希拉 Hera',img:'hera',gift:'讓你成為強大的統治者',en:'Hera guaranteed that he would become a powerful ruler.',res:'你得到了權力，但輸掉的雅典娜和愛芙羅黛蒂會怎麼做呢？在真實的神話裡，帕里斯沒有選希拉，所以她從此恨透了特洛伊。',reason:'power is more useful than beauty'},
+{zh:'雅典娜 Athena',img:'athena',gift:'給你偉大的智慧與作戰技巧',en:'Athena offered him great wisdom and skills in battle.',res:'有了智慧，你也許能避開這場戰爭！但在真實的神話裡，帕里斯沒有選雅典娜。她一直記恨，最後給希臘人「木馬」的暗示。',reason:'wisdom can help me make good decisions'},
+{zh:'愛芙羅黛蒂 Aphrodite',img:'aphrodite',gift:'幫你贏得世上最美女子的心',en:'Aphrodite gave him her word that she would help him capture the heart of the most beautiful woman in the world.',res:'這就是帕里斯的選擇！他得到海倫，卻讓特洛伊捲入十年戰爭，最後城破國亡。',reason:'love is the most important thing in life'}
+];
+$('parisOpts').innerHTML=offers.map((o,i)=>`<button data-i="${i}"><img src="img/${o.img}.jpg" alt="${o.zh}雕像"><b>${o.zh}</b><span>${o.gift}</span></button>`).join('');
+$('parisOpts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const o=offers[+b.dataset.i];save.paris=+b.dataset.i;
+  document.querySelectorAll('#parisOpts button').forEach(x=>x.classList.toggle('right',x===b));
+  $('parisMsg').textContent=o.res;
+  const s=$('parisSay');s.hidden=false;
+  s.innerHTML=`<b>課文句子：</b><span class="en">${o.en}</span><br><b>換你說說看：</b>If I were Paris, I would choose <u>${o.zh.split(' ')[1]}</u>'s offer because <u>${o.reason}</u>.<br><span style="font-size:17px">（請用自己的理由替換底線部分，並試著用 Unit 10 句型：<span class="en">${o.zh.split(' ')[1]}'s offer is more appealing to me than any other goddess's.</span>）</span>`;
+});
+
+/* ---------- Unit 10 words ---------- */
+const words=[
+['dispute','n./vt.','爭論，糾紛','The dispute among the goddesses began with a golden apple.'],
+['quotation','n.','引述，引文','The writer opened the story with a quotation from Doctor Faustus.'],
+['spark','n./vt.','導火線；發動','Helen\'s beauty was seen as the spark for the Trojan War.'],
+['persuade','vt.','說服','Odysseus persuaded the Greek leaders to try his clever plan.'],
+['declare','vt.','宣告，宣布','The angry king declared war on Troy.'],
+['rage','n.','盛怒','In a rage, Achilles refused to fight for the Greeks.'],
+['quarrel','n./vi.','爭吵','A quarrel broke out among Hera, Athena, and Aphrodite.'],
+['conflict','n./vi.','衝突','Mortals were often caught in the conflicts between the gods.'],
+['offend','vt.','冒犯，得罪','Zeus did not want to offend any of the three goddesses.'],
+['command','vt./n.','命令','Zeus commanded that Paris judge the contest.'],
+['assure','vt.','向…保證','Each goddess assured Paris that her gift was the best.'],
+['wisdom','n.','智慧','Athena, the goddess of wisdom, is often shown with an owl.'],
+['capture','vt.','使…愛上；俘虜','Aphrodite promised to help Paris capture Helen\'s heart.'],
+['fulfill','vt.','履行，實現','Aphrodite fulfilled her promise to Paris.'],
+['promise','n./vt.','承諾','Aphrodite promised Paris the most beautiful woman in the world.'],
+['revenge','n.','復仇','Poseidon took revenge on Odysseus with terrible storms.'],
+['hint','n./vt.','暗示','Athena dropped a hint: the war must end with a horse.'],
+['wooden','adj.','木製的','The Greeks built a giant wooden horse.'],
+['hollow','adj.','中空的','The horse was hollow inside, so soldiers could hide in it.'],
+['armed','adj.','武裝的','A group of armed soldiers waited quietly inside the horse.'],
+['pretend','vi.','假裝','The Greek army pretended to sail home.'],
+['defeat','n./vt.','失敗；擊敗','The Greeks pretended to accept defeat.'],
+['suppose','vt.','猜想，以為','The Trojans supposed the horse to be a gift of peace.'],
+['prompt','vt.','促使','The "gift" prompted the Trojans to celebrate.'],
+['drag','vt.','拖，拉','The Trojans dragged the horse into their city.'],
+['victory','n.','勝利','The wooden horse brought victory to the Greeks.']
+];
+$('wordList').innerHTML=words.map(w=>`<div><b class="en">${w[0]}</b> <i>${w[1]}</i> ${w[2]}<br><span>${w[3].replace(new RegExp('\\b('+w[0]+'\\w*)','i'),'<u>$1</u>')}</span></div>`).join('');
+
+/* ---------- Game 7: vocab quiz ---------- */
+const forms={dispute:'dispute',quotation:'quotation',spark:'spark',persuade:'persuaded',declare:'declared',rage:'rage',quarrel:'quarrel',conflict:'conflicts',offend:'offend',command:'commanded',assure:'assured',wisdom:'wisdom',capture:'capture',fulfill:'fulfilled',promise:'promised',revenge:'revenge',hint:'hint',wooden:'wooden',hollow:'hollow',armed:'armed',pretend:'pretended',defeat:'defeat',suppose:'supposed',prompt:'prompted',drag:'dragged',victory:'victory'};
+let vq=[],vn=0,vs=0,vDone=false;
+function vInit(){vq=shuffle(words.map((_,i)=>i)).slice(0,10);vn=0;vs=0;vShow()}
+function vShow(){
+  vDone=false;$('vNum').textContent=vn+1;$('vScore').textContent=vs;$('vMsg').textContent='';$('vNext').hidden=true;
+  const w=words[vq[vn]],f=forms[w[0]];
+  $('u10Q').innerHTML=w[3].replace(new RegExp('\\b'+f+'\\b','i'),'______');
+  const opts=shuffle([vq[vn],...shuffle(words.map((_,i)=>i).filter(i=>i!==vq[vn])).slice(0,3)]);
+  $('u10Opts').innerHTML=opts.map(i=>`<button data-i="${i}" class="en">${forms[words[i][0]]}</button>`).join('');
+}
+$('u10Opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||vDone)return;vDone=true;
+  const w=words[vq[vn]],ok=+b.dataset.i===vq[vn];
+  if(ok){vs++;b.classList.add('right');$('vMsg').textContent=`答對了！${w[0]}：${w[2]}`}
+  else{b.classList.add('wrong');document.querySelector(`#u10Opts button[data-i="${vq[vn]}"]`).classList.add('right');$('vMsg').textContent=`正確答案是 ${forms[w[0]]}（${w[0]}：${w[2]}）`}
+  $('vScore').textContent=vs;
+  if(vn<9)$('vNext').hidden=false;else $('vMsg').textContent+=`　全部完成！10 題答對 ${vs} 題 ${vs>=8?'🏆':''}`;
+});
+$('vNext').onclick=()=>{vn++;vShow()};$('vReset').onclick=vInit;
+
+/* ---------- Grammar ---------- */
+const gram=[
+['It is clear that + 子句','「…是很明顯的」，it 是虛主詞，真正的主詞是 that 子句。','It is clear that Helen\'s beauty was seen as the spark for the Trojan War.','It is clear that Athena is wiser than Ares.'],
+['Despite the fact that + 子句, S + V','「雖然…，但是…」。despite 是介系詞，後面接名詞；也可以換成 Although + S + V。','Despite the fact that she was married to the king of Sparta, Paris persuaded her to run off with him.','Despite the fact that Hermes was only a baby, he stole Apollo\'s cattle.'],
+['It was … that …（分裂句）','強調句中的某一部分：「正是…」。','It was neither Paris\'s passion nor the king\'s rage that burned down Troy.','It was Hephaestus that made the shield of Achilles.'],
+['neither A nor B','「既不是 A 也不是 B」，連接主詞時，動詞跟著 B 變化。','… neither Paris\'s passion nor the king\'s rage …','Neither Hera nor Athena was happy with Paris\'s choice.'],
+['比較級 + than any other + 單數名詞','「比其他任何…都更…」，也可說 than all the other + 複數名詞。','Aphrodite\'s offer was more appealing to Paris than any other goddess\'s.','Zeus is more powerful than any other god on Mount Olympus.'],
+['S + command + that + S (+ should) + 原形動詞','表示「命令、要求、建議」，類似動詞有 request、propose、recommend。','He commanded that Paris handle this difficult task.','Zeus commanded that Prometheus be chained to a mountain.'],
+['S + have + O + 原形動詞（使役）','「讓某人去做某事」。','He had his men build a giant wooden horse.','Athena had Perseus use her shield as a mirror.'],
+['leave + O + V-ing / p.p.','受詞主動做動作用 V-ing，被動用 p.p.','… leaving the wooden horse standing by the gate of Troy.','The storm left Odysseus\'s ships scattered across the sea.'],
+['It seems that + 子句 ＝ S + seem to V','「似乎…」。','It seems that the humans in the Trojan War were like chess pieces in the hands of the gods.','Odysseus seems to be the cleverest hero in Greek mythology.']
+];
+$('gramList').innerHTML=gram.map(g=>`<div><h4 class="en">${g[0]}</h4><p>${g[1]}</p><p class="ex"><b>課文：</b><span class="en">${g[2]}</span></p><p class="ex"><b>神話例句：</b><span class="en">${g[3]}</span></p></div>`).join('');
+
+/* ---------- boot ---------- */
+function start(d){
+  ordInit(d?.ord);u10Init(d?.u10o);memInit();mazeNew();vInit();godShow(d?.gi||0);
+  if(d?.ody){oi=d.ody.oi;crew=d.ody.crew;oi>=stops.length?odyEnd():odyShow()}else odyShow();
+  if(d?.paris!=null)document.querySelector(`#parisOpts button[data-i="${d.paris}"]`)?.click();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
