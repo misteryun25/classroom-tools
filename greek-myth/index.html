@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>希臘羅馬神話樂園</title>
-<meta name="claude:search" content="中英雙語的希臘羅馬神話教學網站，含神話起源、奧林帕斯十二主神詳細檔案（附古典雕像與名畫照片）、神話故事、伊里亞德與奧德賽，以及高中英文第三冊 Unit 10 特洛伊戰爭課程專區（單字、句型、帕里斯的抉擇）。附創世排序、眾神翻牌、米諾陶迷宮、奧德賽航海與單字挑戰等互動遊戲和 TED-Ed 影片連結。愛琴海藍白配色、大字體。">
+<meta name="claude:search" content="中英雙語的希臘羅馬神話教學網站，含神話起源、奧林帕斯十二主神詳細檔案（附古典雕像與名畫照片）、神話故事、伊里亞德與奧德賽、特洛伊考古發掘（施里曼、普里阿摩斯寶藏、九層古城），以及高中英文第三冊 Unit 10 特洛伊戰爭課程專區（單字、句型、帕里斯的抉擇）。附創世排序、眾神翻牌、米諾陶迷宮、奧德賽航海與單字挑戰等互動遊戲和 TED-Ed 影片連結。愛琴海藍白配色、大字體。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ nav.top a.u10{background:var(--terra)}
 </style>
 <nav class="top"><div class="wrap scroll">
 <b class="en">MYTHOS</b>
-<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#videos">影片</a>
+<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a href="#troy">特洛伊考古</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#videos">影片</a>
 </div></nav>
 
 <style>
@@ -57,7 +57,7 @@ nav.top a.u10{background:var(--terra)}
 <h1>希臘羅馬<br>神話樂園</h1>
 <span class="en">Greek &amp; Roman Mythology</span>
 <p>從混沌誕生世界，到奧林帕斯山上的十二主神，再到特洛伊戰爭與奧德修斯的十年返鄉路。讀故事、看名畫與雕像、玩遊戲，最後連結課本第三冊 Unit 10。</p>
-<div class="chips"><a class="hot" href="#unit10">Unit 10 課程專區</a><a href="#gods">十二主神檔案</a><a href="#g-memory">眾神翻牌</a><a href="#g-maze">米諾陶迷宮</a><a href="#g-ody">奧德賽航海</a></div>
+<div class="chips"><a class="hot" href="#unit10">Unit 10 課程專區</a><a href="#gods">十二主神檔案</a><a href="#g-memory">眾神翻牌</a><a href="#troy">特洛伊考古</a><a href="#g-maze">米諾陶迷宮</a><a href="#g-ody">奧德賽航海</a></div>
 </div>
 <figure><img src="img/olympus.jpg" alt="希臘奧林帕斯山，山頂覆蓋白雪" width="960" height="720"><figcaption>奧林帕斯山 Mount Olympus，希臘最高峰（2,918 公尺）</figcaption></figure>
 </div></header>
@@ -277,6 +277,97 @@ nav.top a.u10{background:var(--terra)}
 <button id="odyReset">重新啟航</button>
 </div>
 </div>
+</div>
+</div></section>
+
+<style>
+#troy{background:light-dark(#f6efe4,#221a10)}
+.troyhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.troyhead{grid-template-columns:1fr}}
+.troyhead img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.cap{font-size:16px;color:var(--soft);margin-top:6px}
+.tl{list-style:none;padding:0;margin:28px 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:2px solid var(--line)}
+.tl .yr{font-family:Cinzel,serif;font-weight:800;font-size:24px;color:var(--terra)}
+.tl b{font-size:21px}
+.tl .who{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.tl .who img{width:96px;height:120px;object-fit:cover;object-position:top;border-radius:10px}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}.tl .who{grid-template-columns:72px minmax(0,1fr)}.tl .who img{width:72px;height:90px}}
+.layers{display:grid;gap:6px;margin-top:18px}
+.layers div{display:grid;grid-template-columns:8em 9em minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-radius:10px;color:#fff;font-size:18px}
+.layers b{font-size:21px}
+@media(max-width:640px){.layers div{grid-template-columns:1fr;gap:2px}}
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:22px}
+.arts figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.arts img{width:100%;height:300px;object-fit:cover}
+.arts figcaption{padding:14px 18px;font-size:18px}
+.arts figcaption b{display:block;font-size:21px;margin-bottom:4px}
+#digPit{display:grid;gap:4px;margin:18px 0;max-width:720px}
+#digPit button{border-radius:8px;min-height:56px;text-align:left;color:#fff;border:0;font-weight:700}
+#digPit button:disabled{opacity:1;cursor:default}
+#digFind{background:#ffffff1f;border-radius:14px;padding:16px 20px;min-height:90px;font-size:19px}
+</style>
+<section id="troy"><div class="wrap">
+<div class="troyhead">
+<div>
+<span class="unit">延伸單元</span>
+<h2>特洛伊真的存在嗎？<br>考古學家的發掘之路</h2>
+<p>兩千多年來，大家都以為特洛伊只是荷馬筆下的傳說。直到十九世紀，考古學家在今天土耳其西北部、靠近達達尼爾海峽的一座小山丘「希沙利克」（<span class="en">Hisarlik</span>）挖出了層層疊疊的古城，傳說才走進了歷史。1998 年，特洛伊考古遺址被列為聯合國教科文組織世界遺產。</p>
+<div class="vocab"><span class="en">archaeology 考古學</span><span class="en">excavate 挖掘</span><span class="en">layer 地層</span><span class="en">artifact 文物</span><span class="en">ruins 遺跡</span><span class="en">treasure 寶藏</span></div>
+</div>
+<figure style="margin:0"><img src="img/troy-walls.jpg" alt="特洛伊遺址的石砌城牆與步道"><figcaption class="cap">特洛伊遺址的城牆，部分屬於第六層（約西元前 1700–1250 年），是史詩時代特洛伊的候選城市之一</figcaption></figure>
+</div>
+
+<h3 style="margin-top:44px">發掘時間軸</h3>
+<ol class="tl">
+<li><span class="yr">1863</span><span><b>真正的先驅：法蘭克・卡爾弗特</b><br>英國人卡爾弗特（<span class="en">Frank Calvert</span>）的家族在希沙利克擁有土地。他相信這裡就是荷馬的特洛伊，挖了試掘溝，卻沒有足夠的錢繼續。</span></li>
+<li><span class="yr">1868</span><span class="who"><img src="img/troy-schliemann.jpg" alt="施里曼肖像"><span><b>富商施里曼登場</b><br>德國商人施里曼（<span class="en">Heinrich Schliemann</span>）小時候在兒童世界史書裡看到特洛伊燃燒的插圖，從此著迷。他沒受過考古訓練，但非常有錢。卡爾弗特帶他認識希沙利克，兩人開始合作。</span></span></li>
+<li><span class="yr">1871</span><span><b>大溝挖穿古城</b><br>施里曼用鋤頭、鏟子，甚至炸藥，從山丘中央挖出一條巨大的南北向深溝。他以為最底下才是特洛伊，結果把上面的地層（包括可能是史詩時代的城市）破壞了不少。這條「施里曼大溝」至今還看得到。</span></li>
+<li><span class="yr">1873</span><span><b>「普里阿摩斯寶藏」出土</b><br>他挖到一大批金器、銀器和首飾，宣布這是特洛伊國王普里阿摩斯（<span class="en">Priam</span>）的寶藏，還讓妻子蘇菲亞戴上金頭冠拍照，轟動全世界。後來他把寶藏偷偷運出鄂圖曼帝國，1881 年交給柏林的博物館。</span></li>
+<li><span class="yr">1882</span><span class="who"><img src="img/troy-dorpfeld.jpg" alt="年輕時的德普菲爾德"><span><b>建築師德普菲爾德加入</b><br>德普菲爾德（<span class="en">Wilhelm Dörpfeld</span>）用仔細記錄每一層建築的方法，把遺址整理成九個主要地層。施里曼死後，他在 1893–94 年挖出第六層雄偉的城牆。</span></span></li>
+<li><span class="yr">1932</span><span><b>美國團隊重新檢驗</b><br>辛辛那提大學的布雷根（<span class="en">Carl Blegen</span>）帶隊挖掘到 1938 年。他發現第七層 A（<span class="en">Troy VIIa</span>）曾被大火燒毀，認為這最可能是特洛伊戰爭中被攻陷的城市。</span></li>
+<li><span class="yr">1945</span><span><b>寶藏失蹤</b><br>二戰末期蘇聯軍隊攻進柏林，寶藏被交給蘇聯軍官後下落不明。直到 1993 年俄國才承認寶藏在莫斯科，1996 年在普希金博物館首次公開展出。</span></li>
+<li><span class="yr">1988</span><span><b>發現「下城」</b><br>德國考古學家科夫曼（<span class="en">Manfred Korfmann</span>）帶隊挖掘到 2005 年，發現山丘下方還有一大片城區，證明青銅時代的特洛伊比想像中大得多，是一座真正的大城。</span></li>
+<li><span class="yr">2018</span><span><b>特洛伊博物館開幕</b><br>土耳其在遺址旁蓋了特洛伊博物館，展出四千年來的文物。不過寶藏中最重要的部分仍在莫斯科，博物館裡有些是複製品，土耳其、德國、俄國至今仍在爭論寶藏該屬於誰。</span></li>
+</ol>
+
+<h3>九層古城：一座蓋在另一座上面</h3>
+<p>特洛伊不斷被摧毀、又在廢墟上重建，經過大約四千年，形成九個主要地層。越上面越新，越下面越古老。</p>
+<div class="layers">
+<div style="background:#7a5a3a"><b>Troy IX</b><span>約西元前 85 年–西元 500 年</span><span>羅馬時代的伊利昂（<span class="en">Ilium</span>），羅馬人相信自己是特洛伊人的後代</span></div>
+<div style="background:#8a6440"><b>Troy VIII</b><span>約西元前 700–85 年</span><span>希臘人的城市伊利翁（<span class="en">Ilion</span>）</span></div>
+<div style="background:#c0392b"><b>Troy VIIa</b><span>約西元前 1250–1180 年</span><span>被大火燒毀，荷馬特洛伊的頭號候選</span></div>
+<div style="background:#a64a2a"><b>Troy VI</b><span>約西元前 1700–1250 年</span><span>雄偉的石砌城牆，同樣是荷馬特洛伊的候選</span></div>
+<div style="background:#8f6a4a"><b>Troy III–V</b><span>約西元前 2200–1700 年</span><span>較小的村落與城鎮</span></div>
+<div style="background:#b8860b"><b>Troy II</b><span>約西元前 2550–2250 年</span><span>「普里阿摩斯寶藏」出土處，比特洛伊戰爭早了一千年以上</span></div>
+<div style="background:#5a4632"><b>Troy I</b><span>約西元前 3000 年</span><span>最早的聚落</span></div>
+</div>
+<p class="cap" style="margin-top:8px">年代為大約數字，各研究略有出入。</p>
+
+<h3 style="margin-top:44px">出土文物與遺跡</h3>
+<div class="arts">
+<figure><img src="img/troy-treasure.jpg" alt="十九世紀照片：架上陳列著金頭冠、首飾、杯子和陶器" loading="lazy" style="object-position:top"><figcaption><b>普里阿摩斯寶藏（1870 年代照片）</b>施里曼把寶藏排在架子上拍照公布：最上面是兩頂由數千片金片串成的頭冠，下方有金杯、銀器和銅器。</figcaption></figure>
+<figure><img src="img/troy-pushkin27.jpg" alt="博物館展示櫃中的金項鍊與紅色封蠟" loading="lazy"><figcaption><b>黃金首飾</b>寶藏中的金項鍊與耳環，現藏於莫斯科普希金博物館。工藝精細，距今約四千五百年。</figcaption></figure>
+<figure><img src="img/troy-pushkin1.jpg" alt="一只金手環" loading="lazy"><figcaption><b>金手環</b>以細金絲編成的手環，出自第二層的寶藏。</figcaption></figure>
+<figure><img src="img/troy-pushkin21.jpg" alt="打磨光滑、刻有花紋的石斧" loading="lazy"><figcaption><b>禮儀用石斧</b>用堅硬的寶石打磨而成，刻有點狀花紋，可能是權力的象徵，而不是真正的武器。</figcaption></figure>
+<figure><img src="img/troy-ramp.jpg" alt="遺址中由石塊鋪成的斜坡道" loading="lazy"><figcaption><b>第二層的石坡道</b>施里曼以為這是荷馬寫到的城門通道，寶藏就在附近出土。後來證明它屬於早得多的年代。</figcaption></figure>
+<figure><img src="img/troy-trench.jpg" alt="遺址中深深切入山丘的大溝" loading="lazy"><figcaption><b>施里曼大溝</b>他挖出的大溝切穿了好幾層古城，是考古史上「挖太快」的經典教訓。</figcaption></figure>
+<figure><img src="img/troy-museum2.jpg" alt="紅褐色方形的現代博物館建築" loading="lazy"><figcaption><b>特洛伊博物館（2018 年開幕）</b>位於土耳其恰納卡萊省遺址旁，外牆的鏽色鋼板讓人聯想到被挖開的地層。</figcaption></figure>
+</div>
+
+<div class="grid2" style="margin-top:30px">
+<div class="box"><h3>施里曼：英雄還是破壞者？</h3><p>施里曼讓全世界相信特洛伊真的存在，被稱為「現代考古學之父」之一。但他用炸藥挖掘、搞錯了地層，又從不承認卡爾弗特的功勞，也有人懷疑他把不同地點的文物湊在一起。</p><p><b>討論：</b>如果是你，會為了快點找到寶藏而加快挖掘嗎？</p></div>
+<div class="box"><h3>神話 vs. 歷史</h3><p>考古證實這裡確實有一座富強、被火燒毀過的大城，西臺帝國的文獻裡也提到一個叫「維魯薩」（<span class="en">Wilusa</span>）的地方，很可能就是特洛伊。但金蘋果、女神和木馬，仍然只是神話。</p><p><b>連結 Unit 10：</b>課文說特洛伊戰爭可能發生在西元前 13 或 12 世紀，正好對上第六層與第七層 A。</p></div>
+</div>
+
+<div class="game" id="g-dig" style="background:#7a4a24">
+<h3>遊戲八：當一天考古學家</h3>
+<p>從最上面的土層開始，一層一層往下挖。每挖一層就會出土一件發現。目標：找到「普里阿摩斯寶藏」，再判斷施里曼說得對不對！</p>
+<div id="digPit"></div>
+<div id="digFind">點最上面的土層開始挖掘。</div>
+<div class="msg" id="digMsg"></div>
+<div id="digQ"></div>
+<button id="digReset">重新開挖</button>
 </div>
 </div></section>
 
@@ -519,7 +610,11 @@ const cr=[
 ['阿波羅','Belvedere_Apollo_Pio-Clementino_Inv1015.jpg','Public domain'],['阿提米絲','Diane_de_Versailles_Leochares.jpg','Public domain'],['阿瑞斯','Ares_Ludovisi_Altemps_Inv8602.jpg','Public domain'],
 ['愛芙羅黛蒂','Venus_de_Milo_Louvre_Ma399_n4.jpg','Public domain'],['赫菲斯托斯','Velázquez_-_La_Fragua_de_Vulcano_(Museo_del_Prado,_1630).jpg','Public domain'],['荷米斯','Hermes_Ingenui_Pio-Clementino_Inv544.jpg','Public domain'],
 ['戴歐尼修斯','Dionysos_Louvre_Ma87_n2.jpg','CC BY 2.5 · Jastrow'],['特洛伊的海倫','Helen_of_Troy.jpg','Public domain'],['木馬進入特洛伊','The_Procession_of_the_Trojan_Horse_in_Troy_by_Giovanni_Domenico_Tiepolo_(cropped).jpg','Public domain'],
-['米克諾斯陶罐','Mykonos_vase.jpg','CC BY-SA 2.0 · Travelling Runes'],['賽蓮陶罐','Odysseus_Sirens_BM_E440.jpg','Public domain']
+['米克諾斯陶罐','Mykonos_vase.jpg','CC BY-SA 2.0 · Travelling Runes'],['賽蓮陶罐','Odysseus_Sirens_BM_E440.jpg','Public domain'],
+['特洛伊城牆','Legendary_walls_of_Troy_(8708672267).jpg','CC BY 2.0'],['施里曼','Heinrich_Schliemann.jpg','Public domain'],['德普菲爾德','Wilhelm_Dörpfeld.jpg','Public domain'],
+['普里阿摩斯寶藏照片',"Priam's_treasure.jpg",'Public domain'],['黃金首飾',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(27).jpg",'CC BY-SA 4.0 · NearEMPTiness'],
+['金手環',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(01).jpg",'CC BY-SA 4.0 · NearEMPTiness'],['禮儀用石斧',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(21).jpg",'CC BY-SA 4.0 · NearEMPTiness'],
+['石坡道','Troy_ramp_2665.jpg','CC BY-SA 4.0 · Dosseman'],['施里曼大溝','Troy_Schliemann_trench_2658.jpg','CC BY-SA 4.0 · Dosseman'],['特洛伊博物館','Museum_of_Troy_(53022400001).jpg','CC BY-SA 2.0']
 ];
 $('credits').innerHTML=cr.map(c=>`<li>${c[0]}：<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1])}" target="_blank" rel="noopener">${c[1].replace(/_/g,' ')}</a>（${c[2]}）</li>`).join('');
 
@@ -768,9 +863,40 @@ const gram=[
 ];
 $('gramList').innerHTML=gram.map(g=>`<div><h4 class="en">${g[0]}</h4><p>${g[1]}</p><p class="ex"><b>課文：</b><span class="en">${g[2]}</span></p><p class="ex"><b>神話例句：</b><span class="en">${g[3]}</span></p></div>`).join('');
 
+
+/* ---------- Game 8: dig ---------- */
+const digL=[
+['Troy IX','#7a5a3a','羅馬時代的大理石劇場座位和刻著拉丁文的石碑。羅馬人在這裡祭拜特洛伊英雄。'],
+['Troy VIII','#8a6440','希臘時代的雅典娜神廟地基。亞歷山大大帝曾來這裡向阿基里斯致敬。'],
+['Troy VIIa','#c0392b','燒焦的木樑、倒塌的房屋，還有一顆青銅箭頭！這座城被大火燒毀，很可能就是特洛伊戰爭的城市。'],
+['Troy VI','#a64a2a','高大的石砌城牆和瞭望塔，還有從希臘邁錫尼來的彩繪陶器，代表兩邊有往來。'],
+['Troy III–V','#8f6a4a','簡單的石屋和磨麥子的石臼，當時這裡是較小的聚落。'],
+['Troy II','#b8860b','✨ 金頭冠、金耳環、金手環和禮儀石斧！你找到了「普里阿摩斯寶藏」！'],
+['Troy I','#5a4632','最早的泥磚牆和手捏陶器，大約五千年前就有人住在這裡。']
+];
+let dig=0;
+function digDraw(){
+  save.dig=dig;
+  $('digPit').innerHTML=digL.map((l,i)=>`<button style="background:${i<dig?'#00000033':l[1]}" ${i!==dig?'disabled':''} data-i="${i}">${i<dig?'✔ '+l[0]+' 已挖掘':i===dig?'⛏ 點這裡挖掘下一層':'未知土層'}</button>`).join('');
+  if(dig===0){$('digFind').textContent='點最上面的土層開始挖掘。';$('digMsg').textContent='';$('digQ').innerHTML=''}
+}
+$('digPit').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||+b.dataset.i!==dig)return;
+  const l=digL[dig];$('digFind').innerHTML=`<b>${l[0]}：</b>${l[2]}`;dig++;digDraw();
+  if(l[0]==='Troy II'){$('digQ').innerHTML=`<p style="margin-top:14px"><b>施里曼說：「這是特洛伊國王普里阿摩斯的寶藏！」他說得對嗎？</b></p><div class="pool"><button data-a="1">對，這就是普里阿摩斯的寶藏</button><button data-a="0">不對，這一層比特洛伊戰爭早太多了</button></div>`}
+  if(dig===digL.length)$('digMsg').textContent='挖到最底層了！你已經穿越特洛伊四千年的歷史。';
+});
+$('digQ').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#digQ button').forEach(x=>x.classList.remove('right','wrong'));
+  if(b.dataset.a==='0'){b.classList.add('right');$('digMsg').textContent='答對了！Troy II 約在西元前 2500 年，比傳說中的特洛伊戰爭早了一千多年，所以寶藏不可能屬於普里阿摩斯。'}
+  else{b.classList.add('wrong');$('digMsg').textContent='再想想：特洛伊戰爭大約在第六、七層的年代，這一層還要深得多喔！'}
+});
+$('digReset').onclick=()=>{dig=0;digDraw()};
+
 /* ---------- boot ---------- */
 function start(d){
-  ordInit(d?.ord);u10Init(d?.u10o);memInit();mazeNew();vInit();godShow(d?.gi||0);
+  ordInit(d?.ord);dig=d?.dig||0;digDraw();u10Init(d?.u10o);memInit();mazeNew();vInit();godShow(d?.gi||0);
   if(d?.ody){oi=d.ody.oi;crew=d.ody.crew;oi>=stops.length?odyEnd():odyShow()}else odyShow();
   if(d?.paris!=null)document.querySelector(`#parisOpts button[data-i="${d.paris}"]`)?.click();
 }
