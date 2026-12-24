@@ -491,9 +491,9 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
 <div class="wrap">
   <header>
     <div>
-      <div class="tag">Grade 9 · Book 5 · Unit 4 &amp; Unit 5 · 國教賓果</div>
+      <div class="tag">Grade 9 · Book 5 · Unit 4 &amp; Unit 5 · U5 Bingo</div>
       <h1>九年級英語 <em>B5 教學網站</em></h1>
-      <p class="sub">U4 Do You Know Where the File Is? · U5 The Man Who Shook Hands with Me Is My Favorite Star · 國教中心賓果連線</p>
+      <p class="sub">U4 Do You Know Where the File Is? · U5 The Man Who Shook Hands with Me Is My Favorite Star · U5 賓果連線</p>
     </div>
     <div class="stats"><div class="fsz" role="group" aria-label="字體大小"><button id="fsDown" title="字體縮小">A−</button><button id="fsUp" title="字體放大">A+</button></div><button class="btn" id="pageFull">全螢幕</button>
       <div class="stat"><b id="sStreak">0</b><span>連續答對</span></div>
@@ -506,7 +506,7 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
     <button data-v="read">U4 3D 智慧之家</button>
     <button data-v="games">U4 搶答擂台</button>
     <button data-v="grammar">U5 文法教室</button>
-    <button data-v="bingo">🎯 國教賓果</button>
+    <button data-v="bingo">🎯 U5 賓果連線</button>
   </nav>
   <section class="teams">
     <div class="row"><span class="label" style="margin:0">班級競賽</span>
@@ -1697,61 +1697,101 @@ return {show(){if(!inited){inited=true;render()}},hide:stopTimer};
 
 /* ================= 國教賓果連線：九年級知識 × 國教中心 ================= */
 const BINGO=(()=>{
-const BG_U5=[
- ["mc","The girl ___ long hair is my sister.",["with","in","at","from"],"身體特徵用 with：the girl with long hair。"],
- ["mc","The boy ___ a blue jacket is Peter.",["in","with","on","under"],"穿著用 in：the boy in a blue jacket。"],
- ["mc","The man ___ teaches English is my uncle.",["who","which","what","where"],"先行詞是人 → who / that。"],
- ["mc","The book ___ has a red cover is mine.",["which","who","where","when"],"先行詞是物 → which / that。"],
- ["mc","The students who ___ basketball are my friends.",["play","plays","playing","is playing"],"students 是複數 → play。"],
- ["mc","The girl who ___ long hair is Amy.",["has","have","having","are"],"girl 是單數 → has。"],
- ["mc","The dogs which ___ sleeping are cute.",["are","is","am","be"],"dogs 是複數 → are。"],
- ["mc","The woman ___ the door is our teacher.",["at","with","from","during"],"在某個位置 → at the door。"],
- ["mc","Which sentence is correct?",["The man who works here is my father.","The man who he works here is my father.","The man works here is my father.","The man which works here is my father."],"who 已經是主詞，不可再加 he，也不可省略。"],
- ["mc","The boy who is wearing a blue shirt = The boy ___ a blue shirt",["in","with","on","at"],"who is wearing → in。"],
- ["mc","The man who is carrying a bag = The man ___ a bag",["with","in","on","under"],"who is carrying / has → with。"],
- ["fill","The cat which is under the table → The cat ______ the table (填一個字)","under","位置：刪掉 which is，保留介系詞片語。"],
- ["fill","A dictionary is a book ______ explains words. (填 which 或 that)",["which","that"],"物 → which / that。"],
- ["fill","A chef is a person ______ cooks food. (填 who 或 that)",["who","that"],"人 → who / that。"],
- ["tf","「The dog who has big ears is cute.」這句話是正確的。",false,"動物要用 which / that：The dog which has big ears is cute."],
- ["sc","把句子排好","The boy|who plays soccer|is|Tom.","關係子句緊跟在先行詞 the boy 後面。"]];
+const BG_V=[
+ ["mc","arrive 的中文是？",["抵達","離開","屬於","注意到"],"arrive 抵達：The three friends arrived at the comic con at ten."],
+ ["mc","「制服」的英文是？",["uniform","costume","cape","bow tie"],"uniform 制服：the girl in a school uniform。"],
+ ["mc","「尾巴」的英文是？",["tail","tale","pin","dot"],"tail 尾巴；tale 是故事。"],
+ ["mc","「外國人」的英文是？",["foreigner","neighbor","shopkeeper","businessman"],"foreigner：a person who comes from another country。"],
+ ["mc","「知識」的英文是？",["knowledge","notice","theme","hobby"],"knowledge 知識（know 的名詞）。"],
+ ["mc","a person ___ lives very close to you → ?",["neighbor","foreigner","artist","cosplayer"],"neighbor 鄰居：someone who lives very close to you。"],
+ ["mc","someone who dresses up as a character from a movie or a comic book as a hobby → ?",["cosplayer","shopkeeper","businessman","writer"],"cosplayer 角色扮演者。"],
+ ["mc","a board or a note that provides information → ?",["notice","workbook","prize","planet"],"notice 公告。"],
+ ["mc","a book that has questions and exercises → ?",["workbook","dictionary","comic book","picture book"],"workbook 練習本。"],
+ ["mc","Hey, what is ___ there? Why are so many people standing in line?",["going on","taking over","leading","belonging"],"go on 發生：What is going on?"],
+ ["mc","His parents wanted him to ___ the family business.",["take over","go on","hug","notice"],"take over 接管。"],
+ ["mc","Her tail fell off, but she didn't ___ that.",["notice","arrive","belong","lead"],"notice 注意到。"],
+ ["mc","If you are a fan of anime, you may ___ his works.",["be no stranger to","take over","belong to","go on"],"be no stranger to 對…不陌生。"],
+ ["mc","The story is one ___ to the movie's success.",["key","hug","prize","theme"],"key to … 成功的關鍵。"],
+ ["fill","He is a successful ______. (business 字形變化)","businessman","business → businessman 商人。"],
+ ["fill","My hobby is ______. I want to be a cosplayer. (cosplay)","cosplaying","hobby is + V-ing：cosplaying。"],
+ ["fill","Ann has a great ______ of English. (know)","knowledge","know → knowledge。"],
+ ["fill","Shinkai Makoto is ______ a bright star in the anime world. (true)","truly","true → truly 真正地。"]];
+const BG_P=[
+ ["mc","Harper is the girl ___ a yellow dress.",["in","with","on","at"],"穿著 → in。"],
+ ["mc","Grace is the girl ___ a string of pearls.",["with","in","at","on"],"配件（珍珠項鍊）→ with。"],
+ ["mc","The puppy ___ the chair is called Bobo.",["on","in","with","at"],"位置：在椅子上 on the chair。"],
+ ["mc","the man ___ glasses",["with","in","on","at"],"眼鏡是配件 → with。"],
+ ["mc","the singer ___ blue jeans",["in","with","under","at"],"穿著 → in。"],
+ ["mc","a skirt ___ dots",["with","in","at","from"],"有圓點 → with。"],
+ ["mc","the boy ___ long legs",["with","in","on","at"],"身體特徵 → with。"],
+ ["mc","the woman ___ white",["in","with","on","at"],"穿某顏色 → in white。"],
+ ["mc","a hat ___ a pin on it",["with","in","under","at"],"有別針 → with。"],
+ ["mc","Which is correct?",["The man in a black costume looks scary.","The man on a black costume looks scary.","The man with in a black costume looks scary.","The man at a black costume looks scary."],"穿戲服 → in a black costume。"],
+ ["mc","Is the man who is wearing green pants your father? = Is the man ___ green pants your father?",["in","with","on","at"],"who is wearing → in。"],
+ ["fill","The girl who has long hair is my classmate. → The girl ______ long hair is my classmate.","with","who has → with。"],
+ ["fill","The cake that is in the fridge is from Uncle Ted. → The cake ______ the fridge is from Uncle Ted.","in","刪掉 that is，保留 in the fridge。"],
+ ["sc","把句子排好","The girl|with glasses|is|my sister.","介系詞片語緊跟在 the girl 後面。"],
+ ["mc","「穿藍白制服的那個女孩有一條尾巴。」",["The girl in a blue and white uniform has a tail.","The girl with a blue and white uniform has a tail in.","The girl has a tail in a blue and white uniform.","The girl on a blue and white uniform has a tail."],"穿著 → in；the girl in … 當主詞。"],
+ ["mc","Who is the girl in a white dress? (Amy: red T-shirt；Cindy: white dress；Emma: school uniform)",["Cindy","Amy","Emma","Ben"],"in a white dress → Cindy。"]];
+const BG_R=[
+ ["mc","The guy ___ is signing for the fans is Peter Matthew.",["who","which","what","where"],"先行詞是人 the guy → who / that。"],
+ ["mc","Look at the line ___ leads to that booth.",["that","who","where","what"],"先行詞是物 the line → which / that。"],
+ ["mc","The girls who ___ tennis are my classmates.",["are playing","is playing","plays","was playing"],"girls 複數 → are playing。"],
+ ["mc","Mr. Ma owns a car which ___ two doors.",["has","have","having","are"],"car 單數 → has。"],
+ ["mc","Ryan was the first person ___ arrived at the party.",["that","which","whom","what"],"the first … 後面常用 that。"],
+ ["mc","A comic con is a meeting of people ___ have a great interest in comic books.",["who","which","whose","where"],"people 是人 → who。"],
+ ["mc","Anyone who ___ the movie will not believe it's anime.",["sees","see","seeing","are seeing"],"anyone 視為單數 → sees。"],
+ ["mc","This is the only book ___ I want.",["that","who","what","where"],"the only … 後面用 that。"],
+ ["mc","Which sentence is correct?",["I know the boy who plays badminton after school.","I know the boy which plays badminton after school.","I know the boy who play badminton after school.","I know the boy plays badminton after school."],"人 → who；boy 單數 → plays。"],
+ ["mc","The cats that ___ sleeping on the bench are cute.",["are","is","am","be"],"cats 複數 → are。"],
+ ["mc","The woman who ___ to Mr. Carter is Emily's mother.",["is talking","talking","talk","are talking"],"進行式要有 be 動詞：who is talking。"],
+ ["mc","Do you like the actress who ___ short black hair?",["has","have","having","is"],"actress 單數 → has。"],
+ ["fill","A shopkeeper is a person ______ owns or runs a shop. (who/which)","who","人 → who。"],
+ ["fill","A washing machine is a machine ______ washes clothes. (who/which)","which","物 → which。"],
+ ["sc","把句子排好","I know|the man|who|is talking on the phone.","關係子句緊跟在 the man 後面。"],
+ ["sc","把句子排好","It became|the anime movie|that|made the most money.","the anime movie that made the most money。"],
+ ["mc","I know the woman. The woman is laughing loudly. → ?",["I know the woman who is laughing loudly.","I know the woman which is laughing loudly.","I know the woman who she is laughing loudly.","I know who the woman is laughing loudly."],"人 → who，不可再加 she。"]];
+const BG_T=[
+ ["tf","Zac picked up the tail and asked the girl if it belonged to her.",true,"課文：Zac 撿起尾巴，問女孩是不是她的。"],
+ ["tf","The girl noticed that her tail fell off.",false,"Her tail fell off, but she didn't notice that."],
+ ["mc","When did the three friends arrive at the comic con?",["At ten in the morning.","At noon.","At three in the afternoon.","At night."],"The three friends arrived at the comic con at ten in the morning."],
+ ["mc","Who was signing for the fans?",["Peter Matthew","Zac","Shinkai Makoto","Mia"],"The guy who is signing for the fans is Peter Matthew."],
+ ["mc","When did Shinkai Makoto fall in love with anime?",["In middle school.","In college.","In 2016.","After he got married."],"He started to draw picture books in a middle school club."],
+ ["mc","What did Shinkai Makoto's parents want him to do?",["Take over the family business.","Draw picture books.","Go to an art school.","Make anime movies."],"His parents wanted him to take over the family business."],
+ ["mc","When did Your Name come out?",["In 2016.","In 2006.","In 2020.","In 1996."],"In 2016, his movie Your Name came out."],
+ ["mc","Your Name became the anime movie that ___ at the time.",["made the most money","won no prizes","was the shortest","had no story"],"It became the anime movie that made the most money at the time."],
+ ["mc","「Although his parents wanted him to take over the family business, he became an artist.」Although 可以換成？",["Even though","Because","So","If"],"although = even though 雖然。"],
+ ["mc","Mia 的故事：Tom was the boy in a black costume with a long ___.",["red cape","tail","bow tie","yellow dress"],"Tom was the boy in a black costume with a long red cape."],
+ ["mc","Mia 的故事：Who signed Mia's book?",["The woman who was sitting at the booth.","Tom.","The foreigner.","Her neighbor."],"The woman who was sitting at the booth was a famous writer."],
+ ["mc","Mia 的故事：Why did the foreigner call Mia \"the hero of the day\"?",["She gave his wallet back.","She was in a costume.","She signed his book.","She waited in line."],"Mia found a wallet that belonged to a foreigner and gave it back."],
+ ["mc","\"a long line that led to a booth\" 裡的 that 指的是？",["the line","the booth","the writer","Mia"],"that 代替先行詞 a long line。"]];
 const BG_IE=[
- ["mc","Our school mascot is an orange tabby cat. What is its name?",["Tabi","Noodle","Cody","Kiki"],"校貓 Tabi 是我們的大使貓。"],
- ["mc","Tabi is the cat ___ guides visitors in our AR campus tour.",["that","where","what","when"],"先行詞是動物 the cat → which / that；選項中只有 that。"],
- ["mc","Tabi is the cat ___ an ambassador sash. (大使帶)",["with","in","on","under"],"配件用 with：the cat with an ambassador sash。"],
- ["mc","Which office plans the Spelling Bee and international exchange activities?",["國教中心（國際教育中心）","總務處","會計室","人事室"],"Spelling Bee 與國際交流由國教中心服務推廣組負責。"],
- ["mc","服務推廣組 in English is …",["Division of Exchange and Promotion","Division of Sports","School Library","Health Center"],"服務推廣組 = Division of Exchange and Promotion。"],
- ["fill","國際教育中心 = International ______ Center","Education","International Education Center 國際教育中心。"],
- ["mc","The Spelling Bee has two rounds. The first round is ___.",["Hangman 猜單字","Karaoke 唱歌","Debate 辯論","Drawing 畫圖"],"第一輪 Hangman 猜單字，第二輪 單字PK賽。"],
- ["mc","The second round of the Spelling Bee is ___.",["單字PK賽 Word PK","Hangman 猜單字","演講比賽","作文比賽"],"第二輪是單字PK賽，由遊戲系統即時計分。"],
- ["mc","The Spelling Bee is a contest ___ tests students' spelling.",["that","who","where","when"],"先行詞是物 a contest → which / that。"],
- ["mc","Can you tell me ___?",["when the Spelling Bee starts","when does the Spelling Bee start","when starts the Spelling Bee","the Spelling Bee when starts"],"間接問句：疑問詞 + 主詞 + 動詞（去掉 does）。"],
- ["mc","Do you know ___?",["where the 國教中心 meeting room is","where is the 國教中心 meeting room","where the 國教中心 meeting room does","is where the meeting room"],"間接問句：be 動詞放到主詞後面。"],
- ["sc","把間接問句排好","Do you know|who|the speaker|is?","Who is the speaker? → Do you know who the speaker is?"],
- ["mc","Our school's 沉浸式英聽 (English listening program) is on ___.",["Google Classroom","TikTok","Netflix","Google Maps"],"沉浸式英聽透過 Google Classroom 進行。"],
- ["mc","Our school joins an online English learning website. What is it?",["酷英網 Cool English","YouTube Kids","Facebook","Spotify"],"本校參與教育部酷英網 Cool English。"],
- ["mc","In the 115-1 international education sharing session, the speaker was foreign teacher ___.",["Dolly","Cody","Ela","Mrs. Wei"],"115-1 國際教育校內分享會由外師 Dolly 主講。"],
- ["mc","Teachers learned a Finnish throwing game in a workshop. It is called ___.",["Mölkky 芬蘭木棋","Chess 西洋棋","Sudoku 數獨","Bowling 保齡球"],"芬蘭木棋 Mölkky 研習。"],
- ["mc","The 法中日文組 students learn French, Chinese and ___.",["Japanese","Korean","Thai","German"],"法中日文組：法文、中文、日文。"],
- ["mc","Which is NOT one of the theme groups of 法中日文組?",["運動 Sports","美食 Food","服飾 Clothing","生活交通 Daily life & transportation"],"主題組別是美食、服飾、文字語言、影視娛樂、生活交通。"],
- ["mc","115-B07-1 外語學習深耕計畫 is a plan about ___.",["learning foreign languages","building a new gym","planting trees","school lunch"],"外語學習深耕 = 深化外語學習。"],
- ["mc","115-B07-2 國際交流服務計畫 is a plan about ___.",["international exchange and service","math contests","school buses","sports day"],"國際交流服務計畫。"],
- ["mc","The 文化使節團 (Cultural Ambassadors) made an AR tour that introduces ___.",["our school campus","the moon","a zoo","a hospital"],"臺灣學校 AR 導覽：帶訪客認識校園。"],
- ["mc","In the 國際大使 course, 美姿美儀與國際禮儀 teaches international ___.",["etiquette 禮儀","cooking 烹飪","coding 程式","swimming 游泳"],"國際禮儀 = international etiquette。"],
- ["mc","An English learning passport (英語學習護照) is a book ___ records your English learning.",["which","who","where","when"],"先行詞是物 → which / that。"],
- ["tf","「Visitors who come to our school can take an AR tour with Tabi.」— who 用得正確。",true,"visitors 是人，用 who 正確；come 也配合複數。"]];
+ ["mc","Tabi is the cat ___ guides visitors in our AR campus tour.",["that","who","where","what"],"先行詞是動物 the cat → which / that。"],
+ ["mc","Tabi is the cat ___ an ambassador sash. (大使帶)",["with","in","on","under"],"配件 → with。"],
+ ["mc","The Spelling Bee is a contest ___ tests students' spelling.",["that","who","where","when"],"物 → which / that。"],
+ ["mc","國教中心 is the office ___ plans the Spelling Bee and international exchanges.",["that","who","where","what"],"物（office）→ which / that。"],
+ ["mc","The foreign teacher ___ gave the 115-1 international education sharing session was Dolly.",["who","which","where","what"],"人 → who / that。"],
+ ["mc","The students ___ are in 法中日文組 learn French, Chinese and Japanese.",["who","which","where","whose"],"人 → who；students 複數 → are。"],
+ ["mc","The Finnish game ___ teachers learned in the workshop is Mölkky.",["that","who","where","when"],"物 → which / that。"],
+ ["mc","An English learning passport is a book ___ records your English learning.",["which","who","where","when"],"物 → which / that。"],
+ ["mc","Visitors who ___ to our school can take an AR tour with Tabi.",["come","comes","coming","is coming"],"visitors 複數 → come。"],
+ ["mc","The students ___ school uniforms are 文化使節團 members.",["in","with","on","at"],"穿著 → in。"]];
 const CATS={
- u4v:{icon:"📗",name:"U4 單字閱讀",pool:()=>[...bzPool("vocab"),...bzPool("dlg"),...bzPool("read")].map(o=>o.q).filter(q=>["mc","tf","fill"].includes(q[0]))},
- u4g:{icon:"🔍",name:"U4 間接問句",pool:()=>bzPool("gram").map(o=>o.q).filter(q=>["mc","tf","fill","sc"].includes(q[0]))},
- u5:{icon:"✏️",name:"U5 文法",pool:()=>BG_U5},
- ie:{icon:"🌏",name:"國教中心",pool:()=>BG_IE}};
+ v:{icon:"📖",name:"U5 單字片語",w:6,pool:()=>BG_V},
+ p:{icon:"🧩",name:"介系詞片語",w:5,pool:()=>BG_P},
+ r:{icon:"🔗",name:"關係子句",w:5,pool:()=>BG_R},
+ t:{icon:"📚",name:"課文閱讀",w:4,pool:()=>BG_T},
+ ie:{icon:"🌏",name:"國教中心 × U5",w:4,pool:()=>BG_IE}};
 const PTS=10,BONUS=30,KEY="b5bingo";
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
-if(!S||!S.cells)S={size:5,cats:["u4v","u4g","u5","ie"],cells:[],lines:[],used:{},over:false};
+if(!S||!S.cells||S.ver!==2)S={ver:2,size:5,cats:Object.keys(CATS),cells:[],lines:[],used:{},over:false};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const tc=i=>`--tc:var(--t${i+1})`;
 function newBoard(){const n=S.size,tot=n*n,mid=n%2?(tot-1)/2:-1,cats=S.cats.length?S.cats:["ie"];
- const seq=shuffle(Array.from({length:tot-(mid>=0?1:0)},(_,k)=>cats[k%cats.length]));let j=0;
+ const need=tot-(mid>=0?1:0),W=cats.map(c=>CATS[c].w),sw=W.reduce((a,b)=>a+b,0);let pick=[];
+ cats.forEach((c,i)=>{for(let m=0;m<Math.floor(need*W[i]/sw);m++)pick.push(c)});let r=0;while(pick.length<need)pick.push(cats[r++%cats.length]);
+ const seq=shuffle(pick);let j=0;
  S.cells=Array.from({length:tot},(_,k)=>k===mid?{free:1,owner:-1}:{cat:seq[j++],owner:-1,lock:0});S.lines=[];S.over=false;save()}
 function allLines(){const n=S.size,L=[];for(let r=0;r<n;r++)L.push(Array.from({length:n},(_,c)=>r*n+c));
  for(let c=0;c<n;c++)L.push(Array.from({length:n},(_,r)=>r*n+c));L.push(Array.from({length:n},(_,k)=>k*n+k));L.push(Array.from({length:n},(_,k)=>k*n+n-1-k));return L}
