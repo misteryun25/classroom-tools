@@ -435,15 +435,65 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
 #g5pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 #g5pick button{border-radius:14px;padding:10px 12px;text-align:left;line-height:1.3}
 
+
+/* ================= 國教賓果連線 ================= */
+.views{flex-wrap:wrap}.views button{min-width:7.5em}
+#v-bingo{font-size:calc(19px * var(--fs))}
+.bgbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.bgbar .label{margin:0}
+.bgcats{display:flex;flex-wrap:wrap;gap:6px}
+.bgcats button{border:2px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:calc(15px * var(--fs));font-weight:700;cursor:pointer}
+.bgcats button[aria-pressed="true"]{border-color:var(--moss);color:var(--moss);background:var(--moss-soft)}
+.bgmain{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:860px){.bgmain{grid-template-columns:1fr}}
+.bgboard{display:grid;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px;aspect-ratio:1;max-width:min(100%,78vh);width:100%;margin:0 auto}
+.bgcell{position:relative;border:2.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;min-width:0;min-height:0;transition:transform .12s}
+.bgcell:hover:not(:disabled){transform:translateY(-2px);border-color:var(--amber)}
+.bgcell .n{font-family:var(--display);font-weight:800;font-size:calc(clamp(20px,3.4vw,34px) * var(--fs));line-height:1}
+.bgcell .ic{font-size:calc(clamp(16px,2.6vw,26px) * var(--fs));line-height:1}
+.bgcell .tm{font-weight:800;font-size:calc(clamp(13px,1.8vw,18px) * var(--fs));color:var(--paper);line-height:1.1;text-align:center;word-break:break-all}
+.bgcell.own{background:var(--tc);border-color:var(--tc);color:var(--paper)}
+.bgcell.own .n{color:var(--paper);opacity:.9}
+.bgcell.lock::after{content:"★";position:absolute;top:2px;right:6px;font-size:calc(14px * var(--fs));color:#FFE27A}
+.bgcell.free{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);cursor:default}
+.bgcell.free .n{font-size:calc(clamp(14px,2.2vw,22px) * var(--fs))}
+.bgcell.win{animation:bgwin 1s ease 2}
+@keyframes bgwin{50%{transform:scale(1.12);box-shadow:0 0 0 6px #FFE27A}}
+.bgcell:disabled{cursor:default}
+.bgside{display:flex;flex-direction:column;gap:12px}
+.bgturn{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;font-size:calc(21px * var(--fs));font-weight:800;text-align:center}
+.bgturn small{display:block;font-weight:500;font-size:calc(14px * var(--fs));opacity:.8}
+.bgstats{display:flex;flex-direction:column;gap:8px}
+.bgst{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--tc);border-radius:12px;padding:8px 12px}
+.bgst .bgname{color:var(--tc);font:inherit;font-weight:800;font-size:calc(19px * var(--fs));border:0;background:none;min-width:0;width:100%;padding:0}
+.bgst .sc{font-family:var(--display);font-weight:800;font-size:calc(30px * var(--fs));color:var(--tc);grid-row:span 2}
+.bgst small{grid-column:1/3;color:var(--muted);font-size:calc(14px * var(--fs))}
+.bgst.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 30%,transparent)}
+.bgrules{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:calc(15px * var(--fs));color:var(--muted)}
+.bgrules ul{margin:6px 0 0;padding-left:1.2em}
+.bgrules b{color:var(--ink)}
+.bglegend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:calc(15px * var(--fs));color:var(--muted)}
+.bgov{position:fixed;inset:0;z-index:60;background:rgba(10,18,14,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+.bgcard{background:var(--paper);color:var(--ink);border-radius:20px;width:min(760px,100%);max-height:94vh;overflow:auto;padding:clamp(16px,3.5vw,30px);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.bgcard .bgq{font-size:calc(clamp(24px,4vw,34px) * var(--fs));font-weight:800;line-height:1.35;font-family:var(--display)}
+.bgcard .opt{font-size:calc(21px * var(--fs));padding:14px 16px}
+.bgcard .spell-in{font-size:calc(26px * var(--fs))}
+.bghead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:calc(16px * var(--fs));color:var(--muted)}
+.bgpill{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;color:var(--paper);background:var(--tc)}
+.bgbig{font-family:var(--display);font-weight:800;font-size:calc(clamp(56px,12vw,110px) * var(--fs));line-height:1;text-align:center;color:var(--amber);letter-spacing:.04em}
+.bgrank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bgrank li{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:12px 16px;background:var(--bg);border-left:8px solid var(--tc);font-size:calc(22px * var(--fs));font-weight:800}
+.bgrank li span{color:var(--tc)}
+
 .hud .objective span{display:inline-block;background:var(--world-glass);color:var(--world-ink);border-radius:999px;padding:6px 16px;max-width:100%}
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <div class="tag">Unit 4 · Smart Tech · Now AI Can See</div>
-      <h1>國中B5U4 <em>Do You Know Where the File Is?</em></h1>
-      <p class="sub">班級活動版：吊死鬼單字 · 3D 智慧之家 · 搶答擂台 · <b>U5 文法教室</b>（介系詞片語＋關係子句）</p>
+      <div class="tag">Grade 9 · Book 5 · Unit 4 &amp; Unit 5 · 國教賓果</div>
+      <h1>九年級英語 <em>B5 教學網站</em></h1>
+      <p class="sub">U4 Do You Know Where the File Is? · U5 The Man Who Shook Hands with Me Is My Favorite Star · 國教中心賓果連線</p>
     </div>
     <div class="stats"><div class="fsz" role="group" aria-label="字體大小"><button id="fsDown" title="字體縮小">A−</button><button id="fsUp" title="字體放大">A+</button></div><button class="btn" id="pageFull">全螢幕</button>
       <div class="stat"><b id="sStreak">0</b><span>連續答對</span></div>
@@ -452,10 +502,11 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
   </header>
 
   <nav class="views" id="views">
-    <button data-v="words">吊死鬼單字</button>
-    <button data-v="read">3D 智慧之家</button>
-    <button data-v="games">搶答擂台</button>
+    <button data-v="words">U4 吊死鬼單字</button>
+    <button data-v="read">U4 3D 智慧之家</button>
+    <button data-v="games">U4 搶答擂台</button>
     <button data-v="grammar">U5 文法教室</button>
+    <button data-v="bingo">🎯 國教賓果</button>
   </nav>
   <section class="teams">
     <div class="row"><span class="label" style="margin:0">班級競賽</span>
@@ -493,6 +544,7 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
     <div><div class="label">搶答題目類別</div><div class="chips" id="gpick"></div></div>
     <main class="stage" id="gstage" aria-live="polite"></main>
   </div>
+  <div id="v-bingo" class="view" hidden></div>
   <div id="v-grammar" class="view" hidden>
     <nav class="g5nav" id="g5nav">
       <button data-s="learn">📘 文法講解<small>Grammar Focus</small></button>
@@ -593,14 +645,15 @@ while(teams.score.length<6)teams.score.push(0);while(teams.names.length<6)teams.
 function saveT(){try{localStorage.setItem("b5u4teams",JSON.stringify(teams))}catch(e){}}
 function renderTeams(){
   document.querySelectorAll("#tcount button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===teams.n));
-  $("#wheelBtn").hidden=$("#wheelAuto").hidden=!teams.n;const g=$("#tgrid");g.hidden=!teams.n;if(!teams.n){g.innerHTML="";return}
+  $("#wheelBtn").hidden=$("#wheelAuto").hidden=!teams.n;const g=$("#tgrid");g.hidden=!teams.n;if(!teams.n){g.innerHTML="";if(window.__bgRefresh)window.__bgRefresh();return}
   g.innerHTML=Array.from({length:teams.n},(_,i)=>`<div class="team t${i+1}" data-i="${i}" aria-current="${i===teams.cur}">
     <div class="tname"><input id="tname${i}" value="${esc(teams.names[i])}" aria-label="隊名"><span class="turn">輪到我們</span></div>
     <div class="tscore">${teams.score[i]}</div>
     <div class="row tbtns"><button class="mini" data-a="-1">−1</button><button class="mini" data-a="1">+1</button><span class="spacer"></span><button class="mini" data-a="go">換我們</button></div></div>`).join("");
   g.querySelectorAll(".team").forEach(c=>{const i=+c.dataset.i;
-    c.querySelector("input").onchange=e=>{teams.names[i]=e.target.value||TEAMDEF[i];saveT()};
+    c.querySelector("input").onchange=e=>{teams.names[i]=e.target.value||TEAMDEF[i];saveT();if(window.__bgRefresh)window.__bgRefresh()};
     c.querySelectorAll(".mini").forEach(b=>b.onclick=()=>{if(b.dataset.a==="go")teams.cur=i;else teams.score[i]=Math.max(0,teams.score[i]+(+b.dataset.a));saveT();renderTeams()})});
+  if(window.__bgRefresh)window.__bgRefresh();
 }
 function award(p){if(!teams.n)return;teams.score[teams.cur]+=p;saveT();renderTeams();
   const c=document.querySelector(`.team[data-i="${teams.cur}"] .tscore`);if(c){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
@@ -880,11 +933,11 @@ document.addEventListener("keydown",e=>{if($("#v-games").hidden||wheelOpen||e.ta
 /* ================= 分頁切換 ================= */
 let curView="words";
 function showView(v){curView=v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
-  ["words","read","games","grammar"].forEach(x=>$("#v-"+x).hidden=x!==v);
+  ["words","read","games","grammar","bingo"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="bingo")BINGO.show();document.querySelector("section.teams").hidden=v==="bingo";
   if(v==="read")init3D();if(v==="games")initBuzz();if(v==="grammar")G5.show();else G5.hide();
   try{localStorage.setItem("b5u4view",v)}catch(e){}}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
-try{const v=localStorage.getItem("b5u4view");if(["words","read","games","grammar"].includes(v))curView=v}catch(e){}
+try{const v=localStorage.getItem("b5u4view");if(["words","read","games","grammar","bingo"].includes(v))curView=v}catch(e){}
 
 /* ================= 3D 課文探索：Noodle Smart House ================= */
 
@@ -1639,6 +1692,127 @@ document.querySelectorAll("#g5nav button").forEach(b=>b.onclick=()=>setSub(b.dat
 host.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();speak(b.dataset.say)}});
 let inited=false;
 return {show(){if(!inited){inited=true;render()}},hide:stopTimer};
+})();
+
+
+/* ================= 國教賓果連線：九年級知識 × 國教中心 ================= */
+const BINGO=(()=>{
+const BG_U5=[
+ ["mc","The girl ___ long hair is my sister.",["with","in","at","from"],"身體特徵用 with：the girl with long hair。"],
+ ["mc","The boy ___ a blue jacket is Peter.",["in","with","on","under"],"穿著用 in：the boy in a blue jacket。"],
+ ["mc","The man ___ teaches English is my uncle.",["who","which","what","where"],"先行詞是人 → who / that。"],
+ ["mc","The book ___ has a red cover is mine.",["which","who","where","when"],"先行詞是物 → which / that。"],
+ ["mc","The students who ___ basketball are my friends.",["play","plays","playing","is playing"],"students 是複數 → play。"],
+ ["mc","The girl who ___ long hair is Amy.",["has","have","having","are"],"girl 是單數 → has。"],
+ ["mc","The dogs which ___ sleeping are cute.",["are","is","am","be"],"dogs 是複數 → are。"],
+ ["mc","The woman ___ the door is our teacher.",["at","with","from","during"],"在某個位置 → at the door。"],
+ ["mc","Which sentence is correct?",["The man who works here is my father.","The man who he works here is my father.","The man works here is my father.","The man which works here is my father."],"who 已經是主詞，不可再加 he，也不可省略。"],
+ ["mc","The boy who is wearing a blue shirt = The boy ___ a blue shirt",["in","with","on","at"],"who is wearing → in。"],
+ ["mc","The man who is carrying a bag = The man ___ a bag",["with","in","on","under"],"who is carrying / has → with。"],
+ ["fill","The cat which is under the table → The cat ______ the table (填一個字)","under","位置：刪掉 which is，保留介系詞片語。"],
+ ["fill","A dictionary is a book ______ explains words. (填 which 或 that)",["which","that"],"物 → which / that。"],
+ ["fill","A chef is a person ______ cooks food. (填 who 或 that)",["who","that"],"人 → who / that。"],
+ ["tf","「The dog who has big ears is cute.」這句話是正確的。",false,"動物要用 which / that：The dog which has big ears is cute."],
+ ["sc","把句子排好","The boy|who plays soccer|is|Tom.","關係子句緊跟在先行詞 the boy 後面。"]];
+const BG_IE=[
+ ["mc","Our school mascot is an orange tabby cat. What is its name?",["Tabi","Noodle","Cody","Kiki"],"校貓 Tabi 是我們的大使貓。"],
+ ["mc","Tabi is the cat ___ guides visitors in our AR campus tour.",["that","where","what","when"],"先行詞是動物 the cat → which / that；選項中只有 that。"],
+ ["mc","Tabi is the cat ___ an ambassador sash. (大使帶)",["with","in","on","under"],"配件用 with：the cat with an ambassador sash。"],
+ ["mc","Which office plans the Spelling Bee and international exchange activities?",["國教中心（國際教育中心）","總務處","會計室","人事室"],"Spelling Bee 與國際交流由國教中心服務推廣組負責。"],
+ ["mc","服務推廣組 in English is …",["Division of Exchange and Promotion","Division of Sports","School Library","Health Center"],"服務推廣組 = Division of Exchange and Promotion。"],
+ ["fill","國際教育中心 = International ______ Center","Education","International Education Center 國際教育中心。"],
+ ["mc","The Spelling Bee has two rounds. The first round is ___.",["Hangman 猜單字","Karaoke 唱歌","Debate 辯論","Drawing 畫圖"],"第一輪 Hangman 猜單字，第二輪 單字PK賽。"],
+ ["mc","The second round of the Spelling Bee is ___.",["單字PK賽 Word PK","Hangman 猜單字","演講比賽","作文比賽"],"第二輪是單字PK賽，由遊戲系統即時計分。"],
+ ["mc","The Spelling Bee is a contest ___ tests students' spelling.",["that","who","where","when"],"先行詞是物 a contest → which / that。"],
+ ["mc","Can you tell me ___?",["when the Spelling Bee starts","when does the Spelling Bee start","when starts the Spelling Bee","the Spelling Bee when starts"],"間接問句：疑問詞 + 主詞 + 動詞（去掉 does）。"],
+ ["mc","Do you know ___?",["where the 國教中心 meeting room is","where is the 國教中心 meeting room","where the 國教中心 meeting room does","is where the meeting room"],"間接問句：be 動詞放到主詞後面。"],
+ ["sc","把間接問句排好","Do you know|who|the speaker|is?","Who is the speaker? → Do you know who the speaker is?"],
+ ["mc","Our school's 沉浸式英聽 (English listening program) is on ___.",["Google Classroom","TikTok","Netflix","Google Maps"],"沉浸式英聽透過 Google Classroom 進行。"],
+ ["mc","Our school joins an online English learning website. What is it?",["酷英網 Cool English","YouTube Kids","Facebook","Spotify"],"本校參與教育部酷英網 Cool English。"],
+ ["mc","In the 115-1 international education sharing session, the speaker was foreign teacher ___.",["Dolly","Cody","Ela","Mrs. Wei"],"115-1 國際教育校內分享會由外師 Dolly 主講。"],
+ ["mc","Teachers learned a Finnish throwing game in a workshop. It is called ___.",["Mölkky 芬蘭木棋","Chess 西洋棋","Sudoku 數獨","Bowling 保齡球"],"芬蘭木棋 Mölkky 研習。"],
+ ["mc","The 法中日文組 students learn French, Chinese and ___.",["Japanese","Korean","Thai","German"],"法中日文組：法文、中文、日文。"],
+ ["mc","Which is NOT one of the theme groups of 法中日文組?",["運動 Sports","美食 Food","服飾 Clothing","生活交通 Daily life & transportation"],"主題組別是美食、服飾、文字語言、影視娛樂、生活交通。"],
+ ["mc","115-B07-1 外語學習深耕計畫 is a plan about ___.",["learning foreign languages","building a new gym","planting trees","school lunch"],"外語學習深耕 = 深化外語學習。"],
+ ["mc","115-B07-2 國際交流服務計畫 is a plan about ___.",["international exchange and service","math contests","school buses","sports day"],"國際交流服務計畫。"],
+ ["mc","The 文化使節團 (Cultural Ambassadors) made an AR tour that introduces ___.",["our school campus","the moon","a zoo","a hospital"],"臺灣學校 AR 導覽：帶訪客認識校園。"],
+ ["mc","In the 國際大使 course, 美姿美儀與國際禮儀 teaches international ___.",["etiquette 禮儀","cooking 烹飪","coding 程式","swimming 游泳"],"國際禮儀 = international etiquette。"],
+ ["mc","An English learning passport (英語學習護照) is a book ___ records your English learning.",["which","who","where","when"],"先行詞是物 → which / that。"],
+ ["tf","「Visitors who come to our school can take an AR tour with Tabi.」— who 用得正確。",true,"visitors 是人，用 who 正確；come 也配合複數。"]];
+const CATS={
+ u4v:{icon:"📗",name:"U4 單字閱讀",pool:()=>[...bzPool("vocab"),...bzPool("dlg"),...bzPool("read")].map(o=>o.q).filter(q=>["mc","tf","fill"].includes(q[0]))},
+ u4g:{icon:"🔍",name:"U4 間接問句",pool:()=>bzPool("gram").map(o=>o.q).filter(q=>["mc","tf","fill","sc"].includes(q[0]))},
+ u5:{icon:"✏️",name:"U5 文法",pool:()=>BG_U5},
+ ie:{icon:"🌏",name:"國教中心",pool:()=>BG_IE}};
+const PTS=10,BONUS=30,KEY="b5bingo";
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!S||!S.cells)S={size:5,cats:["u4v","u4g","u5","ie"],cells:[],lines:[],used:{},over:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tc=i=>`--tc:var(--t${i+1})`;
+function newBoard(){const n=S.size,tot=n*n,mid=n%2?(tot-1)/2:-1,cats=S.cats.length?S.cats:["ie"];
+ const seq=shuffle(Array.from({length:tot-(mid>=0?1:0)},(_,k)=>cats[k%cats.length]));let j=0;
+ S.cells=Array.from({length:tot},(_,k)=>k===mid?{free:1,owner:-1}:{cat:seq[j++],owner:-1,lock:0});S.lines=[];S.over=false;save()}
+function allLines(){const n=S.size,L=[];for(let r=0;r<n;r++)L.push(Array.from({length:n},(_,c)=>r*n+c));
+ for(let c=0;c<n;c++)L.push(Array.from({length:n},(_,r)=>r*n+c));L.push(Array.from({length:n},(_,k)=>k*n+k));L.push(Array.from({length:n},(_,k)=>k*n+n-1-k));return L}
+function newLines(t){const got=[];allLines().forEach((ln,li)=>{if(S.lines.some(x=>x.t===t&&x.li===li))return;
+ if(ln.every(k=>S.cells[k].free||S.cells[k].owner===t)){S.lines.push({t,li});ln.forEach(k=>{if(!S.cells[k].free)S.cells[k].lock=1});got.push(ln)}});return got}
+function draw(cat){const pool=CATS[cat].pool();S.used[cat]=S.used[cat]||[];if(S.used[cat].length>=pool.length)S.used[cat]=[];
+ const left=pool.map((_,k)=>k).filter(k=>!S.used[cat].includes(k));const k=left[Math.random()*left.length|0];S.used[cat].push(k);save();return pool[k]}
+function ensureTeams(){if(teams.n<3||teams.n>4){teams.n=3;teams.cur=0;saveT();renderTeams()}}
+
+function render(){ensureTeams();const v=$("#v-bingo");const n=S.size;
+ const lines=i=>S.lines.filter(x=>x.t===i).length,cells=i=>S.cells.filter(c=>c.owner===i).length;
+ v.innerHTML=`<div class="bgbar"><span class="label">隊伍</span><div class="seg" id="bgteams">${[3,4].map(k=>`<button data-n="${k}" aria-pressed="${teams.n===k}">${k} 隊</button>`).join("")}</div>
+   <span class="label">盤面</span><div class="seg" id="bgsize">${[5,4].map(k=>`<button data-s="${k}" aria-pressed="${S.size===k}">${k}×${k}</button>`).join("")}</div>
+   <span class="label">題目</span><div class="bgcats" id="bgcats">${Object.entries(CATS).map(([k,c])=>`<button data-c="${k}" aria-pressed="${S.cats.includes(k)}">${c.icon} ${c.name}</button>`).join("")}</div>
+   <span class="spacer"></span><button class="btn" id="bgwh">🎡 大輪盤</button><button class="btn" id="bgend">結算</button><button class="btn primary" id="bgnew">新的一局</button></div>
+ <div class="bgmain"><div class="bgboard" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:repeat(${n},1fr)">${S.cells.map((c,k)=>{
+   if(c.free)return `<button class="bgcell free" disabled><span class="ic">🐱</span><span class="n">FREE</span><span style="font-size:calc(12px * var(--fs))">Tabi 自由格</span></button>`;
+   const o=c.owner>=0;return `<button class="bgcell ${o?"own":""} ${c.lock?"lock":""}" data-k="${k}" style="${o?tc(c.owner):""}" ${c.lock||S.over?"disabled":""} aria-label="第 ${k+1} 格 ${CATS[c.cat].name}${o?" 已被 "+esc(teams.names[c.owner])+" 佔領":""}"><span class="n">${k+1}</span><span class="ic">${CATS[c.cat].icon}</span>${o?`<span class="tm">${esc(teams.names[c.owner])}</span>`:""}</button>`}).join("")}</div>
+  <div class="bgside"><div class="bgturn" style="${tc(teams.cur)};background:var(--tc)">${S.over?"遊戲結束":`輪到 ${esc(curTeamName())}`}<small>${S.over?"按「新的一局」再玩一次":"選一個格子作答"}</small></div>
+   <div class="bgstats">${Array.from({length:teams.n},(_,i)=>`<div class="bgst ${i===teams.cur?"cur":""}" style="${tc(i)}"><input class="bgname" data-i="${i}" value="${esc(teams.names[i])}" aria-label="隊名"><span class="sc">${teams.score[i]}</span><small>佔領 ${cells(i)} 格 · 連線 ${lines(i)} 條</small></div>`).join("")}</div>
+   <div class="bglegend">${Object.values(CATS).map(c=>`<span>${c.icon} ${c.name}</span>`).join("")}<span>★ 已連線鎖定</span></div>
+   <div class="bgrules"><b>玩法</b><ul><li>輪到的隊伍選一格作答，答對佔領該格 <b>+${PTS} 分</b>。</li><li>橫、直、斜連成一線 <b>BINGO +${BONUS} 分</b>，並轉一次快樂大輪盤！</li><li>可以挑戰別隊的格子，答對就搶過來；已連線的格子 ★ 不能搶。</li><li>答錯不佔格，換下一隊。中間 Tabi 格大家都算。</li></ul></div></div></div>`;
+ v.querySelectorAll("#bgteams button").forEach(b=>b.onclick=()=>{teams.n=+b.dataset.n;teams.cur=Math.min(teams.cur,teams.n-1);saveT();renderTeams();render()});
+ v.querySelectorAll("#bgsize button").forEach(b=>b.onclick=()=>{if(+b.dataset.s===S.size)return;if(S.cells.some(c=>c.owner>=0)&&!confirm("換盤面會開新的一局，確定嗎？"))return;S.size=+b.dataset.s;newBoard();render()});
+ v.querySelectorAll("#bgcats button").forEach(b=>b.onclick=()=>{const c=b.dataset.c,on=S.cats.includes(c);if(on&&S.cats.length===1)return;
+   S.cats=on?S.cats.filter(x=>x!==c):[...S.cats,c];save();b.setAttribute("aria-pressed",!on);
+   if(!S.cells.some(x=>x.owner>=0)){newBoard();render()}else b.title="下一局生效"});
+ $("#bgnew").onclick=()=>{if(!confirm("開新的一局：盤面清空、各隊分數歸零。確定嗎？"))return;teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();newBoard();render()};
+ $("#bgend").onclick=finish;$("#bgwh").onclick=()=>{openWheel(teams.cur);watchWheel()};
+ v.querySelectorAll(".bgname").forEach(x=>x.onchange=()=>{const i=+x.dataset.i;teams.names[i]=x.value||TEAMDEF[i];saveT();renderTeams()});
+ v.querySelectorAll(".bgcell[data-k]").forEach(b=>b.onclick=()=>open(+b.dataset.k))}
+
+function overlay(html){let ov=$("#bgov");if(!ov){ov=document.createElement("div");ov.id="bgov";ov.className="bgov";document.body.appendChild(ov)}ov.hidden=false;ov.innerHTML=`<div class="bgcard">${html}</div>`;return ov}
+function closeOv(){const ov=$("#bgov");if(ov){ov.hidden=true;ov.innerHTML=""}}
+function open(k){const c=S.cells[k],t=teams.cur;if(c.free||c.lock||S.over)return;
+ if(c.owner===t){overlay(`<div class="bgq">這格已經是 ${esc(teams.names[t])} 的了！</div><p>請選一個空格，或挑戰別隊的格子。</p><div class="row"><span class="spacer"></span><button class="btn primary wbig" id="bgx">好</button></div>`);$("#bgx").onclick=closeOv;return}
+ const q=draw(c.cat),steal=c.owner>=0;
+ const ov=overlay(`<div class="bghead"><span class="bgpill" style="${tc(t)}">${esc(teams.names[t])}</span><span>第 ${k+1} 格 · ${CATS[c.cat].icon} ${CATS[c.cat].name}</span><span>${steal?`⚔️ 搶 ${esc(teams.names[c.owner])} 的格子`:""}</span><span class="spacer"></span><button class="btn" id="bgskip">換一題</button></div>
+  <div class="bgq">${q[0]==="listen"?"聽聽看，選出正確答案":esc(q[1])}</div><div id="bgans"></div><div class="feedback" id="bgfb"></div><div class="why" id="bgwhy" hidden></div><div class="row" id="bgact"></div>`);
+ $("#bgskip").onclick=()=>open(k);
+ let api=null,ended=false;
+ const end=ok=>{if(ended)return;ended=true;api.reveal();$("#bgskip").hidden=true;const w=$("#bgwhy");if(q[3]){w.hidden=false;w.textContent=q[3]}
+  const fb=$("#bgfb");fb.className="feedback "+(ok?"ok":"no");fb.textContent=ok?`✔ 答對！${esc(teams.names[t])} ${steal?"搶下":"佔領"}第 ${k+1} 格，+${PTS} 分`:`✘ 答錯了，這格沒有佔領，換下一隊`;
+  $("#bgact").innerHTML=`<span class="spacer"></span><button class="btn primary wbig" id="bgok">${ok?"佔領！":"換下一隊"}</button>`;$("#bgok").focus();
+  $("#bgok").onclick=()=>{closeOv();ok?claim(k,t):(nextTeam(),render())}};
+ api=askQ($("#bgans"),q,{right:()=>end(true),wrong:()=>end(false),reveal:()=>end(false)})}
+function claim(k,t){S.cells[k].owner=t;award(PTS);const got=newLines(t);save();nextTeam();render();
+ if(got.length){const bonus=BONUS*got.length;teams.score[t]+=bonus;saveT();renderTeams();render();
+  got.flat().forEach(i=>{const el=document.querySelector(`.bgcell[data-k="${i}"]`);if(el)el.classList.add("win")});
+  try{[523,659,784,1047,1319].forEach((f,j)=>wtone(f,.25,j*.11))}catch(e){}
+  setTimeout(()=>{overlay(`<div class="bgbig">BINGO!</div><div class="bgq" style="text-align:center">${esc(teams.names[t])} 連成 ${got.length} 條線，+${bonus} 分！</div><div class="row" style="justify-content:center"><button class="btn" id="bgno">先不要</button><button class="btn primary wbig" id="bgwheel">🎡 轉快樂大輪盤</button></div>`);
+   $("#bgno").onclick=()=>{closeOv();checkEnd()};$("#bgwheel").onclick=()=>{closeOv();openWheel(t);watchWheel()}},700)}
+ else checkEnd()}
+function watchWheel(){const id=setInterval(()=>{if(!wheelOpen){clearInterval(id);render();checkEnd()}},400)}
+function checkEnd(){if(S.cells.every(c=>c.free||c.owner>=0))finish()}
+function finish(){S.over=true;save();render();const order=Array.from({length:teams.n},(_,i)=>i).sort((a,b)=>teams.score[b]-teams.score[a]);
+ overlay(`<div class="bgbig">🏆</div><div class="bgq" style="text-align:center">最後排名</div><ol class="bgrank">${order.map((i,r)=>`<li style="${tc(i)}"><span>${["🥇","🥈","🥉","4️⃣"][r]} ${esc(teams.names[i])}</span><span>${teams.score[i]} 分 · ${S.lines.filter(x=>x.t===i).length} 條線</span></li>`).join("")}</ol><div class="row" style="justify-content:center"><button class="btn" id="bgc">看盤面</button><button class="btn primary wbig" id="bgr">再玩一局</button></div>`);
+ $("#bgc").onclick=closeOv;$("#bgr").onclick=()=>{closeOv();teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();newBoard();render()}}
+if(!S.cells.length||S.cells.length!==S.size*S.size)newBoard();
+window.__bgRefresh=()=>{if(!$("#v-bingo").hidden&&!$("#bgov:not([hidden])"))render()};
+return {show:render};
 })();
 
 renderTeams();renderDecks();render();showView(curView);
