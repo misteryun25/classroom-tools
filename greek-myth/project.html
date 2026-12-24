@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神話分組報告工作坊 Myth Group Presentation Workshop</title>
+<meta name="claude:search" content="帶領學生用英文分組報告希臘神話故事的工作坊：四堂課流程、組員角色、隨機抽故事、十則神話故事資料包（角色、情節、單字、寓意）、可填寫的故事地圖學習單、七張投影片的簡報結構、說故事技巧與句型、排練計時器、評分規準，以及用 QR 想法牆做同儕回饋。中英雙語。">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="act.css">
+<script src="act.js"></script>
+</head>
+<body>
+<style>
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.jump a{flex:none;background:var(--sea);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:18px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps4{grid-template-columns:1fr}}
+.steps4 div{background:var(--card);border-radius:18px;padding:18px;border-top:8px solid var(--c)}
+.steps4 b{font-size:22px;display:block;margin-bottom:6px}
+.steps4 ul{margin:0;padding-left:1.1em;font-size:18px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.roles div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.roles .em{font-size:38px;line-height:1}.roles b{display:block;font-size:21px;margin:6px 0}
+.roles p{font-size:17px;margin:0}
+.drawT{display:grid;gap:8px;margin-top:14px}
+.drawT div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;background:#ffffff1f;border-radius:12px;padding:10px 16px;font-size:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-top:16px}
+.tabs button{flex:none;font-size:18px;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--terra);color:#fff;border-color:var(--terra)}
+.pack{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;background:var(--card);border-radius:22px;padding:24px;margin-top:10px;border:2px solid var(--line)}
+@media(max-width:860px){.pack{grid-template-columns:1fr}}
+.pack img{width:100%;max-height:420px;object-fit:cover;border-radius:14px}
+.pack h3{font-size:34px;margin:0}
+.beats{display:grid;gap:8px;margin:12px 0}
+.beats div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--sea);border-radius:10px;padding:10px 14px;font-size:18px}
+.beats b{color:var(--terra)}
+@media(max-width:560px){.beats div{grid-template-columns:1fr;gap:2px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--sea);border-radius:8px;padding:3px 12px;font-size:18px}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+@media(max-width:700px){.map{grid-template-columns:1fr}}
+.map .full{grid-column:1/-1}
+.map textarea{min-height:90px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.slide{background:var(--card);border-radius:14px;border:2px solid var(--line);overflow:hidden}
+.slide .sc{aspect-ratio:16/9;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-family:Cinzel,serif;font-size:22px;font-weight:800;position:relative}
+.slide .sc i{position:absolute;top:8px;left:10px;font-style:normal;font-size:15px;background:var(--terra);border-radius:6px;padding:0 8px}
+.slide .tx{padding:12px 16px;font-size:17px}
+.slide .tx b{display:block;font-size:19px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
+.tech div{background:var(--card);border-radius:16px;padding:18px 20px;border-left:8px solid var(--terra)}
+.tech b{font-size:21px;display:block}
+.tech q{display:block;font-family:Georgia,serif;font-style:italic;color:var(--lk);margin-top:8px;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:17px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+th{background:var(--deep);color:#fff}
+td:first-child{font-weight:700;background:var(--sea)}
+.check label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0}
+.check input{width:24px;height:24px;flex:none;margin-top:4px}
+.bigtimer{font-family:Cinzel,serif;font-size:80px;font-weight:800;color:var(--gold);line-height:1}
+</style>
+<nav class="top"><div class="wrap scroll">
+<b class="en">MYTHOS</b>
+<a data-home href="index.html"><span lang="zh-Hant">網站首頁</span><span lang="en">Home</span></a>
+<a data-keep href="iliad.html"><span lang="zh-Hant">伊里亞德遊戲</span><span lang="en">Iliad game</span></a>
+<a data-keep href="games.html"><span lang="zh-Hant">神話遊戲</span><span lang="en">Myth games</span></a>
+<a data-keep href="project.html" aria-current="page"><span lang="zh-Hant">分組報告</span><span lang="en">Group project</span></a>
+<a data-keep href="wall.html"><span lang="zh-Hant">想法牆</span><span lang="en">Idea wall</span></a>
+<button class="lang" id="langBtn">中文 / EN</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag"><span lang="zh-Hant">分組報告工作坊</span><span lang="en">Group presentation workshop</span></span>
+<h1><span lang="zh-Hant">說一則希臘神話給全班聽</span><span lang="en">Tell the Class a Greek Myth</span></h1>
+<p><span lang="zh-Hant">每組從網站第三部分的十則神話中抽一則，準備一場 5 分鐘的英文故事報告：讀懂故事、畫出故事地圖、做簡報、練習說故事，最後上台發表並互相回饋。</span><span lang="en">Each group draws one of the ten myths from Part 3 of the site and prepares a 5-minute story presentation in English: understand the story, map it, build slides, practise storytelling, then present and give each other feedback.</span></p>
+</div></header>
+<div class="wrap"><div class="jump">
+<a href="#plan"><span lang="zh-Hant">① 四堂課流程</span><span lang="en">① Four lessons</span></a>
+<a href="#roles"><span lang="zh-Hant">② 組員角色</span><span lang="en">② Roles</span></a>
+<a href="#draw"><span lang="zh-Hant">③ 抽故事</span><span lang="en">③ Draw a story</span></a>
+<a href="#packs"><span lang="zh-Hant">④ 故事資料包</span><span lang="en">④ Story packs</span></a>
+<a href="#map"><span lang="zh-Hant">⑤ 故事地圖</span><span lang="en">⑤ Story map</span></a>
+<a href="#slides"><span lang="zh-Hant">⑥ 簡報製作</span><span lang="en">⑥ Slides</span></a>
+<a href="#tell"><span lang="zh-Hant">⑦ 說故事技巧</span><span lang="en">⑦ Storytelling</span></a>
+<a href="#rubric"><span lang="zh-Hant">⑧ 評分與回饋</span><span lang="en">⑧ Rubric &amp; feedback</span></a>
+</div></div>
+
+<section id="plan" style="padding-top:30px"><div class="wrap">
+<h2><span lang="zh-Hant">① 四堂課流程</span><span lang="en">① The four lessons</span></h2>
+<div class="steps4">
+<div style="--c:#1f56c4"><b><span lang="zh-Hant">第 1 堂：讀懂故事</span><span lang="en">Lesson 1: Understand</span></b><ul>
+<li><span lang="zh-Hant">分組、分配角色</span><span lang="en">Form groups, choose roles</span></li>
+<li><span lang="zh-Hant">抽故事、讀資料包、看影片</span><span lang="en">Draw a story, read the pack, watch the video</span></li>
+<li><span lang="zh-Hant">完成故事地圖</span><span lang="en">Complete the story map</span></li></ul></div>
+<div style="--c:#e0612a"><b><span lang="zh-Hant">第 2 堂：寫稿與做簡報</span><span lang="en">Lesson 2: Script &amp; slides</span></b><ul>
+<li><span lang="zh-Hant">分配段落，每人至少說一段</span><span lang="en">Split the story; everyone speaks</span></li>
+<li><span lang="zh-Hant">寫講稿（用句型幫手）</span><span lang="en">Write the script with sentence frames</span></li>
+<li><span lang="zh-Hant">做 7 張投影片</span><span lang="en">Build 7 slides</span></li></ul></div>
+<div style="--c:#2e9e5b"><b><span lang="zh-Hant">第 3 堂：排練</span><span lang="en">Lesson 3: Rehearse</span></b><ul>
+<li><span lang="zh-Hant">用計時器完整排練兩次</span><span lang="en">Two full timed run-throughs</span></li>
+<li><span lang="zh-Hant">練習說故事技巧</span><span lang="en">Practise storytelling skills</span></li>
+<li><span lang="zh-Hant">和另一組互相試講、給建議</span><span lang="en">Swap with another group for feedback</span></li></ul></div>
+<div style="--c:#7a3fb0"><b><span lang="zh-Hant">第 4 堂：發表與回饋</span><span lang="en">Lesson 4: Present</span></b><ul>
+<li><span lang="zh-Hant">每組 5 分鐘＋1 分鐘問答</span><span lang="en">5 minutes + 1 minute Q&amp;A</span></li>
+<li><span lang="zh-Hant">台下用手機在想法牆回饋</span><span lang="en">Audience gives feedback on the idea wall</span></li>
+<li><span lang="zh-Hant">自我反思</span><span lang="en">Self-reflection</span></li></ul></div>
+</div>
+</div></section>
+
+<section id="roles" style="background:var(--sea)"><div class="wrap">
+<h2><span lang="zh-Hant">② 組員角色（每組 4–5 人）</span><span lang="en">② Group roles (4–5 per group)</span></h2>
+<p><span lang="zh-Hant">每個人都有一個主要任務，但<b>每個人上台都要說話</b>。人數少的組，一人可兼兩個角色。</span><span lang="en">Everyone has a main job, but <b>everyone speaks on stage</b>. In small groups, one person can take two roles.</span></p>
+<div class="roles" id="roleBox"></div>
+</div></section>
+
+<section id="draw"><div class="wrap">
+<div class="game">
+<h2 style="color:#fff"><span lang="zh-Hant">③ 抽故事</span><span lang="en">③ Draw a story</span></h2>
+<p><span lang="zh-Hant">輸入組數，按下抽籤，每組會分到不同的故事。超過 10 組時，故事會重複。</span><span lang="en">Enter the number of groups and draw. Every group gets a different story (stories repeat only after 10 groups).</span></p>
+<div class="row"><label for="nGroups" style="margin:0;color:#fff"><span lang="zh-Hant">組數</span><span lang="en">Groups</span></label><input id="nGroups" type="number" min="2" max="12" value="6" style="width:110px">
+<button class="pri" id="drawBtn">🎲 <span lang="zh-Hant">抽籤</span><span lang="en">Draw</span></button></div>
+<div class="drawT" id="drawT" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section id="packs" style="padding-top:0"><div class="wrap">
+<h2><span lang="zh-Hant">④ 故事資料包</span><span lang="en">④ Story packs</span></h2>
+<p><span lang="zh-Hant">每個資料包都有角色、四段情節、關鍵單字、寓意，以及可以問台下的問題。先讀情節，再看影片（如果有的話）。</span><span lang="en">Each pack has the characters, the plot in four parts, key words, the lesson, and a question to ask the audience. Read the plot first, then watch the video if there is one.</span></p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="pack" role="tabpanel"></div>
+</div></section>
+
+<section id="map" style="background:var(--sea)"><div class="wrap">
+<h2><span lang="zh-Hant">⑤ 故事地圖學習單</span><span lang="en">⑤ Story map worksheet</span></h2>
+<p><span lang="zh-Hant">一組用一台裝置填寫。內容會自動存在這台裝置的瀏覽器裡；完成後按「複製」，貼到 Google Classroom 或簡報的備忘稿。</span><span lang="en">One device per group. Your answers are saved in this browser automatically. When you finish, press “Copy” and paste it into Google Classroom or your slide notes.</span></p>
+<form class="map" id="mapForm" onsubmit="return false">
+<div><label for="m_group"><span lang="zh-Hant">組別與組員</span><span lang="en">Group &amp; members</span></label><input id="m_group" placeholder="Group 2: Amy, Ben, Chloe, David"></div>
+<div><label for="m_story"><span lang="zh-Hant">故事名稱</span><span lang="en">Story title</span></label><input id="m_story" placeholder="Icarus and Daedalus"></div>
+<div><label for="m_chars"><span lang="zh-Hant">角色 Characters</span><span lang="en">Characters</span></label><textarea id="m_chars" placeholder="Daedalus – a clever inventor; Icarus – his son"></textarea></div>
+<div><label for="m_setting"><span lang="zh-Hant">時間與地點 Setting</span><span lang="en">Setting</span></label><textarea id="m_setting" placeholder="Long ago, on the island of Crete"></textarea></div>
+<div class="full"><label for="m_problem"><span lang="zh-Hant">問題 Problem：主角遇到什麼困難？</span><span lang="en">Problem: what goes wrong for the hero?</span></label><textarea id="m_problem"></textarea></div>
+<div><label for="m_e1"><span lang="zh-Hant">事件 1</span><span lang="en">Event 1</span></label><textarea id="m_e1"></textarea></div>
+<div><label for="m_e2"><span lang="zh-Hant">事件 2</span><span lang="en">Event 2</span></label><textarea id="m_e2"></textarea></div>
+<div><label for="m_climax"><span lang="zh-Hant">高潮 Climax：最緊張的時刻</span><span lang="en">Climax: the most exciting moment</span></label><textarea id="m_climax"></textarea></div>
+<div><label for="m_end"><span lang="zh-Hant">結局 Ending</span><span lang="en">Ending</span></label><textarea id="m_end"></textarea></div>
+<div><label for="m_lesson"><span lang="zh-Hant">寓意 Lesson</span><span lang="en">Lesson</span></label><textarea id="m_lesson" placeholder="Don't be too proud. Listen to good advice."></textarea></div>
+<div><label for="m_hook"><span lang="zh-Hant">開場吸引句 Hook</span><span lang="en">Our hook (first sentence)</span></label><textarea id="m_hook" placeholder="Have you ever wanted to fly?"></textarea></div>
+<div class="full"><label for="m_q"><span lang="zh-Hant">要問台下的問題</span><span lang="en">Question for the audience</span></label><input id="m_q" placeholder="What would you have done if you were Icarus?"></div>
+<div class="full row"><button class="pri" id="mapCopy" type="button">📋 <span lang="zh-Hant">複製學習單</span><span lang="en">Copy worksheet</span></button><button id="mapClear" type="button"><span lang="zh-Hant">清空重填</span><span lang="en">Clear</span></button><span class="note" id="mapMsg"></span></div>
+</form>
+</div></section>
+
+<section id="slides"><div class="wrap">
+<h2><span lang="zh-Hant">⑥ 簡報製作：七張投影片</span><span lang="en">⑥ Building slides: seven slides</span></h2>
+<p><span lang="zh-Hant">投影片是「說故事的背景」，不是講稿。台下要看的是你，不是一大段文字。以下用〈伊卡洛斯的翅膀〉當範例。</span><span lang="en">Slides are the backdrop for your story, not your script. The audience should be watching you, not reading paragraphs. Example: Icarus and Daedalus.</span></p>
+<div class="slides" id="slideBox"></div>
+<div class="grid" style="margin-top:26px">
+<div class="box"><h3><span lang="zh-Hant">設計原則</span><span lang="en">Design rules</span></h3><ul style="margin:0;padding-left:1.2em">
+<li><span lang="zh-Hant">一張投影片只講一件事</span><span lang="en">One idea per slide</span></li>
+<li><span lang="zh-Hant">每張最多 6 個英文字，用關鍵字不要用句子</span><span lang="en">Six words or fewer; key words, not sentences</span></li>
+<li><span lang="zh-Hant">一張大圖勝過三張小圖</span><span lang="en">One big picture beats three small ones</span></li>
+<li><span lang="zh-Hant">字體至少 28 點，深底配淺字或淺底配深字</span><span lang="en">Text 28 pt or bigger, with strong contrast</span></li>
+<li><span lang="zh-Hant">整份簡報用同一套顏色和字型</span><span lang="en">Same colours and fonts throughout</span></li></ul></div>
+<div class="box"><h3><span lang="zh-Hant">圖片從哪裡找？</span><span lang="en">Where to find pictures</span></h3>
+<p style="margin:0"><span lang="zh-Hant">可以用本網站的雕像與名畫，或到 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> 搜尋英文關鍵字（例如 “Icarus painting”），那裡的古代藝術品大多可以自由使用。最後一張投影片要寫出圖片來源。不要直接用 Google 圖片搜尋的結果，很多有版權。</span><span lang="en">Use the statues and paintings on this site, or search <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> in English (e.g. “Icarus painting”); most ancient artworks there are free to use. List your image sources on the last slide. Avoid copying from a Google image search: many of those pictures are copyrighted.</span></p></div>
+<div class="box"><h3><span lang="zh-Hant">工具</span><span lang="en">Tools</span></h3>
+<p style="margin:0"><span lang="zh-Hant">Google 簡報（方便全組同時編輯）、Canva（範本多）或 PowerPoint 都可以。建議由「簡報設計師」建立檔案，分享給全組編輯。</span><span lang="en">Google Slides (the whole group can edit at once), Canva (many templates) or PowerPoint. The slide designer creates the file and shares it with the group.</span></p></div>
+</div>
+<div class="box check" style="margin-top:20px"><h3><span lang="zh-Hant">交出前檢查</span><span lang="en">Before you hand in</span></h3><div id="slideCheck"></div></div>
+</div></section>
+
+<section id="tell" style="background:var(--sea)"><div class="wrap">
+<h2><span lang="zh-Hant">⑦ 說故事技巧</span><span lang="en">⑦ Storytelling skills</span></h2>
+<p><span lang="zh-Hant">好的故事報告不是「背課文」，而是讓台下覺得自己也在故事裡。</span><span lang="en">A good story presentation is not reciting a text. It makes the audience feel they are inside the story.</span></p>
+<div class="tech" id="techBox"></div>
+<div class="grid" style="margin-top:24px">
+<div class="game" style="background:#2e7d5b"><h3><span lang="zh-Hant">暖身練習：一句話三種情緒</span><span lang="en">Warm-up: one line, three feelings</span></h3>
+<p><span lang="zh-Hant">按下按鈕抽一句台詞和一種情緒，請一位組員用那種情緒說出來，其他人猜是哪種情緒。</span><span lang="en">Draw a line and a feeling. One person says the line with that feeling; the others guess the feeling.</span></p>
+<p id="emoLine" style="font-size:26px;font-weight:900;color:#fff;margin:10px 0"></p>
+<button class="pri" id="emoBtn">🎭 <span lang="zh-Hant">抽一句</span><span lang="en">Draw a line</span></button></div>
+<div class="game" style="background:#7a3fb0"><h3><span lang="zh-Hant">排練計時器</span><span lang="en">Rehearsal timer</span></h3>
+<div class="bigtimer" id="rt" role="timer">5:00</div>
+<div class="row" style="margin-top:12px"><button class="pri" id="rtStart">▶ <span lang="zh-Hant">開始</span><span lang="en">Start</span></button><button id="rtStop">⏸</button><button id="rtReset">↺</button></div>
+<p class="note" style="color:#e9dcff;margin-top:10px"><span lang="zh-Hant">剩 1 分鐘時數字會變紅，提醒進入結局。</span><span lang="en">The numbers turn red at 1 minute left: time to move to your ending.</span></p></div>
+</div>
+<div class="box" style="margin-top:24px"><h3><span lang="zh-Hant">句型幫手 Sentence frames</span><span lang="en">Sentence frames</span></h3>
+<div class="grid" style="gap:14px" id="frames"></div></div>
+</div></section>
+
+<section id="rubric"><div class="wrap">
+<h2><span lang="zh-Hant">⑧ 評分規準與同儕回饋</span><span lang="en">⑧ Rubric &amp; peer feedback</span></h2>
+<div class="scroll" style="margin-top:16px"><table id="rubricT"></table></div>
+<p class="note" style="margin-top:8px"><span lang="zh-Hant">總分 20 分。老師可依班級程度調整比重。</span><span lang="en">Total 20 points. Teachers can adjust the weighting for their class.</span></p>
+<div class="game" style="margin-top:26px">
+<h3><span lang="zh-Hant">用手機給回饋：兩個優點＋一個建議</span><span lang="en">Phone feedback: two stars and a wish</span></h3>
+<p><span lang="zh-Hant">每組報告結束後，選擇組別並開啟想法牆。台下掃 QR code 留言：「⭐ 我喜歡……⭐ 我喜歡……🙏 下次可以……」</span><span lang="en">After each presentation, choose the group and open the idea wall. The audience scans the QR code and writes: “⭐ I liked… ⭐ I liked… 🙏 Next time you could…”</span></p>
+<div class="row"><select id="fbGroup" style="width:auto"></select><a class="btn pri" id="fbLink" target="_blank" rel="noopener">📱 <span lang="zh-Hant">開啟回饋想法牆</span><span lang="en">Open the feedback wall</span></a></div>
+</div>
+<div class="grid" style="margin-top:24px">
+<div class="box"><h3><span lang="zh-Hant">自我反思（報告後）</span><span lang="en">Self-reflection (after presenting)</span></h3><ol style="margin:0;padding-left:1.3em">
+<li><span lang="zh-Hant">我在報告中做得最好的一件事是……</span><span lang="en">The best thing I did in our presentation was…</span></li>
+<li><span lang="zh-Hant">我負責的工作是……我怎麼幫助組員？</span><span lang="en">My job was… How did I help my group?</span></li>
+<li><span lang="zh-Hant">下次我想改進的是……</span><span lang="en">Next time I want to improve…</span></li>
+<li><span lang="zh-Hant">這則神話和我的生活有什麼關係？</span><span lang="en">How does this myth connect to my life?</span></li></ol></div>
+<div class="box"><h3><span lang="zh-Hant">給老師的帶領提示</span><span lang="en">Notes for the teacher</span></h3><ul style="margin:0;padding-left:1.2em">
+<li><span lang="zh-Hant">第 1 堂先用「神話遊戲」頁的故事骰子暖身，讓學生習慣用英文說故事。</span><span lang="en">Start Lesson 1 with Story Dice on the Myth games page so students get used to telling stories in English.</span></li>
+<li><span lang="zh-Hant">巡堂時檢查故事地圖的「問題」與「高潮」，這兩格寫清楚，故事就不會散。</span><span lang="en">When circulating, check the Problem and Climax boxes. If these are clear, the story holds together.</span></li>
+<li><span lang="zh-Hant">程度較弱的組可以中英並用：英文說故事、中文補充寓意。</span><span lang="en">Groups that need support may tell the story in English and explain the lesson in Chinese.</span></li>
+<li><span lang="zh-Hant">報告順序依故事時間排列（先普羅米修斯、潘朵拉，最後奧菲斯、邁達斯），全班會聽到一條完整的神話線。</span><span lang="en">Order the presentations by mythic time (Prometheus and Pandora first) so the class hears a connected mythology.</span></li></ul></div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span lang="zh-Hant">希臘羅馬神話樂園・分組報告工作坊。圖片來源見網站首頁。</span><span lang="en">Greek &amp; Roman Mythology · Group presentation workshop. Image credits on the home page.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=a=>L(a[0],a[1]);
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+
+/* roles */
+const roles=[
+['🧭',['組長兼計時員','Leader & timekeeper'],['分配工作、掌握進度，排練時計時。','Shares out the work, keeps the group on track, times rehearsals.']],
+['🔎',['研究員','Researcher'],['讀資料包、看影片，確認故事細節正確，查單字。','Reads the pack, watches the video, checks the facts and new words.']],
+['✍️',['編劇','Script writer'],['把故事地圖寫成講稿，分配每個人要說的段落。','Turns the story map into a script and decides who says which part.']],
+['🎨',['簡報設計師','Slide designer'],['建立簡報檔，找圖片、寫來源，統一版面。','Creates the slide file, finds pictures, lists sources, keeps the design consistent.']],
+['🎭',['主說書人','Lead storyteller'],['負責開場和結尾，帶領全組練習聲音與動作。','Opens and closes the story, leads voice and gesture practice.']]
+];
+$('roleBox').innerHTML=roles.map(r=>`<div><span class="em" aria-hidden="true">${r[0]}</span><b>${T(r[1])}</b><p>${T(r[2])}</p></div>`).join('');
+
+/* story packs */
+const P=[
+{t:['普羅米修斯盜火','Prometheus Steals Fire'],img:'zeus',vid:'U_u91SjrEOE',
+ ch:['普羅米修斯（泰坦，人類的朋友）、宙斯（眾神之王）','Prometheus (a Titan, friend of humans), Zeus (king of the gods)'],
+ b:[['普羅米修斯用泥土造出人類，雅典娜給了他們生命。','Prometheus makes humans out of clay, and Athena gives them life.'],['人類又冷又餓，宙斯卻不准他們用火。','Humans are cold and hungry, but Zeus will not let them have fire.'],['普羅米修斯把火藏在一根茴香莖裡，從奧林帕斯偷下來送給人類。','Prometheus hides fire in a fennel stalk, steals it from Olympus and gives it to humans.'],['宙斯把他鎖在山上，每天派老鷹啄他的肝，直到海克力士救了他。','Zeus chains him to a mountain where an eagle eats his liver every day, until Heracles frees him.']],
+ v:['Titan','clay','steal','chain','punish','sacrifice'],m:['為了幫助別人，有時要付出代價。','Helping others can come at a cost.'],q:['你願意為了幫助別人而受罰嗎？','Would you take a punishment to help others?']},
+{t:['潘朵拉的盒子','Pandora\'s Box'],img:'hephaestus',vid:'pMdJxVjZMRI',
+ ch:['潘朵拉（第一位女子）、厄庇墨透斯（普羅米修斯的弟弟）、眾神','Pandora (the first woman), Epimetheus (Prometheus\'s brother), the gods'],
+ b:[['為了懲罰人類，眾神創造潘朵拉，每位神送她一份禮物。','To punish humans, the gods create Pandora, and each god gives her a gift.'],['她得到一個罐子，眾神告訴她：「絕對不能打開。」','She is given a jar and told: "Never open it."'],['好奇心戰勝了她，她打開罐子，疾病、痛苦、悲傷全部飛了出來。','Curiosity wins. She opens the jar, and sickness, pain and sorrow fly out.'],['她趕緊蓋上，只剩「希望」留在罐子裡。','She shuts it quickly. Only Hope is left inside.']],
+ v:['curious','jar','forbid','release','sorrow','hope'],m:['即使世界有苦難，希望永遠都在。','Even in hard times, there is always hope.'],q:['如果你是潘朵拉，你會打開嗎？','Would you have opened the jar?']},
+{t:['波瑟芬妮與四季','Persephone and the Seasons'],img:'demeter',
+ ch:['波瑟芬妮、狄蜜特（農業女神，她的母親）、黑帝斯（冥王）','Persephone, Demeter (goddess of farming, her mother), Hades (god of the Underworld)'],
+ b:[['波瑟芬妮在草原上採花時，大地突然裂開，黑帝斯把她帶到冥界。','While Persephone picks flowers, the ground opens and Hades takes her to the Underworld.'],['狄蜜特傷心地到處尋找女兒，植物全部枯死，人們開始挨餓。','Demeter searches everywhere. In her sorrow, plants die and people go hungry.'],['宙斯命令黑帝斯放人，但波瑟芬妮已經吃了冥界的石榴籽。','Zeus orders Hades to let her go, but Persephone has already eaten pomegranate seeds.'],['她每年要在冥界住幾個月，那就是冬天；回到母親身邊時，春天就來了。','She must spend part of every year below. That is winter; when she returns, spring comes.']],
+ v:['Underworld','search','harvest','pomegranate','season','return'],m:['古希臘人用這個故事解釋四季。','The Greeks used this story to explain the seasons.'],q:['你的文化用什麼故事解釋自然現象？','What stories does your culture use to explain nature?']},
+{t:['柏修斯與梅杜莎','Perseus and Medusa'],img:'athena',
+ ch:['柏修斯（宙斯之子）、梅杜莎（蛇髮女妖）、雅典娜、荷米斯','Perseus (son of Zeus), Medusa (a Gorgon with snake hair), Athena, Hermes'],
+ b:[['一位國王想除掉柏修斯，命令他去取回梅杜莎的頭。','A king who wants to get rid of Perseus orders him to bring back Medusa\'s head.'],['任何人看梅杜莎一眼就會變成石頭。眾神借他飛鞋、隱形頭盔和發亮的盾牌。','Anyone who looks at Medusa turns to stone. The gods lend him winged sandals, a helmet of invisibility and a shining shield.'],['他用盾牌當鏡子，只看倒影，趁梅杜莎睡著時砍下她的頭。','Using the shield as a mirror, he looks only at her reflection and cuts off her head while she sleeps.'],['回程時他救了公主安德洛美達，並用梅杜莎的頭把壞國王變成石頭。','On the way home he saves Princess Andromeda and turns the wicked king to stone.']],
+ v:['Gorgon','reflection','invisible','stone','rescue','clever'],m:['聰明的方法比蠻力更有用。','A clever plan beats strength.'],q:['你遇過需要「換個方法」才能解決的問題嗎？','Have you solved a problem by trying a different way?']},
+{t:['忒修斯與米諾陶','Theseus and the Minotaur'],img:'troy-walls',vid:'2aoIs-5zqoI',
+ ch:['忒修斯（雅典王子）、阿里阿德涅（克里特公主）、米諾陶（牛頭人）','Theseus (prince of Athens), Ariadne (princess of Crete), the Minotaur (half man, half bull)'],
+ b:[['雅典每年必須送十四個年輕人到克里特島的迷宮餵米諾陶。','Every year Athens must send fourteen young people into the labyrinth on Crete to feed the Minotaur.'],['忒修斯自願前往，公主阿里阿德涅愛上他，給他一團紅線。','Theseus volunteers. Princess Ariadne falls in love with him and gives him a ball of thread.'],['他邊走邊放線，在迷宮深處打敗了米諾陶，再沿著線走出來。','He unwinds the thread as he goes, defeats the Minotaur deep in the maze, and follows the thread back out.'],['回程他忘了把黑帆換成白帆，父親愛琴斯以為他死了，傷心跳海，那片海就叫愛琴海。','He forgets to change the black sail to white. His father Aegeus thinks he is dead and jumps into the sea, now called the Aegean.']],
+ v:['labyrinth','volunteer','thread','defeat','sail','forget'],m:['勇氣需要別人的幫助，也不要忘記承諾。','Courage needs help from others, and promises matter.'],q:['誰才是故事真正的英雄：忒修斯還是阿里阿德涅？','Who is the real hero: Theseus or Ariadne?']},
+{t:['伊卡洛斯的翅膀','Icarus and Daedalus'],img:'il-anger',vid:'3s2QPQnuaGk',
+ ch:['代達羅斯（發明家）、伊卡洛斯（他的兒子）、米諾斯國王','Daedalus (an inventor), Icarus (his son), King Minos'],
+ b:[['代達羅斯為米諾斯國王蓋了迷宮，國王怕秘密外洩，把父子關在高塔。','Daedalus builds the labyrinth for King Minos. To keep it secret, the king locks father and son in a tower.'],['代達羅斯用羽毛和蠟做出兩對翅膀。他警告兒子：「不要飛太低，也不要飛太高。」','Daedalus makes two pairs of wings from feathers and wax. He warns his son: "Don\'t fly too low or too high."'],['伊卡洛斯太興奮了，越飛越高，太陽融化了蠟。','Icarus is so excited that he flies higher and higher, and the sun melts the wax.'],['羽毛散落，他掉進大海，那片海後來叫伊卡利亞海。','His feathers fall away and he drops into the sea, later named the Icarian Sea.']],
+ v:['inventor','wax','feather','warn','melt','proud'],m:['不要驕傲自大，要聽取好的建議。','Don\'t be too proud; listen to good advice.'],q:['你曾經因為太興奮而忘記別人的提醒嗎？','Have you ever been too excited to listen to advice?']},
+{t:['海克力士十二試煉','The Labors of Heracles'],img:'ares',
+ ch:['海克力士（羅馬名 Hercules，宙斯之子）、希拉、歐律斯透斯國王','Heracles (Roman: Hercules, son of Zeus), Hera, King Eurystheus'],
+ b:[['希拉討厭海克力士，讓他在瘋狂中犯下大錯。','Hera hates Heracles and drives him mad, so he does something terrible.'],['為了贖罪，他必須替國王完成十二項不可能的任務。','To make up for it, he must complete twelve impossible tasks for a king.'],['他打倒刀槍不入的獅子、斬殺會長出新頭的九頭蛇，還引河水沖洗三十年沒清的牛棚。','He defeats a lion no weapon can hurt, kills a snake that grows new heads, and turns rivers to clean a stable not cleaned for 30 years.'],['他完成所有試煉，死後被接上奧林帕斯山成為神。','He finishes every labor, and after his death he joins the gods on Olympus.']],
+ v:['labor','strength','impossible','monster','make up for','hero'],m:['犯錯後，用努力彌補。','When you make a mistake, work hard to make it right.'],q:['十二項任務中，你最想挑戰哪一項？為什麼？','Which labor would you choose to try? Why?']},
+{t:['奧菲斯與尤麗狄絲','Orpheus and Eurydice'],img:'apollo',
+ ch:['奧菲斯（音樂家，阿波羅的學生）、尤麗狄絲（他的妻子）、黑帝斯','Orpheus (a musician, Apollo\'s student), Eurydice (his wife), Hades'],
+ b:[['婚禮後不久，尤麗狄絲被毒蛇咬死。','Soon after their wedding, Eurydice dies from a snake bite.'],['奧菲斯帶著七弦琴走進冥界，他的音樂讓冥王也流下眼淚。','Orpheus goes down to the Underworld with his lyre. His music makes even Hades cry.'],['冥王答應讓她回去，條件是：回到人間前不能回頭看。','Hades lets her go on one condition: Orpheus must not look back until they reach the world above.'],['就在出口前，他忍不住回頭，尤麗狄絲永遠消失了。','Just before the exit, he looks back, and Eurydice is gone forever.']],
+ v:['lyre','condition','look back','trust','lose','forever'],m:['信任與耐心，有時比愛更難。','Trust and patience can be harder than love.'],q:['奧菲斯為什麼會回頭？換作是你呢？','Why did Orpheus look back? Would you?']},
+{t:['點石成金的邁達斯','King Midas and the Golden Touch'],img:'dionysus',
+ ch:['邁達斯國王、他的女兒、戴歐尼修斯（酒神）','King Midas, his daughter, Dionysus (god of wine)'],
+ b:[['邁達斯幫了戴歐尼修斯一個忙，酒神答應實現他一個願望。','Midas helps Dionysus, and the god offers him one wish.'],['邁達斯說：「讓我碰到的東西都變成黃金！」','Midas says: "Let everything I touch turn to gold!"'],['食物和水都變成黃金，他擁抱女兒，女兒也變成金像。','His food and drink turn to gold. He hugs his daughter, and she becomes a gold statue.'],['他哭著求戴歐尼修斯收回願望，在河裡洗手後，一切恢復原狀。','Crying, he begs Dionysus to take the wish back. He washes in a river and everything returns to normal.']],
+ v:['wish','touch','greedy','gold','beg','regret'],m:['貪心會讓我們失去真正重要的東西。','Greed can cost us what really matters.'],q:['如果只能許一個願望，你會許什麼？','If you had one wish, what would it be?']},
+{t:['織女阿拉克涅','Arachne the Weaver'],img:'athena',
+ ch:['阿拉克涅（技術高超的織女）、雅典娜（智慧與工藝女神）','Arachne (a skilled weaver), Athena (goddess of wisdom and crafts)'],
+ b:[['阿拉克涅誇口自己織布比雅典娜還厲害。','Arachne boasts that she weaves better than Athena.'],['雅典娜變成老婦人勸她謙虛，她不聽，兩人展開比賽。','Athena, disguised as an old woman, tells her to be humble. Arachne refuses, and they hold a contest.'],['阿拉克涅的布織得完美，卻畫滿嘲笑眾神的圖案。','Arachne\'s cloth is perfect, but it shows pictures that mock the gods.'],['雅典娜大怒，把她變成蜘蛛，讓她永遠織網。','Furious, Athena turns her into a spider who will weave forever.']],
+ v:['weave','boast','humble','contest','mock','spider'],m:['再有才華也要謙虛。英文 arachnid（蛛形動物）就來自她的名字。','Talent needs humility. The word "arachnid" comes from her name.'],q:['雅典娜的懲罰公平嗎？','Was Athena\'s punishment fair?']}
+];
+let st={tab:0,draw:[],map:{},emo:null};
+try{Object.assign(st.map,JSON.parse(localStorage.getItem('myth-storymap')||'{}'))}catch(e){}
+try{st.draw=JSON.parse(localStorage.getItem('myth-draw')||'[]')}catch(e){}
+const hot=window.claude?.hot;hot?.snapshot(()=>st);
+const labels=[['開始','Beginning'],['問題','Problem'],['高潮','Climax'],['結局','Ending']];
+function tabs(){
+  $('tabs').innerHTML=P.map((p,i)=>`<button role="tab" aria-selected="${i===st.tab}" data-i="${i}">${T(p.t)}</button>`).join('');
+  const p=P[st.tab];
+  $('pack').innerHTML=`<div class="pack"><div><img src="img/${p.img}.jpg" alt="">${p.vid?`<a class="btn pri" style="margin-top:14px" href="${yt(p.vid)}" target="_blank" rel="noopener">▶ ${L('看英文影片（TED-Ed）','Watch the video (TED-Ed)')}</a>`:`<p class="note" style="margin-top:12px">${L('這則故事沒有指定影片，可以到 YouTube 搜尋英文片名＋ myth。','No set video: search YouTube for the English title + “myth”.')}</p>`}</div>
+  <div><h3>${T(p.t)}</h3><p style="margin:6px 0 10px"><b>${L('角色：','Characters: ')}</b>${T(p.ch)}</p>
+  <div class="beats">${p.b.map((b,i)=>`<div><b>${T(labels[i])}</b><span>${T(b)}</span></div>`).join('')}</div>
+  <p style="margin:10px 0 6px"><b>${L('關鍵單字：','Key words:')}</b></p><div class="chips">${p.v.map(w=>`<span class="cz">${w}</span>`).join('')}</div>
+  <p style="margin:14px 0 4px"><b>${L('寓意：','Lesson: ')}</b>${T(p.m)}</p>
+  <p style="margin:0"><b>${L('問台下：','Ask the audience: ')}</b>${T(p.q)}</p>
+  <button style="margin-top:14px" id="useMap">${L('用這則故事填學習單 ➜','Use this story on the worksheet ➜')}</button></div></div>`;
+  $('useMap').onclick=()=>{$('m_story').value=p.t[1];saveMap();location.hash='map'};
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){st.tab=+b.dataset.i;tabs()}});
+
+/* draw */
+function drawShow(){
+  $('drawT').innerHTML=st.draw.map((k,i)=>`<div><b>${L('第 '+(i+1)+' 組','Group '+(i+1))}</b><span>${T(P[k].t)}</span></div>`).join('');
+  $('fbGroup').innerHTML=Array.from({length:Math.max(st.draw.length,6)},(_,i)=>`<option value="${i+1}">${getLang()==='en'?'Group '+(i+1):'第 '+(i+1)+' 組'}${st.draw[i]!=null?' · '+esc(P[st.draw[i]].t[getLang()==='en'?1:0]):''}</option>`).join('');
+  fbLink();
+}
+$('drawBtn').onclick=()=>{
+  const n=Math.min(12,Math.max(2,+$('nGroups').value||6));let pool=[];
+  while(pool.length<n){const s=P.map((_,i)=>i);for(let i=s.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[s[i],s[j]]=[s[j],s[i]]}pool=pool.concat(s)}
+  st.draw=pool.slice(0,n);try{localStorage.setItem('myth-draw',JSON.stringify(st.draw))}catch(e){}drawShow();
+};
+
+/* story map */
+const mapIds=['m_group','m_story','m_chars','m_setting','m_problem','m_e1','m_e2','m_climax','m_end','m_lesson','m_hook','m_q'];
+function saveMap(){mapIds.forEach(id=>st.map[id]=$(id).value);try{localStorage.setItem('myth-storymap',JSON.stringify(st.map))}catch(e){}$('mapMsg').textContent=(getLang()==='en'?'Saved ':'已儲存 ')+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+$('mapForm').addEventListener('input',saveMap);
+$('mapCopy').onclick=async()=>{
+  const names=['Group','Story','Characters','Setting','Problem','Event 1','Event 2','Climax','Ending','Lesson','Hook','Question for the audience'];
+  const txt=mapIds.map((id,i)=>`${names[i]}: ${$(id).value}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('mapMsg').textContent=getLang()==='en'?'✔ Copied':'✔ 已複製'}catch(e){$('mapMsg').textContent=getLang()==='en'?'Copy not allowed here; select the text and copy it yourself.':'這裡無法自動複製，請手動選取文字複製。'}
+};
+$('mapClear').onclick=()=>{mapIds.forEach(id=>$(id).value='');saveMap()};
+
+/* slides */
+const SL=[
+['1','ICARUS',['標題頁','Title'],['故事名稱、一張吸睛大圖、組員名字。','Story title, one striking picture, group members.']],
+['2','HAVE YOU EVER WANTED TO FLY?',['開場 Hook','Hook'],['一個問題、一句名言或一個聲音，抓住台下注意力。','A question, a quote or a sound to grab attention.']],
+['3','CRETE · DAEDALUS · ICARUS',['角色與地點','Characters & setting'],['人物圖片加名字和一個形容詞。','Pictures of the characters with a name and one adjective each.']],
+['4','LOCKED IN A TOWER',['問題','Problem'],['主角遇到什麼困難？一張圖＋三個字。','What goes wrong? One picture + three words.']],
+['5','HIGHER… HIGHER…',['高潮','Climax'],['最緊張的時刻，用聲音和動作演出來。','The most exciting moment. Act it out with voice and movement.']],
+['6','THE SUN MELTS THE WAX',['結局與寓意','Ending & lesson'],['發生了什麼？故事想告訴我們什麼？','What happened? What does the story teach us?']],
+['7','WHAT WOULD YOU DO?',['問台下＋圖片來源','Question + sources'],['拋出問題，最後列出圖片來源，說 Thank you。','Ask your question, list image sources, say thank you.']]
+];
+$('slideBox').innerHTML=SL.map(s=>`<div class="slide"><div class="sc"><i>${s[0]}</i>${s[1]}</div><div class="tx"><b>${T(s[2])}</b>${T(s[3])}</div></div>`).join('');
+const checks=[['剛好 7 張左右，每張不超過 6 個英文字','About 7 slides, 6 words or fewer on each'],['每張都有一張清楚的大圖','Every slide has one clear, large picture'],['字體夠大，坐在最後一排也看得清楚','Text is readable from the back row'],['最後一張列出圖片來源','Image sources on the last slide'],['每位組員都知道自己說哪幾張','Everyone knows which slides they will speak on']];
+$('slideCheck').innerHTML=checks.map((c,i)=>`<label><input type="checkbox" id="ck${i}"> ${T(c)}</label>`).join('');
+
+/* storytelling */
+const TE=[
+[['用 Hook 開場','Open with a hook'],['不要從「我們這組要報告……」開始，直接把觀眾拉進故事。','Skip “Our group will present…”. Pull the audience straight into the story.'],'"Imagine you are locked in a tower, high above the sea…"'],
+[['幫角色配聲音','Give characters voices'],['國王用低沉的聲音、小孩用興奮的聲音，加一兩句對話。','A deep voice for the king, an excited one for a child. Add a line or two of dialogue.'],'"Father, look! I can touch the sky!"'],
+[['停頓與速度','Pause and pace'],['緊張時說慢一點，重要的字前面停一秒。','Slow down at tense moments. Pause for a second before an important word.'],'"And then… the wax… began… to melt."'],
+[['用身體說故事','Use your body'],['手勢、表情、走位。說「飛」的時候張開雙臂，看著台下不同的人。','Gestures, faces, movement. Spread your arms for “fly”. Look at different people in the audience.'],'(spread your arms) "He flew higher and higher!"'],
+[['用轉折詞串起故事','Use signpost words'],['讓台下知道故事走到哪裡了。','Tell the audience where you are in the story.'],'"Long ago… One day… Suddenly… In the end…"'],
+[['和台下連結','Connect with the audience'],['結尾說出寓意，問一個讓大家思考的問題。','End with the lesson and a question that makes people think.'],'"So, what would YOU do if you could fly?"']
+];
+$('techBox').innerHTML=TE.map(t=>`<div><b>${T(t[0])}</b>${T(t[1])}<q>${esc(t[2])}</q></div>`).join('');
+const FR=[[['開場','Opening'],'Long ago, in … there lived … / Have you ever …? / Imagine …'],[['推進情節','Moving on'],'One day … / Soon … / Suddenly … / But there was a problem: …'],[['描述感受','Feelings'],'He felt so … that … / She was too … to … / Everyone was shocked.'],[['結尾','Ending'],'In the end … / From that day on … / The lesson of this myth is …'],[['問台下','Asking the audience'],'What would you do if …? / Do you agree that …? / Which god would you …?'],[['轉換講者','Handing over'],'Now, [name] will tell you what happened next.']];
+$('frames').innerHTML=FR.map(f=>`<div><b>${T(f[0])}</b><p class="cz" style="margin:4px 0 0;font-family:inherit">${esc(f[1])}</p></div>`).join('');
+const lines=['"Don\'t open the jar!"','"I can fly!"','"Give me back my daughter!"','"Who are you?"','"Everything I touch turns to gold."','"Don\'t look back."','"I am better than a goddess."'];
+const emos=[['害怕','scared'],['開心','happy'],['生氣','angry'],['悲傷','sad'],['驕傲','proud'],['驚訝','surprised']];
+$('emoBtn').onclick=()=>{st.emo=[Math.random()*lines.length|0,Math.random()*emos.length|0];emoShow()};
+function emoShow(){if(!st.emo)return;$('emoLine').innerHTML=`${esc(lines[st.emo[0]])} → ${T(emos[st.emo[1]])}`}
+let rl=300,rtk=null;
+const rtShow=()=>{$('rt').textContent=`${Math.floor(rl/60)}:${String(rl%60).padStart(2,'0')}`;$('rt').style.color=rl<=60?'#ff8a65':''};
+$('rtStart').onclick=()=>{clearInterval(rtk);rtk=setInterval(()=>{if(rl>0){rl--;rtShow()}else clearInterval(rtk)},1000)};
+$('rtStop').onclick=()=>clearInterval(rtk);$('rtReset').onclick=()=>{clearInterval(rtk);rl=300;rtShow()};
+
+/* rubric */
+const RB=[[['內容','Content'],['故事完整、正確，四段情節清楚，說出寓意','Complete and accurate; all four parts clear; lesson explained'],['故事大致完整，少數細節遺漏','Mostly complete; a few details missing'],['情節片段，寓意不清楚','Parts of the plot missing; lesson unclear'],['無法看出故事內容','Story hard to follow']],
+[['語言','Language'],['用自己的話說，正確使用關鍵單字與轉折詞','Own words; key words and signposts used correctly'],['大致正確，偶爾看稿','Mostly accurate; sometimes reads notes'],['錯誤影響理解，大多看稿念','Errors affect meaning; mostly reading'],['大部分用中文或無法完成','Mostly Chinese or unfinished']],
+[['說故事表現','Storytelling'],['聲音有變化，有對話、手勢與眼神交流','Varied voice, dialogue, gestures, eye contact'],['聲音清楚，有一些表情和動作','Clear voice, some expression'],['聲音小或平淡','Quiet or flat delivery'],['難以聽清楚','Hard to hear']],
+[['簡報','Slides'],['圖大字少，設計一致，列出來源','Big pictures, few words, consistent, sources listed'],['大致清楚，部分字太多','Mostly clear; some slides too wordy'],['字太多或圖片不清楚','Too much text or unclear images'],['沒有簡報或無法閱讀','No slides or unreadable']],
+[['團隊合作','Teamwork'],['每人都說話，銜接流暢，準時','Everyone speaks, smooth hand-overs, on time'],['每人都說話，銜接稍卡','Everyone speaks; some hesitation'],['只有部分組員參與','Only some members take part'],['由一人完成','One person does it all']]];
+function rubric(){$('rubricT').innerHTML=`<thead><tr><th>${L('項目','Criteria')}</th><th>4 ${L('優秀','Excellent')}</th><th>3 ${L('良好','Good')}</th><th>2 ${L('發展中','Developing')}</th><th>1 ${L('起步','Beginning')}</th></tr></thead><tbody>${RB.map(r=>`<tr>${r.map(c=>`<td>${T(c)}</td>`).join('')}</tr>`).join('')}</tbody>`}
+function fbLink(){
+  const g=$('fbGroup').value||'1',en=getLang()==='en';
+  const q=en?`Feedback for Group ${g}: two stars ⭐⭐ and a wish 🙏`:`給第 ${g} 組的回饋：兩個優點 ⭐⭐ 和一個建議 🙏`;
+  $('fbLink').href='wall.html?room=G'+g+Array.from({length:3},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('')+'&host=1&lang='+getLang()+'&q='+encodeURIComponent(q);
+}
+$('fbGroup').addEventListener('change',fbLink);
+document.addEventListener('langchange',()=>{drawShow()});
+function boot(d){
+  if(d){Object.assign(st,d)}
+  mapIds.forEach(id=>{if(st.map[id]!=null)$(id).value=st.map[id]});
+  tabs();drawShow();rubric();emoShow();
+}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

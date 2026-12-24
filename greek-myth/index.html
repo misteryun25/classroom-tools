@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>希臘羅馬神話樂園</title>
-<meta name="claude:search" content="中英雙語的希臘羅馬神話教學網站，含神話起源、奧林帕斯十二主神詳細檔案（附古典雕像與名畫照片）、神話故事、伊里亞德與奧德賽、特洛伊考古發掘（施里曼、普里阿摩斯寶藏、九層古城），以及高中英文第三冊 Unit 10 特洛伊戰爭課程專區（單字、句型、帕里斯的抉擇）。附創世排序、眾神翻牌、米諾陶迷宮、奧德賽航海與單字挑戰等互動遊戲和 TED-Ed 影片連結。愛琴海藍白配色、大字體。">
+<meta name="claude:search" content="中英雙語的希臘羅馬神話教學網站，含神話起源、奧林帕斯十二主神詳細檔案（附古典雕像與名畫照片）、神話故事、伊里亞德與奧德賽、特洛伊考古發掘（施里曼、普里阿摩斯寶藏、九層古城），以及高中英文第三冊 Unit 10 與課堂活動頁（伊里亞德冒險、神話遊戲、分組報告、QR 想法牆） 特洛伊戰爭課程專區（單字、句型、帕里斯的抉擇）。附創世排序、眾神翻牌、米諾陶迷宮、奧德賽航海與單字挑戰等互動遊戲和 TED-Ed 影片連結。愛琴海藍白配色、大字體。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -21,6 +21,11 @@ button{font:inherit;font-size:20px;min-height:48px;border-radius:12px;border:2px
 button:hover{background:var(--sea)}button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .scroll{overflow-x:auto}html{scroll-padding-top:84px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.acts a{display:grid;gap:8px;align-content:start;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink)}
+.acts a:hover{border-color:var(--c)}
+.acts b{font-size:23px}.acts span{font-size:18px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -28,14 +33,14 @@ button:hover{background:var(--sea)}button:focus-visible,a:focus-visible{outline:
 <style>
 nav.top{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
 nav.top .wrap{display:flex;gap:4px;align-items:center;padding-block:10px}
-nav.top b{font-size:22px;margin-right:10px;white-space:nowrap}
+nav.top b{font-size:22px;margin-right:10px;white-space:nowrap;flex:none}
 nav.top a{color:#fff;text-decoration:none;font-size:19px;font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:10px;flex:none}
 nav.top a:hover{background:#ffffff26}
 nav.top a.u10{background:var(--terra)}
 </style>
 <nav class="top"><div class="wrap scroll">
 <b class="en">MYTHOS</b>
-<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a href="#troy">特洛伊考古</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#videos">影片</a>
+<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a href="#troy">特洛伊考古</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#activities">課堂活動</a><a href="#videos">影片</a><a href="en.html" style="background:#fff;color:#0e3a91">English</a>
 </div></nav>
 
 <style>
@@ -57,7 +62,7 @@ nav.top a.u10{background:var(--terra)}
 <h1>希臘羅馬<br>神話樂園</h1>
 <span class="en">Greek &amp; Roman Mythology</span>
 <p>從混沌誕生世界，到奧林帕斯山上的十二主神，再到特洛伊戰爭與奧德修斯的十年返鄉路。讀故事、看名畫與雕像、玩遊戲，最後連結課本第三冊 Unit 10。</p>
-<div class="chips"><a class="hot" href="#unit10">Unit 10 課程專區</a><a href="#gods">十二主神檔案</a><a href="#g-memory">眾神翻牌</a><a href="#troy">特洛伊考古</a><a href="#g-maze">米諾陶迷宮</a><a href="#g-ody">奧德賽航海</a></div>
+<div class="chips"><a class="hot" href="#unit10">Unit 10 課程專區</a><a href="iliad.html?lang=zh">伊里亞德冒險</a><a href="#gods">十二主神檔案</a><a href="#g-memory">眾神翻牌</a><a href="#troy">特洛伊考古</a><a href="#g-maze">米諾陶迷宮</a><a href="#g-ody">奧德賽航海</a></div>
 </div>
 <figure><img src="img/olympus.jpg" alt="希臘奧林帕斯山，山頂覆蓋白雪" width="960" height="720"><figcaption>奧林帕斯山 Mount Olympus，希臘最高峰（2,918 公尺）</figcaption></figure>
 </div></header>
@@ -179,7 +184,7 @@ nav.top a.u10{background:var(--terra)}
 <section id="tales"><div class="wrap">
 <span class="unit">第三部分</span>
 <h2>希臘神明的傳說故事</h2>
-<p>神話裡的神明和英雄會犯錯、會嫉妒、也會勇敢。每個故事都藏著一個古希臘人想告訴我們的道理。</p>
+<p>神話裡的神明和英雄會犯錯、會嫉妒、也會勇敢。每個故事都藏著一個古希臘人想告訴我們的道理。這十則故事也是<a href="project.html?lang=zh">分組報告工作坊</a>的報告題目。</p>
 <div class="tales" id="taleGrid"></div>
 
 <style>
@@ -223,7 +228,7 @@ nav.top a.u10{background:var(--terra)}
 <section id="epics"><div class="wrap">
 <span class="unit">第四部分</span>
 <h2>伊里亞德與奧德賽</h2>
-<p>荷馬的兩部史詩是西方文學的起點。《伊里亞德》（<span class="en">The Iliad</span>）寫特洛伊戰爭最後一年裡英雄的憤怒與榮耀；《奧德賽》（<span class="en">The Odyssey</span>）寫奧德修斯戰後花了十年才回到家鄉。</p>
+<p>荷馬的兩部史詩是西方文學的起點。《伊里亞德》（<span class="en">The Iliad</span>）寫特洛伊戰爭最後一年裡英雄的憤怒與榮耀；《奧德賽》（<span class="en">The Odyssey</span>）寫奧德修斯戰後花了十年才回到家鄉。<a href="iliad.html?lang=zh" style="color:var(--gold);font-weight:700">玩伊里亞德沉浸式冒險 ➜</a></p>
 <div class="grid2">
 <div class="box"><h3>《伊里亞德》 The Iliad</h3>
 <ol class="steps">
@@ -469,6 +474,17 @@ nav.top a.u10{background:var(--terra)}
 <div class="tip" style="margin-top:22px"><b>討論題（Think Critically）：</b>希臘神明和你所知道的其他神話（例如中國的盤古、女媧，或越南的神話）有什麼相同與不同？眾神會吵架、嫉妒、記仇，這和你想像中的「神」一樣嗎？</div>
 </div></section>
 
+<section id="activities"><div class="wrap">
+<h2>課堂活動</h2>
+<p>四個可以直接上課使用的活動頁，每頁都能切換中文和英文。</p>
+<div class="acts">
+<a href="iliad.html?lang=zh" style="--c:#c0392b"><b>⚔️ 伊里亞德沉浸式冒險</b><span>八個場景的互動故事：扮演阿基里斯、帕里斯、赫克托做選擇，再看荷馬怎麼寫。有個人與全班投票模式、朗讀、字體放大。</span></a>
+<a href="games.html?lang=zh" style="--c:#1f56c4"><b>🎲 希臘神話課堂遊戲</b><span>「我是誰？」猜神明分組搶答（附計分板），以及「神話故事骰子」用英文編神話。</span></a>
+<a href="project.html?lang=zh" style="--c:#2e9e5b"><b>🎤 分組報告工作坊</b><span>抽故事、故事資料包、故事地圖學習單、七張投影片結構、說故事技巧、評分規準。</span></a>
+<a href="wall.html?lang=zh" style="--c:#7a3fb0"><b>📱 QR 想法牆</b><span>投影 QR code，學生用手機留言，想法即時出現在大螢幕上。</span></a>
+</div>
+</div></section>
+
 <style>
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
 .vid{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink)}
@@ -614,7 +630,7 @@ const cr=[
 ['特洛伊城牆','Legendary_walls_of_Troy_(8708672267).jpg','CC BY 2.0'],['施里曼','Heinrich_Schliemann.jpg','Public domain'],['德普菲爾德','Wilhelm_Dörpfeld.jpg','Public domain'],
 ['普里阿摩斯寶藏照片',"Priam's_treasure.jpg",'Public domain'],['黃金首飾',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(27).jpg",'CC BY-SA 4.0 · NearEMPTiness'],
 ['金手環',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(01).jpg",'CC BY-SA 4.0 · NearEMPTiness'],['禮儀用石斧',"Priam's_treasure_in_Pushkin_Museum,_Moscow_(21).jpg",'CC BY-SA 4.0 · NearEMPTiness'],
-['石坡道','Troy_ramp_2665.jpg','CC BY-SA 4.0 · Dosseman'],['施里曼大溝','Troy_Schliemann_trench_2658.jpg','CC BY-SA 4.0 · Dosseman'],['特洛伊博物館','Museum_of_Troy_(53022400001).jpg','CC BY-SA 2.0']
+['石坡道','Troy_ramp_2665.jpg','CC BY-SA 4.0 · Dosseman'],['施里曼大溝','Troy_Schliemann_trench_2658.jpg','CC BY-SA 4.0 · Dosseman'],['特洛伊博物館','Museum_of_Troy_(53022400001).jpg','CC BY-SA 2.0'],['阿基里斯的憤怒（大衛）','Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg','Public domain'],['阿基里斯為帕特羅克洛斯包紮（索西亞斯畫家）','Akhilleus_Patroklos_Antikensammlung_Berlin_F2278.jpg','Public domain'],['阿基里斯的凱旋（馬奇）','Triumph_of_Achilles_in_Corfu_Achilleion.jpg','Public domain']
 ];
 $('credits').innerHTML=cr.map(c=>`<li>${c[0]}：<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1])}" target="_blank" rel="noopener">${c[1].replace(/_/g,' ')}</a>（${c[2]}）</li>`).join('');
 

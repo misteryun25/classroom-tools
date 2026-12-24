@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>希臘神話課堂遊戲 Myth Class Games</title>
+<meta name="claude:search" content="希臘神話的課堂分組遊戲：「我是誰？」猜神明搶答（線索逐一揭曉、2 到 6 隊計分板），以及「神話故事骰子」，擲出英雄、難題、神明幫手、魔法道具、怪物和地點，讓各組在限時內用英文編一則神話。中英雙語，適合投影。">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="act.css">
+<script src="act.js"></script>
+</head>
+<body>
+<nav class="top"><div class="wrap scroll">
+<b class="en">MYTHOS</b>
+<a data-home href="index.html"><span lang="zh-Hant">網站首頁</span><span lang="en">Home</span></a>
+<a data-keep href="iliad.html"><span lang="zh-Hant">伊里亞德遊戲</span><span lang="en">Iliad game</span></a>
+<a data-keep href="games.html" aria-current="page"><span lang="zh-Hant">神話遊戲</span><span lang="en">Myth games</span></a>
+<a data-keep href="project.html"><span lang="zh-Hant">分組報告</span><span lang="en">Group project</span></a>
+<a data-keep href="wall.html"><span lang="zh-Hant">想法牆</span><span lang="en">Idea wall</span></a>
+<button class="lang" id="langBtn">中文 / EN</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag"><span lang="zh-Hant">投影在大螢幕・分組競賽</span><span lang="en">Project it · team games</span></span>
+<h1><span lang="zh-Hant">希臘神話課堂遊戲</span><span lang="en">Greek Myth Class Games</span></h1>
+<p><span lang="zh-Hant">兩個不需要學生裝置的全班遊戲：先用「我是誰？」複習眾神，再用「神話故事骰子」練習用英文說故事，為分組報告暖身。</span><span lang="en">Two whole-class games that need no student devices: review the gods with “Who Am I?”, then warm up for the group presentations by telling stories in English with “Myth Story Dice”.</span></p>
+<div class="row"><a class="btn" href="#who" style="background:#fff;color:#0e3a91;border-color:#fff;font-weight:700"><span lang="zh-Hant">遊戲一：我是誰？</span><span lang="en">Game 1: Who Am I?</span></a><a class="btn" href="#dice" style="background:var(--gold);color:#0e3a91;border-color:var(--gold);font-weight:700"><span lang="zh-Hant">遊戲二：神話故事骰子</span><span lang="en">Game 2: Myth Story Dice</span></a></div>
+</div></header>
+
+<style>
+.whobox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.whobox{grid-template-columns:1fr}}
+.clues{display:grid;gap:10px;margin:16px 0}
+.clue{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;background:#ffffff1a;border-radius:14px;padding:12px 16px;font-size:22px}
+.clue .pt{font-family:Cinzel,serif;font-size:28px;font-weight:800;color:var(--gold);text-align:center}
+.clue.hide{opacity:.35}.clue.hide span:last-child{filter:blur(6px)}
+.ans{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:center;background:#fff;color:#0f1f3d;border-radius:16px;padding:14px}
+.ans img{width:160px;height:190px;object-fit:cover;object-position:top;border-radius:10px}
+.ans b{font-size:34px;display:block;line-height:1.1}
+.teams{display:grid;gap:10px}
+.team{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#ffffff1a;border-radius:14px;padding:10px 14px}
+.team input{background:transparent;border:0;color:#fff;font-weight:700;font-size:20px;padding:4px}
+.team .sc{font-family:Cinzel,serif;font-size:34px;font-weight:800;color:var(--gold);min-width:2ch;text-align:right}
+.team button{min-height:44px;font-size:17px;padding:4px 12px}
+.team.lead{outline:3px solid var(--gold)}
+</style>
+<section id="who"><div class="wrap">
+<div class="game">
+<h2 style="color:#fff"><span lang="zh-Hant">遊戲一：我是誰？</span><span lang="en">Game 1: Who Am I?</span></h2>
+<p><span lang="zh-Hant">線索一條一條揭曉，越早猜對分數越高（4、3、2、1 分）。各組舉手搶答，老師點選答對的組別加分。英文線索可以先讓學生自己讀，再切換中文核對。</span><span lang="en">Clues appear one by one. The earlier a team guesses, the more points it scores (4, 3, 2, 1). Teams raise hands to answer; the teacher taps the team that got it right.</span></p>
+<div class="whobox">
+<div>
+<div class="row"><span class="msg" id="whoNum"></span></div>
+<div class="clues" id="clues" aria-live="polite"></div>
+<div id="ansBox"></div>
+<div class="row" style="margin-top:14px">
+<button class="pri" id="revealClue"><span lang="zh-Hant">下一條線索</span><span lang="en">Next clue</span></button>
+<button id="revealAns"><span lang="zh-Hant">公布答案</span><span lang="en">Show answer</span></button>
+<button id="nextCard"><span lang="zh-Hant">下一題 ➜</span><span lang="en">Next card ➜</span></button>
+</div>
+</div>
+<div>
+<h3 style="color:#fff"><span lang="zh-Hant">計分板</span><span lang="en">Scoreboard</span></h3>
+<p class="note" style="color:#cfe0ff;margin:0 0 8px"><span lang="zh-Hant">點組名可以改名；答對時按「答對」。</span><span lang="en">Tap a team name to rename it. Press “Correct” when a team gets it right.</span></p>
+<div class="teams" id="teams"></div>
+<div class="row" style="margin-top:12px">
+<button id="addTeam">＋ <span lang="zh-Hant">新增一組</span><span lang="en">Add team</span></button>
+<button id="rmTeam">− <span lang="zh-Hant">減少一組</span><span lang="en">Remove team</span></button>
+<button id="resetScore"><span lang="zh-Hant">分數歸零</span><span lang="en">Reset scores</span></button>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.dice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0}
+.die{background:#fff;color:#0f1f3d;border-radius:18px;padding:16px;min-height:170px;display:grid;align-content:start;gap:6px;position:relative}
+.die small{font-weight:700;color:var(--terra);font-size:16px}
+.die b{font-size:23px;line-height:1.25}
+.die .em{font-size:40px;line-height:1}
+.die button{position:absolute;top:8px;right:8px;min-height:36px;padding:2px 10px;font-size:15px;border-color:#d3def5}
+.die.locked{outline:4px solid var(--gold)}
+.die.roll{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.frame{background:#ffffff1a;border-radius:16px;padding:16px 20px}
+.frame ol{margin:6px 0 0;padding-left:1.3em;font-size:20px}
+.timer{font-family:Cinzel,serif;font-size:64px;font-weight:800;color:var(--gold);line-height:1}
+</style>
+<section id="dice" style="padding-top:0"><div class="wrap">
+<div class="game" style="background:#b3471c">
+<h2 style="color:#fff"><span lang="zh-Hant">遊戲二：神話故事骰子</span><span lang="en">Game 2: Myth Story Dice</span></h2>
+<p><span lang="zh-Hant">擲出六顆骰子，各組在時間內用這六個元素，用英文編一則自己的神話，然後上台用 1 分鐘說出來。可以鎖住喜歡的骰子再重擲其他的。</span><span lang="en">Roll six dice. Each group uses all six parts to make up its own myth in English, then tells it in one minute. Lock the dice you like and re-roll the rest.</span></p>
+<div class="dice" id="diceBox"></div>
+<div class="row"><button class="pri" id="rollBtn">🎲 <span lang="zh-Hant">擲骰子</span><span lang="en">Roll the dice</span></button></div>
+<div class="grid" style="margin-top:20px">
+<div class="frame"><b><span lang="zh-Hant">說故事框架</span><span lang="en">Story frame</span></b>
+<ol class="cz" style="font-family:inherit"><li>Long ago, in <u>place</u>, there lived <u>hero</u>…</li><li>One day, <u>problem</u>…</li><li>So the hero asked <u>god</u> for help. The god gave the hero <u>magic item</u>.</li><li>But on the way, the hero met <u>monster</u>…</li><li>In the end, … The lesson of this myth is …</li></ol></div>
+<div class="frame"><b><span lang="zh-Hant">計時器</span><span lang="en">Timer</span></b>
+<div class="timer" id="tm" role="timer">3:00</div>
+<div class="row" style="margin-top:10px"><button data-t="180">3 min</button><button data-t="60">1 min</button><button id="tmStop"><span lang="zh-Hant">暫停</span><span lang="en">Pause</span></button></div>
+<p class="note" style="color:#ffe3d4;margin-top:10px"><span lang="zh-Hant">建議：3 分鐘討論，1 分鐘上台說故事。</span><span lang="en">Suggested: 3 minutes to plan, 1 minute to tell.</span></p></div>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span lang="zh-Hant">圖片來源：Wikimedia Commons，詳見網站首頁。</span><span lang="en">Images: Wikimedia Commons; see credits on the home page.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=a=>L(esc(a[0]),esc(a[1]));
+/* name, img, clues [zh,en] from hardest to easiest */
+const cards=[
+['宙斯 Zeus','zeus',[['我的父親把自己的孩子吞進肚子。','My father swallowed his own children.'],['我有很多孩子，包括雅典娜和海克力士。','I have many children, including Athena and Heracles.'],['我的聖鳥是老鷹。','My sacred bird is the eagle.'],['我是眾神之王，會丟雷電。','I am king of the gods and I throw thunderbolts.']]],
+['希拉 Hera','hera',[['我把一百隻眼睛放在一種鳥的尾巴上。','I put a hundred eyes on a bird\'s tail.'],['我非常討厭海克力士。','I really don\'t like Heracles.'],['六月 June 是以我的羅馬名命名的。','The month of June is named after my Roman name.'],['我是天后、宙斯的妻子，守護婚姻。','I am queen of the gods, Zeus\'s wife, goddess of marriage.']]],
+['波賽頓 Poseidon','poseidon',[['我和雅典娜比賽，想成為一座城市的守護神，但輸了。','I lost a contest with Athena to become the god of a city.'],['我讓奧德修斯在海上漂流了十年。','I kept Odysseus lost at sea for ten years.'],['我會引起地震，也很喜歡馬。','I cause earthquakes, and I love horses.'],['我是海神，手拿三叉戟。','I am god of the sea and I carry a trident.']]],
+['狄蜜特 Demeter','demeter',[['我曾拿著火把走遍世界找人。','I once searched the whole world carrying a torch.'],['我的女兒吃了石榴籽。','My daughter ate pomegranate seeds.'],['我悲傷時，大地就變成冬天。','When I am sad, the earth turns to winter.'],['我是農業女神，英文 cereal 來自我的羅馬名。','I am goddess of farming; the word "cereal" comes from my Roman name.']]],
+['雅典娜 Athena','athena',[['我出生時已經穿好盔甲。','I was born already wearing armor.'],['我把一位驕傲的織女變成蜘蛛。','I turned a proud weaver into a spider.'],['我的聖鳥是貓頭鷹。','My sacred bird is the owl.'],['我是智慧女神，一座希臘首都以我命名。','I am goddess of wisdom, and a Greek capital city is named after me.']]],
+['阿波羅 Apollo','apollo',[['有一位仙女為了躲我，變成了一棵樹。','A nymph turned into a tree to get away from me.'],['德爾菲的神諭是我的。','The Oracle at Delphi belongs to me.'],['美國的登月計畫用了我的名字。','The American moon missions used my name.'],['我是太陽、音樂之神，阿提米絲是我的雙胞胎姊姊。','I am god of the sun and music; my twin sister is Artemis.']]],
+['阿提米絲 Artemis','artemis',[['我把一個偷看我洗澡的獵人變成鹿。','I turned a hunter who saw me bathing into a deer.'],['我讓希臘船隊沒有風可以出航。','I stopped the wind so the Greek ships could not sail.'],['我的羅馬名是黛安娜。','My Roman name is Diana.'],['我是狩獵與月亮女神，拿著弓箭。','I am goddess of hunting and the moon, and I carry a bow.']]],
+['阿瑞斯 Ares','ares',[['連我的父親都不太喜歡我。','Even my father does not like me much.'],['我的兒子是「恐懼」，英文 phobia 來自他。','My son is Fear; the word "phobia" comes from him.'],['三月 March 和一顆紅色行星以我命名。','The month of March and a red planet are named after me.'],['我是戰爭之神。','I am the god of war.']]],
+['愛芙羅黛蒂 Aphrodite','aphrodite',[['我從海浪的泡沫中誕生。','I was born from the foam of the sea.'],['我的兒子拿著弓箭，被射中的人會愛上別人。','My son\'s arrows make people fall in love.'],['我贏得了金蘋果。','I won the golden apple.'],['我是愛與美的女神，夜空最亮的行星以我命名。','I am goddess of love and beauty; the brightest planet is named after me.']]],
+['赫菲斯托斯 Hephaestus','hephaestus',[['我小時候被扔下奧林帕斯山。','I was thrown off Mount Olympus as a baby.'],['我做了第一個女人潘朵拉。','I made Pandora, the first woman.'],['我為阿基里斯打造了神盾。','I made the shield of Achilles.'],['我是火神和工匠之神，英文 volcano 來自我。','I am the god of fire and smiths; the word "volcano" comes from me.']]],
+['荷米斯 Hermes','hermes',[['我出生第一天就偷了哥哥的牛。','On the day I was born, I stole my brother\'s cows.'],['我帶三位女神去找帕里斯。','I took three goddesses to meet Paris.'],['一種液態金屬和最快的行星以我的羅馬名命名。','A liquid metal and the fastest planet are named after my Roman name.'],['我是眾神的信使，穿著有翅膀的涼鞋。','I am the messenger of the gods and I wear winged sandals.']]],
+['戴歐尼修斯 Dionysus','dionysus',[['我是從父親的大腿裡出生的。','I was born from my father\'s thigh.'],['我讓邁達斯國王碰到什麼都變成黃金。','I gave King Midas his golden touch.'],['戲劇是在祭祀我的節慶裡誕生的。','Theater was born at my festivals.'],['我是酒神，代表物是葡萄。','I am the god of wine, and my symbol is grapes.']]],
+['阿基里斯 Achilles','il-patroclus',[['我小時候被母親浸在冥河裡。','My mother dipped me in the river Styx as a baby.'],['我最好的朋友是帕特羅克洛斯。','My best friend was Patroclus.'],['我殺了特洛伊王子赫克托。','I killed Hector, prince of Troy.'],['英文 "____ heel" 是「致命弱點」的意思。','"My name + heel" means a weak spot.']]],
+['奧德修斯 Odysseus','sirens',[['我告訴獨眼巨人我叫「沒有人」。','I told the Cyclops my name was "Nobody".'],['我把自己綁在船的桅杆上。','I had myself tied to the mast of my ship.'],['木馬是我想出來的。','The wooden horse was my idea.'],['我花了十年才回到伊薩卡的家。','It took me ten years to get home to Ithaca.']]],
+['特洛伊的海倫 Helen','helen',[['我的父親是宙斯。','My father is Zeus.'],['我是斯巴達的王后。','I was queen of Sparta.'],['愛芙羅黛蒂把我「送給」了帕里斯。','Aphrodite "promised" me to Paris.'],['大家說我的臉「讓一千艘船出航」。','People say mine was "the face that launched a thousand ships".']]]
+];
+let who={order:[],k:0,shown:1,ans:false,teams:[['Team 1',0],['Team 2',0],['Team 3',0],['Team 4',0]]};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const save={who};const hot=window.claude?.hot;hot?.snapshot(()=>save);
+function whoDraw(){
+  const c=cards[who.order[who.k]];
+  $('whoNum').innerHTML=L(`第 ${who.k+1} / ${cards.length} 題`,`Card ${who.k+1} of ${cards.length}`);
+  $('clues').innerHTML=c[2].map((cl,i)=>`<div class="clue ${i<who.shown?'':'hide'}"><span class="pt">${4-i}</span><span>${i<who.shown?T(cl):'· · ·'}</span></div>`).join('');
+  $('ansBox').innerHTML=who.ans?`<div class="ans"><img src="img/${c[1]}.jpg" alt=""><div><b>${esc(c[0])}</b><span lang="zh-Hant">答對了嗎？</span><span lang="en">Did you get it?</span></div></div>`:'';
+  $('revealClue').disabled=who.shown>=4||who.ans;
+  teamsDraw();
+}
+function teamsDraw(){
+  const max=Math.max(...who.teams.map(t=>t[1]));
+  $('teams').innerHTML=who.teams.map((t,i)=>`<div class="team ${t[1]===max&&max>0?'lead':''}"><input value="${esc(t[0])}" data-i="${i}" aria-label="team name" maxlength="20"><span class="sc">${t[1]}</span><button data-ok="${i}">✔ ${L('答對','Correct')}</button></div>`).join('');
+}
+$('teams').addEventListener('click',e=>{const b=e.target.closest('button[data-ok]');if(!b)return;if(who.ans)return;who.teams[+b.dataset.ok][1]+=5-who.shown;who.ans=true;whoDraw()});
+$('teams').addEventListener('change',e=>{if(e.target.dataset.i!=null)who.teams[+e.target.dataset.i][0]=e.target.value});
+$('revealClue').onclick=()=>{if(who.shown<4){who.shown++;whoDraw()}};
+$('revealAns').onclick=()=>{who.ans=true;who.shown=4;whoDraw()};
+$('nextCard').onclick=()=>{who.k=(who.k+1)%cards.length;if(who.k===0)shuffle(who.order);who.shown=1;who.ans=false;whoDraw()};
+$('addTeam').onclick=()=>{if(who.teams.length<8){who.teams.push(['Team '+(who.teams.length+1),0]);teamsDraw()}};
+$('rmTeam').onclick=()=>{if(who.teams.length>2){who.teams.pop();teamsDraw()}};
+$('resetScore').onclick=()=>{who.teams.forEach(t=>t[1]=0);teamsDraw()};
+
+/* ---------- Story dice ---------- */
+const D=[
+['英雄 Hero','🦸',[['一個勇敢的牧羊女','a brave shepherd girl'],['一位不會游泳的王子','a prince who cannot swim'],['一個愛說謊的小偷','a thief who tells lies'],['一位年老的漁夫','an old fisherman'],['一個好奇的學生','a curious student'],['一位失去記憶的戰士','a warrior who has lost his memory']]],
+['難題 Problem','⚡',[['太陽不再升起','the sun stops rising'],['一條河突然乾涸','a river suddenly dries up'],['家人被變成了石頭','a family is turned to stone'],['國王偷走了所有的火','the king steals all the fire'],['一場永不停止的暴風雨','a storm that never stops'],['一個能說話的蘋果失蹤了','a talking apple goes missing']]],
+['神明幫手 God','🏛',[['雅典娜','Athena'],['荷米斯','Hermes'],['波賽頓','Poseidon'],['阿提米絲','Artemis'],['赫菲斯托斯','Hephaestus'],['狄蜜特','Demeter']]],
+['魔法道具 Magic item','🪄',[['會飛的涼鞋','flying sandals'],['隱形頭盔','a helmet of invisibility'],['一團永遠不斷的紅線','a red thread that never ends'],['會說真話的鏡子','a mirror that tells the truth'],['裝著風的袋子','a bag full of wind'],['金蘋果','a golden apple']]],
+['怪物 Monster','🐉',[['九頭蛇','a nine-headed snake'],['獨眼巨人','a one-eyed giant'],['會唱歌的海妖','singing sea monsters'],['牛頭人','a bull-headed man'],['會噴火的獅子','a fire-breathing lion'],['巨大的蜘蛛','a giant spider']]],
+['地點 Place','🗺',[['奧林帕斯山頂','the top of Mount Olympus'],['海底宮殿','a palace under the sea'],['迷宮','a dark labyrinth'],['冥界','the Underworld'],['被遺忘的小島','a forgotten island'],['胡志明市的夜市','a night market in Ho Chi Minh City']]]
+];
+let dice={v:D.map(()=>0),lock:D.map(()=>false)};save.dice=dice;
+function diceDraw(anim){
+  $('diceBox').innerHTML=D.map((d,i)=>`<div class="die ${dice.lock[i]?'locked':''} ${anim&&!dice.lock[i]?'roll':''}"><span class="em" aria-hidden="true">${d[1]}</span><small>${esc(d[0])}</small><b>${T(d[2][dice.v[i]])}</b><button data-l="${i}" aria-pressed="${dice.lock[i]}">${dice.lock[i]?'🔒':'🔓'}</button></div>`).join('');
+}
+$('diceBox').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const i=+b.dataset.l;dice.lock[i]=!dice.lock[i];diceDraw()});
+$('rollBtn').onclick=()=>{dice.v=dice.v.map((v,i)=>dice.lock[i]?v:Math.random()*6|0);diceDraw(true)};
+let left=180,tick=null;
+const tmShow=()=>$('tm').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{left=+b.dataset.t;tmShow();clearInterval(tick);tick=setInterval(()=>{left--;tmShow();if(left<=0){clearInterval(tick);$('tm').textContent='⏰ 0:00'}},1000)});
+$('tmStop').onclick=()=>clearInterval(tick);
+
+function boot(d){
+  if(d?.who)Object.assign(who,d.who);if(d?.dice)Object.assign(dice,d.dice);
+  if(!who.order.length)who.order=shuffle(cards.map((_,i)=>i));
+  save.who=who;save.dice=dice;whoDraw();diceDraw();
+}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

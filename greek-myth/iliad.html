@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伊里亞德沉浸式冒險 The Iliad Adventure</title>
+<meta name="claude:search" content="中英雙語的《伊里亞德》沉浸式互動故事遊戲：玩家扮演阿基里斯、帕里斯、赫克托，在八個場景中做選擇，再看荷馬原著怎麼寫。有個人模式與全班投票模式、朗讀、字體放大、鍵盤操作，每個場景附討論題可送上 QR 想法牆。">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="act.css">
+<script src="act.js"></script>
+</head>
+<body>
+<style>
+:root{--fs:1}
+.stage{position:relative;min-height:calc(100vh - 64px);background:#0b1730;color:#fff;overflow:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.55);transform:scale(1.06);transition:background-image .6s;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.14) translate(-2%,-1%)}}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071024f2 0%,#071024cc 48%,#07102433 100%);pointer-events:none}
+@media(max-width:820px){.stage::after{background:linear-gradient(#07102499,#071024f5 45%)}}
+.embers{position:absolute;inset:0;pointer-events:none;z-index:1}
+.embers i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-105vh) translateX(40px);opacity:0}}
+.inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:36px 20px 48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;font-size:calc(21px*var(--fs))}
+@media(max-width:820px){.inner{grid-template-columns:1fr;padding-top:220px}}
+.inner p{color:#eef3ff;max-width:40em}
+.book{font-family:Cinzel,serif;color:var(--gold);font-size:calc(19px*var(--fs));letter-spacing:.08em}
+.inner h1{font-size:calc(clamp(36px,6vw,62px)*var(--fs))}
+.role{display:inline-block;background:var(--terra);border-radius:999px;padding:4px 16px;font-weight:700;margin:4px 0 14px}
+.choices{display:grid;gap:12px;margin:18px 0}
+.choices button{justify-content:flex-start;text-align:left;background:#ffffffee;color:#0e3a91;border:0;font-weight:700;font-size:calc(20px*var(--fs));padding:14px 18px;min-height:60px}
+.choices button b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center}
+.choices button:hover{background:#ffe9b0}
+.choices button.pick{background:var(--gold)}.choices button:disabled{opacity:.7}.choices button.pick:disabled{opacity:1}
+.out{background:#ffffff14;border:2px solid #ffffff33;border-radius:16px;padding:18px 20px;margin-top:8px}
+.out h3{color:var(--gold);font-size:calc(24px*var(--fs))}
+.homer{border-left:5px solid var(--gold);padding-left:14px}
+.panel{background:#0b1730d9;border:2px solid #ffffff26;border-radius:20px;padding:20px;align-self:start;display:grid;gap:16px}
+.panel h3{font-size:22px;margin:0;color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{border-radius:999px;padding:4px 12px;font-size:17px;background:#ffffff1a;color:#9fb0d0;border:1px dashed #ffffff40}
+.badges span.on{background:var(--gold);color:#0e3a91;border:0;font-weight:700}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:10px;border-radius:5px;background:#ffffff2a}.prog i.on{background:var(--gold)}
+.vocab{display:flex;flex-wrap:wrap;gap:8px}.vocab span{background:#ffffff1f;border-radius:8px;padding:2px 10px;font-size:17px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;font-size:17px;padding:6px 12px;background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.tools button[aria-pressed=true]{background:var(--gold);color:#0e3a91}
+.vote{display:flex;align-items:center;gap:14px;background:#ffffff14;border-radius:14px;padding:12px 16px;margin-top:8px}
+.vote .n{font-family:Cinzel,serif;font-size:44px;color:var(--gold);min-width:1.4em;text-align:center}
+.think{background:#fff;color:#0f1f3d;border-radius:16px;padding:16px 18px}
+.think b{color:var(--terra)}
+.think a{display:inline-flex;margin-top:10px;font-weight:700}
+.start{display:grid;gap:14px;max-width:640px}
+.start .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.start .opt button{flex-direction:column;align-items:flex-start;text-align:left;background:#ffffff14;color:#fff;border-color:#ffffff40;padding:16px;min-height:120px}
+.start .opt button[aria-pressed=true]{background:var(--gold);color:#0e3a91;border-color:var(--gold)}
+.start .opt small{font-size:16px;font-weight:400}
+.recap{display:grid;gap:10px;margin:16px 0}
+.recap div{background:#ffffff14;border-radius:12px;padding:12px 16px}
+.recap b{color:var(--gold)}
+</style>
+<nav class="top"><div class="wrap scroll">
+<b class="en">MYTHOS</b>
+<a data-home href="index.html"><span lang="zh-Hant">網站首頁</span><span lang="en">Home</span></a>
+<a data-keep href="iliad.html" aria-current="page"><span lang="zh-Hant">伊里亞德遊戲</span><span lang="en">Iliad game</span></a>
+<a data-keep href="games.html"><span lang="zh-Hant">神話遊戲</span><span lang="en">Myth games</span></a>
+<a data-keep href="project.html"><span lang="zh-Hant">分組報告</span><span lang="en">Group project</span></a>
+<a data-keep href="wall.html"><span lang="zh-Hant">想法牆</span><span lang="en">Idea wall</span></a>
+<button class="lang" id="langBtn">中文 / EN</button>
+</div></nav>
+
+<main class="stage" id="stage">
+<div class="bg" id="bg"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+<div class="inner" id="inner"></div>
+</main>
+
+<footer><div class="wrap"><span lang="zh-Hant">背景圖片（Wikimedia Commons，公有領域）：</span><span lang="en">Background images (Wikimedia Commons, public domain): </span>
+Jacques-Louis David, <i>The Anger of Achilles</i> (1819) · Sosias Painter kylix, Achilles tending Patroclus (c. 500 BC), Antikensammlung Berlin · Franz Matsch, <i>Triumph of Achilles</i> (1892), Achilleion, Corfu · <span lang="zh-Hant">其他雕像與照片見網站首頁的圖片來源。</span><span lang="en">Other statues and photos: see image credits on the home page.</span></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const themes={rage:['憤怒','Rage'],honor:['榮譽','Honor'],gods:['神的介入','The gods'],duty:['責任','Duty'],fate:['命運','Fate'],friend:['友誼','Friendship'],grief:['悲傷','Grief'],mercy:['慈悲','Mercy']};
+const S=[
+{img:'img/il-anger.jpg',fb:'img/athena.jpg',book:'Book 1',th:['rage','honor'],
+ t:['爭吵','The Quarrel'],role:['你是：阿基里斯','You are: Achilles'],
+ n:['特洛伊戰爭打到第十年。統帥阿伽門農被迫歸還一名女俘，竟當著所有人的面，搶走你應得的戰利品，女子布里塞伊斯。全軍都在看你會怎麼做。你的手已經握住了劍柄……',
+    'It is the tenth year of the war. King Agamemnon is forced to give back a captive girl, so in front of everyone he takes your prize, Briseis, instead. The whole army is watching. Your hand is already on your sword…'],
+ c:[['拔劍，當場殺了阿伽門農','Draw your sword and kill Agamemnon'],['默默交出她，繼續為希臘軍作戰','Give her up quietly and keep fighting'],['收劍，但從此拒絕再上戰場','Put the sword away, but refuse to fight any more']],homer:2,
+ o:['就在你要拔劍時，女神雅典娜從背後抓住你的頭髮，只有你看得見她。她要你用言語而不是刀劍。你收回劍，怒罵阿伽門農，然後退回自己的帳篷，拒絕再戰。你的母親、海洋女神忒提斯還請求宙斯讓希臘人吃敗仗，好讓他們知道沒有你不行。',
+    'As you start to draw, the goddess Athena grabs you by the hair. Only you can see her. She tells you to fight with words, not the sword. You put it back, shout at Agamemnon, and walk away to your tent, refusing to fight. Your mother, the sea goddess Thetis, even asks Zeus to let the Greeks lose so they will see how much they need you.'],
+ think:['阿基里斯的憤怒有道理嗎？如果你是他，你會怎麼做？','Is Achilles right to be angry? What would you have done?'],
+ v:['quarrel','rage','offend','honor','prize']},
+{img:'img/aphrodite.jpg',book:'Book 3',th:['gods'],
+ t:['一對一決鬥','The Duel'],role:['你是：帕里斯','You are: Paris'],
+ n:['兩軍對峙。有人提議：讓你和海倫的丈夫、斯巴達國王墨涅拉俄斯一對一決鬥，勝者帶走海倫，戰爭就此結束。墨涅拉俄斯比你強壯得多。你哥哥赫克托罵你是懦夫。',
+    'The two armies face each other. Someone has an idea: you will fight Helen\'s husband, King Menelaus of Sparta, one on one. The winner takes Helen and the war ends. Menelaus is much stronger than you. Your brother Hector calls you a coward.'],
+ c:[['接受決鬥','Accept the duel'],['躲回軍隊後面','Hide behind the army']],homer:0,
+ o:['你接受了決鬥，卻很快被打敗。墨涅拉俄斯抓住你的頭盔把你拖向希臘陣營，眼看你就要喪命，愛神愛芙羅黛蒂突然弄斷頭盔帶子，用一團濃霧把你救回特洛伊的臥房。決鬥沒有結果，戰爭繼續。',
+    'You accept, but you are quickly beaten. Menelaus grabs your helmet and drags you towards the Greeks. Just before you die, Aphrodite snaps the helmet strap and carries you away in a thick mist to your bedroom in Troy. The duel has no winner, and the war goes on.'],
+ think:['眾神一直插手人類的戰爭，這公平嗎？（連結 Unit 10：人類像眾神的棋子）','The gods keep interfering in the war. Is that fair? (Unit 10: humans as chess pieces)'],
+ v:['duel','mortal','mist','interfere']},
+{img:'img/troy-walls.jpg',book:'Book 6',th:['duty','fate'],
+ t:['城門邊的告別','Farewell at the Gate'],role:['你是：赫克托，特洛伊王子','You are: Hector, prince of Troy'],
+ n:['你回城片刻，在斯開亞城門遇見妻子安德洛瑪刻和襁褓中的兒子。妻子哭著說：「你的勇氣會害死你。留在城牆上吧，不要讓我成為寡婦，讓孩子成為孤兒。」',
+    'You come back into the city for a moment. At the Scaean Gate you meet your wife Andromache and your baby son. She cries, "Your courage will kill you. Stay here on the wall. Don\'t make me a widow and your son an orphan."'],
+ c:[['留在城牆上保護家人','Stay on the wall and protect your family'],['回到戰場作戰','Go back to the battlefield']],homer:1,
+ o:['你說：「如果我像懦夫一樣躲起來，我會感到羞恥。」你伸手要抱兒子，他卻被你頭盔上晃動的馬鬃嚇哭了。你和妻子都笑了，你摘下頭盔，親吻孩子，祈求他將來比父親更偉大。然後你戴回頭盔，走回戰場。',
+    'You say, "I would be ashamed to hide like a coward." You reach for your son, but he cries in fear at the horsehair crest waving on your helmet. You and your wife laugh. You take off the helmet, kiss the baby, and pray that one day he will be greater than his father. Then you put the helmet back on and return to the fight.'],
+ think:['赫克托該選家人還是國家？你覺得他是英雄嗎？','Should Hector choose his family or his city? Is he a hero?'],
+ v:['duty','courage','helmet','widow','orphan']},
+{img:'img/zeus.jpg',book:'Book 9',th:['honor','fate'],
+ t:['求和使團','The Embassy'],role:['你是：阿基里斯','You are: Achilles'],
+ n:['沒有你，希臘人節節敗退。奧德修斯、大埃阿斯和你的老師福尼克斯來到你的帳篷，帶來阿伽門農的道歉：七個城市、黃金、駿馬，還有布里塞伊斯。母親曾告訴你：留下來作戰，你會早死但名留千古；回家，你會長命百歲卻默默無聞。',
+    'Without you, the Greeks are losing. Odysseus, Ajax and your old teacher Phoenix come to your tent with Agamemnon\'s offer: seven cities, gold, horses, and Briseis. Your mother once told you: if you stay and fight, you will die young but be famous forever; if you go home, you will live a long life but be forgotten.'],
+ c:[['接受禮物，重返戰場','Accept the gifts and return to battle'],['拒絕禮物，說要開船回家','Refuse the gifts and say you will sail home']],homer:1,
+ o:['你拒絕了。你說任何禮物都換不回被羞辱的榮譽，甚至說隔天就要開船回家。在荷馬的故事裡，阿基里斯此刻在「長命」和「不朽的榮耀」（希臘文 kleos）之間掙扎，這正是史詩的核心問題。',
+    'You refuse. No gift can pay for the insult to your honor, you say, and you even threaten to sail home the next day. Here Homer shows Achilles torn between a long life and undying glory (in Greek, kleos). That choice is at the heart of the poem.'],
+ think:['你會選擇「長命但被遺忘」還是「短命但被記住」？為什麼？','Would you choose a long, quiet life or a short, famous one? Why?'],
+ v:['offer','refuse','glory','fate']},
+{img:'img/il-patroclus.jpg',fb:'img/ares.jpg',book:'Book 16',th:['friend'],
+ t:['摯友的請求','A Friend\'s Request'],role:['你是：阿基里斯','You are: Achilles'],
+ n:['特洛伊人已經放火燒希臘的戰船。你最好的朋友帕特羅克洛斯哭著求你：「如果你不肯出戰，就把你的盔甲借我。敵人以為是你回來了，就會害怕撤退。」',
+    'The Trojans are setting the Greek ships on fire. Your best friend Patroclus comes to you in tears: "If you won\'t fight, lend me your armor. The Trojans will think you are back and run away."'],
+ c:[['把盔甲借給他','Lend him your armor'],['拒絕，他太危險了','Refuse. It is too dangerous']],homer:0,
+ o:['你答應了，但叮嚀他：把敵人趕離船邊就回來，千萬不要攻向特洛伊城牆。帕特羅克洛斯殺敵殺得太興奮，一路追到城下。太陽神阿波羅打落他的盔甲，赫克托一槍刺死了他，還剝走了你的盔甲。',
+    'You agree, but you warn him: drive them away from the ships, then come back. Do not attack the walls of Troy. Patroclus fights so well that he forgets your words and chases the Trojans to the walls. The god Apollo knocks off his armor, and Hector kills him with a spear and takes your armor.'],
+ think:['帕特羅克洛斯的死，誰該負最大的責任？','Who is most to blame for Patroclus\'s death?'],
+ v:['armor','warn','friendship','spear']},
+{img:'img/hephaestus.jpg',book:'Book 18',th:['grief','fate'],
+ t:['悲傷與神盾','Grief and the Shield'],role:['你是：阿基里斯','You are: Achilles'],
+ n:['消息傳來：帕特羅克洛斯死了。你倒在地上，把灰土撒在頭上，放聲痛哭，哭聲傳到了海底的母親耳中。忒提斯告訴你：「赫克托一死，你的死期也就不遠了。」',
+    'The news comes: Patroclus is dead. You fall to the ground, pour dust on your head and cry so loudly that your mother hears you at the bottom of the sea. Thetis tells you, "Soon after Hector dies, your own death will come."'],
+ c:[['重返戰場，為朋友報仇','Return to battle to avenge your friend'],['放下仇恨，開船回家','Let it go and sail home']],homer:0,
+ o:['你選擇報仇，就算知道自己會死。你和阿伽門農和解，母親請火神赫菲斯托斯連夜為你打造新盔甲。新盾牌上刻著整個世界：天空、海洋、城市裡的婚禮和法庭、收成的田野、跳舞的年輕人。戰爭之外，生活依然美好。',
+    'You choose revenge, even though it means your own death. You make peace with Agamemnon, and your mother asks the smith god Hephaestus to make new armor overnight. On the new shield he puts the whole world: sky and sea, a city with a wedding and a court, fields at harvest, young people dancing. Life outside the war is still beautiful.'],
+ think:['赫菲斯托斯為什麼在戰爭的盾牌上刻婚禮、舞蹈和農田？','Why would Hephaestus put weddings, dancing and farms on a shield made for war?'],
+ v:['grief','revenge','shield','forge']},
+{img:'img/il-triumph.jpg',fb:'img/troy-walls.jpg',book:'Book 22',th:['fate','duty'],
+ t:['城牆下的對決','Face to Face'],role:['你是：赫克托','You are: Hector'],
+ n:['特洛伊人都逃回城裡了，只剩你一人站在城外。父母在城牆上哭喊，求你進城。遠處，阿基里斯穿著閃亮的新盔甲衝過來，像一顆燃燒的星星。',
+    'All the Trojans have run back inside the walls. Only you are left outside. Your parents cry from the wall and beg you to come in. Far away, Achilles runs towards you in his shining new armor, like a burning star.'],
+ c:[['逃回城裡','Run back inside the city'],['留在城外，面對阿基里斯','Stay outside and face Achilles']],homer:1,
+ o:['你留下了，但看到阿基里斯時，恐懼讓你轉身逃跑，被他追著繞城牆跑了三圈。雅典娜假扮成你的弟弟來「幫忙」，你這才停下來迎戰，回頭卻發現弟弟不見了，你明白死期已到。臨死前你求阿基里斯把遺體還給家人，他拒絕了，還把你的遺體綁在戰車後面拖行。',
+    'You stay, but when you see Achilles, fear makes you run. He chases you three times around the walls of Troy. Athena appears disguised as your brother, offering to help, so you stop and turn to fight. But when you look round, your "brother" is gone, and you know you are going to die. Dying, you beg Achilles to give your body to your family. He refuses, and drags your body behind his chariot.'],
+ think:['赫克托逃跑，還算是英雄嗎？勇敢就是不害怕嗎？','Hector ran away. Is he still a hero? Does being brave mean having no fear?'],
+ v:['chariot','disguise','fear','beg']},
+{img:'img/hermes.jpg',book:'Book 24',th:['mercy','grief'],
+ t:['深夜的國王','The King at Night'],role:['你是：阿基里斯','You are: Achilles'],
+ n:['十二天來，你每天拖著赫克托的遺體繞朋友的墳墓。一天深夜，特洛伊老國王普里阿摩斯在荷米斯帶領下，獨自走進你的帳篷，跪下親吻你殺死他兒子的那雙手。他說：「想想你的父親吧，他也和我一樣老了。」',
+    'For twelve days you have dragged Hector\'s body around your friend\'s grave. Late one night, guided by the god Hermes, old King Priam of Troy walks alone into your tent. He kneels and kisses the hands that killed his son. "Think of your own father," he says. "He is old, like me."'],
+ c:[['歸還赫克托的遺體','Give back Hector\'s body'],['趕走這位敵國國王','Send the enemy king away']],homer:0,
+ o:['你想起了遠方的父親，也想起了帕特羅克洛斯。兩個男人一起哭泣：一個為了兒子，一個為了父親和朋友。你把遺體還給普里阿摩斯，答應停戰十一天，讓特洛伊人好好安葬赫克托。史詩的最後一句就是：「他們就這樣為馴馬的赫克托舉行了葬禮。」',
+    'You think of your father far away, and of Patroclus. The two men cry together: one for his son, one for his father and his friend. You give the body back and promise eleven days of peace so Troy can bury Hector. The last line of the Iliad reads: "Such were the funeral rites of Hector, tamer of horses."'],
+ think:['《伊里亞德》以「憤怒」開始、以「慈悲」結束。你覺得阿基里斯改變了嗎？','The Iliad begins with rage and ends with mercy. Has Achilles changed?'],
+ v:['mercy','kneel','truce','funeral']}
+];
+let st={i:-1,mode:'solo',pick:{},voice:false,fs:1};
+const hot=window.claude?.hot;hot?.snapshot(()=>st);
+const T=a=>L(esc(a[0]),esc(a[1]));
+const wallLink=q=>'wall.html?room='+Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('')+'&host=1&lang='+getLang()+'&q='+encodeURIComponent(q);
+function setBg(src,fb){
+  const im=new Image();im.onload=()=>$('bg').style.backgroundImage=`url("${src}")`;
+  im.onerror=()=>{if(fb)$('bg').style.backgroundImage=`url("${fb}")`};im.src=src;
+}
+function speak(){
+  if(!st.voice||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const en=getLang()==='en',el=document.querySelector('#inner [data-say]');if(!el)return;
+  const txt=[...el.querySelectorAll(en?'[lang=en]':'[lang="zh-Hant"]')].map(x=>x.textContent).join(' ');
+  const u=new SpeechSynthesisUtterance(txt);u.lang=en?'en-US':'zh-TW';u.rate=.95;speechSynthesis.speak(u);
+}
+function tools(){
+  return `<div class="tools"><button id="tVoice" aria-pressed="${st.voice}">🔊 ${L('朗讀','Read aloud')}</button><button id="tSm" aria-label="smaller text">A−</button><button id="tLg" aria-label="larger text">A+</button><button id="tMode" aria-pressed="${st.mode==='class'}">👥 ${L('全班模式','Class mode')}</button></div>`;
+}
+function badges(){
+  const got=new Set();S.forEach((s,k)=>{if(st.pick[k]!==undefined)s.th.forEach(t=>got.add(t))});
+  return `<div class="badges">${Object.entries(themes).map(([k,v])=>`<span class="${got.has(k)?'on':''}">${T(v)}</span>`).join('')}</div>`;
+}
+function startScreen(){
+  setBg('img/troy-walls.jpg');
+  $('inner').innerHTML=`<div class="start" data-say>
+  <div class="book">HOMER · THE ILIAD</div>
+  <h1>${L('伊里亞德：<br>阿基里斯的憤怒','The Iliad:<br>The Rage of Achilles')}</h1>
+  <p>${L('走進特洛伊戰爭的最後一年。你將輪流扮演阿基里斯、帕里斯和赫克托，在八個關鍵時刻做出選擇，再看看三千年前的荷馬怎麼寫。沒有標準答案，重要的是你的理由。','Step into the last year of the Trojan War. You will take turns as Achilles, Paris and Hector, and make choices at eight key moments. Then see what Homer wrote nearly 3,000 years ago. There are no wrong answers. Your reasons matter most.')}</p>
+  <div class="opt">
+   <button data-m="solo" aria-pressed="${st.mode==='solo'}"><b>🧍 ${L('個人模式','Solo')}</b><small>${L('用手機或電腦自己玩','Play on your own phone or computer')}</small></button>
+   <button data-m="class" aria-pressed="${st.mode==='class'}"><b>👥 ${L('全班模式','Class mode')}</b><small>${L('投影在大螢幕，全班舉手投票','Project it and let the class vote with their hands')}</small></button>
+  </div>
+  ${tools()}
+  <div class="row"><button class="pri" id="go" style="background:var(--gold);color:#0e3a91;border-color:var(--gold);font-weight:900">${L('開始冒險 ➜','Begin ➜')}</button></div>
+  <p class="note" style="color:#b8c6e6">${L('鍵盤：按 1、2、3 選擇，Enter 繼續。','Keyboard: press 1, 2, 3 to choose, Enter to continue.')}</p>
+  </div>
+  <aside class="panel"><h3>${L('你會遇見的主題','Themes you will meet')}</h3>${badges()}<h3>${L('故事背景','Background')}</h3><p style="font-size:18px;margin:0">${L('帕里斯帶走斯巴達王后海倫，希臘聯軍渡海圍攻特洛伊。課本 Unit 10 講的是戰爭怎麼開始，這個遊戲帶你走進戰爭裡面。','Paris took Helen, queen of Sparta, and the Greek armies sailed to attack Troy. Unit 10 tells how the war began; this game takes you inside it.')}</p></aside>`;
+  bindTools();
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;startScreen()});
+  $('go').onclick=()=>{st.i=0;st.pick={};scene()};
+}
+function scene(){
+  const s=S[st.i],k=st.i,p=st.pick[k];setBg(s.img,s.fb);
+  const voteBox=st.mode==='class'&&p===undefined?`<div class="vote" role="timer"><span>${L('全班投票！舉起 1、2 或 3 根手指','Class vote! Hold up 1, 2 or 3 fingers')}</span><span class="n" id="cd">15</span></div>`:'';
+  $('inner').innerHTML=`<div>
+   <div class="prog" aria-label="progress">${S.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>
+   <div data-say>
+   <div class="book" style="margin-top:14px">${s.book} · ${k+1} / ${S.length}</div>
+   <h1>${T(s.t)}</h1><span class="role">${T(s.role)}</span>
+   <p>${T(s.n)}</p></div>
+   ${voteBox}
+   <div class="choices" id="ch">${s.c.map((c,j)=>`<button data-j="${j}" class="${p===j?'pick':''}" ${p!==undefined?'disabled':''}><b>${j+1}</b><span>${T(c)}</span></button>`).join('')}</div>
+   <div id="outBox" aria-live="polite">${p!==undefined?outcome(s,p):''}</div>
+  </div>
+  <aside class="panel">${tools()}
+   <h3>${L('關鍵單字','Key words')}</h3><div class="vocab">${s.v.map(w=>`<span class="en">${w}</span>`).join('')}</div>
+   <h3>${L('你收集的主題','Themes collected')}</h3>${badges()}
+   <div class="think"><b>${L('想一想・說說看','Think & share')}</b><br>${T(s.think)}<br><a class="btn" href="${wallLink(s.think[getLang()==='en'?1:0])}" target="_blank" rel="noopener">📱 ${L('放上 QR 想法牆','Put on the QR idea wall')}</a></div>
+  </aside>`;
+  bindTools();
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b||st.pick[k]!==undefined)return;st.pick[k]=+b.dataset.j;scene();setTimeout(()=>$('outBox').scrollIntoView({behavior:'smooth',block:'nearest'}),50)};
+  if(voteBox){let n=15;clearInterval(window._cd);window._cd=setInterval(()=>{n--;const c=$('cd');if(!c||n<0){clearInterval(window._cd);return}c.textContent=n||'⏰'},1000)}
+  speak();
+}
+function outcome(s,p){
+  const same=p===s.homer;
+  return `<div class="out"><h3>${same?L('✔ 和荷馬寫的一樣！','✔ Just like Homer!'):L('荷馬的故事裡……','In Homer\'s story…')}</h3>
+  ${same?'':`<p style="margin:0 0 8px">${L('你選了不同的路。荷馬筆下的角色選擇：','You chose a different path. In the poem, the character chooses:')} <b>${T(s.c[s.homer])}</b></p>`}
+  <p class="homer">${T(s.o)}</p>
+  <div class="row"><button class="pri" id="next" style="background:var(--gold);color:#0e3a91;border-color:var(--gold);font-weight:900">${st.i<S.length-1?L('下一幕 ➜','Next scene ➜'):L('看結局 ➜','See the ending ➜')}</button></div></div>`;
+}
+function endScreen(){
+  setBg('img/il-patroclus.jpg');
+  const match=S.filter((s,k)=>st.pick[k]===s.homer).length;
+  $('inner').innerHTML=`<div data-say><div class="book">THE END</div><h1>${L('從憤怒到慈悲','From Rage to Mercy')}</h1>
+  <p>${L(`你有 ${match} / 8 次和荷馬的選擇相同。但記住：做出不同選擇，代表你有自己的想法。《伊里亞德》並沒有寫到木馬和特洛伊陷落，它在赫克托的葬禮中靜靜結束。`,`You matched Homer's choices ${match} out of 8 times. But a different choice means you have your own ideas. The Iliad does not tell of the wooden horse or the fall of Troy. It ends quietly with Hector's funeral.`)}</p>
+  <div class="recap">${S.map((s,k)=>`<div><b>${s.book} · ${T(s.t)}</b><br>${L('你的選擇：','Your choice: ')}${st.pick[k]!==undefined?T(s.c[st.pick[k]]):'—'}</div>`).join('')}</div></div>
+  <aside class="panel">${tools()}<h3>${L('你收集的主題','Themes collected')}</h3>${badges()}
+  <div class="think"><b>${L('最後的大問題','The big question')}</b><br>${L('誰才是《伊里亞德》真正的英雄？阿基里斯、赫克托，還是普里阿摩斯？','Who is the real hero of the Iliad: Achilles, Hector, or Priam?')}<br><a class="btn" href="${wallLink(getLang()==='en'?'Who is the real hero of the Iliad: Achilles, Hector, or Priam? Why?':'誰才是《伊里亞德》真正的英雄？阿基里斯、赫克托，還是普里阿摩斯？為什麼？')}" target="_blank" rel="noopener">📱 ${L('放上 QR 想法牆','Put on the QR idea wall')}</a></div>
+  <button id="again">${L('再玩一次','Play again')}</button></aside>`;
+  bindTools();$('again').onclick=()=>{st.i=-1;st.pick={};draw()};speak();
+}
+function bindTools(){
+  const v=$('tVoice');if(v)v.onclick=()=>{st.voice=!st.voice;if(!st.voice&&'speechSynthesis' in window)speechSynthesis.cancel();draw();};
+  const sm=$('tSm'),lg=$('tLg');
+  if(sm)sm.onclick=()=>{st.fs=Math.max(.85,+(st.fs-.1).toFixed(2));document.documentElement.style.setProperty('--fs',st.fs)};
+  if(lg)lg.onclick=()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(2));document.documentElement.style.setProperty('--fs',st.fs)};
+  const m=$('tMode');if(m)m.onclick=()=>{st.mode=st.mode==='class'?'solo':'class';draw()};
+}
+function draw(){st.i<0?startScreen():st.i>=S.length?endScreen():scene()}
+document.addEventListener('click',e=>{if(e.target.closest('#next')){st.i++;draw();scrollTo({top:0})}});
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(st.i>=0&&st.i<S.length&&/^[1-3]$/.test(e.key)){const b=document.querySelector(`#ch button[data-j="${+e.key-1}"]`);if(b&&!b.disabled)b.click()}
+  if(e.key==='Enter'){const n=$('next')||$('go');if(n&&document.activeElement===document.body){e.preventDefault();n.click()}}
+});
+document.addEventListener('langchange',()=>{if($('inner').innerHTML)draw()});
+$('embers').innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${8+(i*7)%9}s;animation-delay:${-(i*1.3)}s"></i>`).join('');
+function boot(d){Object.assign(st,d||{});document.documentElement.style.setProperty('--fs',st.fs||1);draw()}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

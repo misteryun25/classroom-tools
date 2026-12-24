@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神話想法牆 Myth Idea Wall</title>
+<meta name="claude:search" content="課堂即時想法牆：老師在投影幕上產生 QR code，學生用手機掃描後輸入想法，卡片即時出現在大螢幕上；留言存在老師自己的 Google 試算表（Apps Script）。中英雙語，附希臘神話與伊里亞德討論題，也能把 Padlet 或 Google 表單網址轉成 QR code。">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="act.css">
+<script src="act.js"></script>
+</head>
+<body>
+<style>
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:26px;align-items:start}
+@media(max-width:900px){.teach{grid-template-columns:1fr}}
+.qrbox{background:#fff;border-radius:20px;padding:20px;display:grid;justify-items:center;gap:10px;color:#0f1f3d}
+#qr{width:min(100%,340px);aspect-ratio:1}#qr img,#qr canvas{width:100%!important;height:auto!important}
+.code{font-family:Cinzel,serif;font-size:44px;font-weight:800;letter-spacing:.15em;color:var(--deep)}
+.url{font-size:15px;word-break:break-all;color:#4a5a78;text-align:center}
+#prompt{font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.25;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;border-top:8px solid var(--c);box-shadow:0 2px 8px #0002;position:relative;animation:pop .35s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.card p{margin:0;font-size:21px;overflow-wrap:anywhere}
+.card small{display:block;color:var(--soft);font-size:16px;margin-top:8px}
+.card button{position:absolute;top:6px;right:6px;min-height:36px;padding:2px 10px;font-size:15px;border-color:var(--line)}
+.stud{max-width:640px;margin:0 auto}
+.stud textarea{min-height:160px}
+.status{font-size:18px;padding:10px 14px;border-radius:10px;background:var(--sea);margin-top:12px}
+.warn{background:#fff1d6;color:#5a3d00;border-radius:14px;padding:14px 18px;margin:16px 0}
+body.full nav,body.full .side,body.full .hero{display:none}body.full .teach{grid-template-columns:1fr}
+</style>
+<nav class="top"><div class="wrap scroll">
+<b class="en">MYTHOS</b>
+<a data-home href="index.html"><span lang="zh-Hant">網站首頁</span><span lang="en">Home</span></a>
+<a data-keep href="iliad.html"><span lang="zh-Hant">伊里亞德遊戲</span><span lang="en">Iliad game</span></a>
+<a data-keep href="games.html"><span lang="zh-Hant">神話遊戲</span><span lang="en">Myth games</span></a>
+<a data-keep href="project.html"><span lang="zh-Hant">分組報告</span><span lang="en">Group project</span></a>
+<a data-keep href="wall.html" aria-current="page"><span lang="zh-Hant">想法牆</span><span lang="en">Idea wall</span></a>
+<button class="lang" id="langBtn">中文 / EN</button>
+</div></nav>
+
+<!-- ===== Teacher view ===== -->
+<div id="teacherView">
+<header class="hero"><div class="wrap">
+<span class="tag"><span lang="zh-Hant">老師用・投影在大螢幕</span><span lang="en">For teachers · show on the big screen</span></span>
+<h1><span lang="zh-Hant">神話想法牆</span><span lang="en">Myth Idea Wall</span></h1>
+<p><span lang="zh-Hant">選一個討論題，學生用手機掃 QR code 就能匿名或具名留言，留言會即時出現在畫面上。學生不用註冊、不用下載 App；留言存在老師自己的 Google 試算表裡。</span><span lang="en">Pick a question. Students scan the QR code with their phones and post their ideas, which appear on screen right away. Students need no account or app; posts are saved in the teacher's own Google Sheet.</span></p>
+</div></header>
+<section><div class="wrap">
+<div class="warn" id="envWarn" hidden></div>
+<div class="teach">
+<div class="side">
+<label for="preset"><span lang="zh-Hant">1. 選擇討論題</span><span lang="en">1. Choose a question</span></label>
+<select id="preset"></select>
+<label for="custom"><span lang="zh-Hant">或自己輸入題目</span><span lang="en">Or type your own</span></label>
+<input id="custom" maxlength="160" placeholder="e.g. Who is the real hero of the Iliad?">
+<div class="row" style="margin-top:16px">
+<button class="pri" id="startBtn"><span lang="zh-Hant">2. 開啟想法牆</span><span lang="en">2. Open the wall</span></button>
+<button id="newRoom"><span lang="zh-Hant">換一個房間</span><span lang="en">New room</span></button>
+</div>
+<p class="note" style="margin-top:14px"><span lang="zh-Hant">提醒學生：只寫名字或組別，不要留下電話、地址等個人資料。留言會存進老師的 Google 試算表，老師可以隨時刪除。</span><span lang="en">Remind students: first name or group number only, no phone numbers or addresses. Posts go into the teacher's Google Sheet, where the teacher can delete them at any time.</span></p>
+<details class="box" id="setupBox" style="margin-top:18px"><summary style="font-weight:700;cursor:pointer"><span lang="zh-Hant">⚙ 第一次使用：連結 Google 試算表（約 5 分鐘）</span><span lang="en">⚙ First time: connect a Google Sheet (about 5 minutes)</span></summary>
+<ol style="padding-left:1.2em;font-size:18px;margin-top:10px">
+<li><span lang="zh-Hant">在 Google 雲端硬碟建立一個新的 Google 試算表。</span><span lang="en">Create a new Google Sheet in Google Drive.</span></li>
+<li><span lang="zh-Hant">點「擴充功能 → Apps Script」，刪掉原本的內容，貼上下方程式碼，按儲存。</span><span lang="en">Click Extensions → Apps Script, delete what is there, paste the code below and save.</span></li>
+<li><span lang="zh-Hant">按「部署 → 新增部署作業」，類型選「網頁應用程式」，執行身分選「我」，存取權選「所有人」，按部署並允許權限。</span><span lang="en">Click Deploy → New deployment, choose "Web app", Execute as "Me", Who has access "Anyone", then Deploy and allow the permissions.</span></li>
+<li><span lang="zh-Hant">複製「網頁應用程式網址」（結尾是 /exec），貼到下面，按「測試連線」。</span><span lang="en">Copy the Web app URL (it ends in /exec), paste it below and press "Test connection".</span></li>
+</ol>
+<button id="copyCode" type="button">📋 <span lang="zh-Hant">複製程式碼</span><span lang="en">Copy the code</span></button>
+<pre id="gsCode" style="max-height:180px;overflow:auto;background:var(--sea);border-radius:10px;padding:10px;font-size:13px;margin:10px 0"></pre>
+<label for="apiUrl"><span lang="zh-Hant">網頁應用程式網址</span><span lang="en">Web app URL</span></label>
+<input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url">
+<div class="row" style="margin-top:10px"><button id="apiTest" type="button"><span lang="zh-Hant">測試連線</span><span lang="en">Test connection</span></button><span class="note" id="apiMsg"></span></div>
+<p class="note" style="margin-top:8px"><span lang="zh-Hant">網址會記在這台電腦的瀏覽器，下次不用再設定。</span><span lang="en">The URL is remembered in this browser, so you only do this once.</span></p>
+</details>
+<details class="box" style="margin-top:18px"><summary style="font-weight:700;cursor:pointer"><span lang="zh-Hant">想改用 Padlet 或 Google 表單？</span><span lang="en">Using Padlet or Google Forms instead?</span></summary>
+<p style="margin-top:10px"><span lang="zh-Hant">貼上網址，就能產生 QR code 給學生掃描。</span><span lang="en">Paste the link to turn it into a QR code.</span></p>
+<input id="extUrl" placeholder="https://padlet.com/..." inputmode="url">
+<button style="margin-top:10px" id="extBtn"><span lang="zh-Hant">產生 QR code</span><span lang="en">Make QR code</span></button>
+</details>
+</div>
+<div>
+<p id="prompt"></p>
+<div class="row" style="align-items:start;gap:20px">
+<div class="qrbox" style="flex:0 1 380px">
+<div id="qr" role="img" aria-label="QR code"></div>
+<div><span lang="zh-Hant">房間代碼</span><span lang="en">Room code</span></div>
+<div class="code" id="roomCode">—</div>
+<div class="url" id="joinUrl"></div>
+</div>
+<div style="flex:1 1 220px">
+<div class="msg" id="count"></div>
+<div class="row">
+<button id="fullBtn"><span lang="zh-Hant">全螢幕</span><span lang="en">Full screen</span></button>
+<button id="copyBtn"><span lang="zh-Hant">複製全部留言</span><span lang="en">Copy all posts</span></button>
+<button id="qrToggle"><span lang="zh-Hant">隱藏 QR</span><span lang="en">Hide QR</span></button>
+</div>
+<p class="note" id="pollStatus" style="margin-top:12px"></p>
+</div>
+</div>
+<div class="cards" id="cards" style="margin-top:22px" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+</div>
+
+<!-- ===== Student view ===== -->
+<div id="studentView" hidden>
+<section><div class="wrap stud">
+<span class="tag"><span lang="zh-Hant">學生發表區</span><span lang="en">Share your idea</span></span>
+<h2 id="sPrompt"></h2>
+<form id="sForm">
+<label for="sName"><span lang="zh-Hant">名字或組別（可留空）</span><span lang="en">First name or group (optional)</span></label>
+<input id="sName" maxlength="24" autocomplete="off" placeholder="Group 3">
+<label for="sText"><span lang="zh-Hant">你的想法（中英文都可以）</span><span lang="en">Your idea (English or Chinese)</span></label>
+<textarea id="sText" maxlength="280" required placeholder="I think Hector is a hero because..."></textarea>
+<div class="row" style="justify-content:space-between;margin-top:6px"><span class="note" id="sLeft">280</span>
+<button class="pri" type="submit" id="sSend"><span lang="zh-Hant">送出</span><span lang="en">Post</span></button></div>
+</form>
+<div class="status" id="sStatus" hidden></div>
+<div class="box" style="margin-top:22px"><b><span lang="zh-Hant">句型幫手</span><span lang="en">Sentence starters</span></b>
+<p style="margin:8px 0 0" class="cz">I think … because … · In my opinion, … · I agree / disagree with … · If I were …, I would … · The most interesting part is …</p></div>
+</div></section>
+</div>
+
+<footer><div class="wrap"><span lang="zh-Hant">希臘羅馬神話樂園・課堂活動</span><span lang="en">Greek &amp; Roman Mythology · Classroom activities</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const GH='https://misteryun25.github.io/classroom-tools/greek-myth/wall.html';
+const GS="/**\n * MYTHOS Idea Wall \u2013 Google Apps Script backend\n * 1. Create a new Google Sheet.  2. Extensions \u2192 Apps Script, delete everything, paste this code, Save.\n * 3. Deploy \u2192 New deployment \u2192 type \"Web app\" \u2192 Execute as: Me \u2192 Who has access: Anyone \u2192 Deploy.\n * 4. Allow the permissions, copy the Web app URL (ends with /exec) and paste it into the Idea Wall page.\n * Posts are saved in the sheet \"wall\" in your own Google Drive.\n */\nfunction doGet(e) {\n  var p = (e && e.parameter) || {};\n  var ss = SpreadsheetApp.getActive();\n  var sh = ss.getSheetByName('wall') || ss.insertSheet('wall');\n  var out = { ok: true };\n  var clean = function (s, n) {\n    s = String(s || '').slice(0, n);\n    return /^[=+\\-@]/.test(s) ? \"'\" + s : s;   // stop text being read as a formula\n  };\n  if (p.action === 'post') {\n    var room = 'R-' + String(p.room || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);\n    var t = clean(p.t, 280), n = clean(p.n, 24);\n    if (room.length > 2 && t) {\n      var lock = LockService.getScriptLock();\n      lock.waitLock(5000);\n      sh.appendRow([Date.now(), room, n, t]);\n      lock.releaseLock();\n    } else { out.ok = false; }\n  } else if (p.action === 'list') {\n    var r = 'R-' + String(p.room || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);\n    var since = Number(p.since || 0);\n    var last = sh.getLastRow();\n    var rows = last ? sh.getRange(1, 1, last, 4).getValues() : [];\n    out.posts = [];\n    for (var i = 0; i \u003c rows.length; i++) {\n      if (rows[i][1] === r && Number(rows[i][0]) > since) {\n        out.posts.push({ id: String(rows[i][0]) + '-' + i, time: Number(rows[i][0]), n: String(rows[i][2]).replace(/^'/, ''), t: String(rows[i][3]).replace(/^'/, '') });\n      }\n    }\n  } else {\n    out.hello = 'MYTHOS idea wall is ready';\n  }\n  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+const presets=[
+['阿基里斯是英雄嗎？為什麼？','Is Achilles a hero? Why or why not?'],
+['如果你是帕里斯，你會把金蘋果給誰？','If you were Paris, who would you give the golden apple to?'],
+['赫克托為什麼還是走出城門迎戰？','Why does Hector go out to fight even though he might die?'],
+['普里阿摩斯向阿基里斯求回兒子的遺體，你有什麼感受？','How do you feel when Priam begs Achilles for his son\'s body?'],
+['你最想得到哪一位神明的幫助？為什麼？','Which god would you most like to help you? Why?'],
+['神話故事想告訴我們什麼道理？','What lesson does today\'s myth teach us?'],
+['給報告組別的回饋：兩個優點＋一個建議','Feedback for the group: two stars and a wish'],
+['今天學到的一個新英文單字','One new English word I learned today']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const rnd=()=>Array.from({length:5},()=> 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
+const apiOk=u=>/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u||'');
+const call=async(api,params)=>{const r=await fetch(api+(api.includes('?')?'&':'?')+new URLSearchParams(params),{redirect:'follow',cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j.ok)throw new Error('refused');return j};
+const colors=['#1f56c4','#e0612a','#2e9e5b','#7a3fb0','#d4508a','#0d8a9a','#b8860b','#c0392b'];
+const colorOf=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
+
+/* ---------- Student ---------- */
+if(P.get('room')&&!P.get('host')){
+  $('teacherView').hidden=true;$('studentView').hidden=false;document.querySelector('nav.top').querySelectorAll('a').forEach(a=>a.hidden=true);
+  const room=P.get('room').replace(/[^A-Za-z0-9]/g,'').slice(0,8);
+  if(!apiOk(P.get('api'))){$('sForm').hidden=true;const st=$('sStatus');st.hidden=false;st.textContent=getLang()==='en'?'This QR code is missing the wall link. Ask your teacher to set up the wall again.':'這個 QR code 缺少想法牆連結，請老師重新設定想法牆。'}
+  $('sPrompt').textContent=P.get('q')||'Share your idea!';
+  let last=0;
+  $('sText').addEventListener('input',()=>$('sLeft').textContent=280-$('sText').value.length);
+  $('sForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const t=$('sText').value.trim();if(!t)return;
+    const st=$('sStatus');st.hidden=false;
+    if(Date.now()-last<8000){st.textContent=getLang()==='en'?'Please wait a few seconds before posting again.':'請等幾秒再送出下一則。';return}
+    $('sSend').disabled=true;st.textContent=getLang()==='en'?'Sending…':'送出中…';
+    try{
+      await call(P.get('api'),{action:'post',room,n:$('sName').value.trim().slice(0,24),t:t.slice(0,280)});
+      last=Date.now();$('sText').value='';$('sLeft').textContent=280;
+      st.textContent=getLang()==='en'?'✔ Posted! Look at the big screen. You can post again.':'✔ 已送出！請看大螢幕，你也可以再寫一則。';
+    }catch(err){st.textContent=getLang()==='en'?'Could not send. Check your internet connection and try again.':'送不出去，請確認網路連線後再試一次。'}
+    $('sSend').disabled=false;
+  });
+}else{
+/* ---------- Teacher ---------- */
+  $('preset').innerHTML=presets.map((p,i)=>`<option value="${i}">${esc(p[0])} / ${esc(p[1])}</option>`).join('');
+  let room=(P.get('room')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,8)||rnd();
+  let q=P.get('q')||'';let posts=new Map(),since=0,timer=null,hidden=new Set(),fails=0;
+  let api=P.get('api')||'';try{api=api||localStorage.getItem('wall-api')||''}catch(e){}
+  $('apiUrl').value=api;$('gsCode').textContent=GS;if(!apiOk(api))$('setupBox').open=true;
+  try{hidden=new Set(JSON.parse(localStorage.getItem('wall-hidden-'+room)||'[]'))}catch(e){}
+  const question=()=>$('custom').value.trim()||presets[+$('preset').value][getLang()==='en'?1:0];
+  function joinLink(){
+    const base=/^https?:/.test(location.protocol)&&location.hostname.endsWith('github.io')?location.origin+location.pathname:GH;
+    return base+'?room='+room+'&lang='+getLang()+'&q='+encodeURIComponent(q)+'&api='+encodeURIComponent(api);
+  }
+  function drawQR(url){
+    $('qr').innerHTML='';
+    if(window.QRCode)new QRCode($('qr'),{text:url,width:340,height:340,correctLevel:QRCode.CorrectLevel.M});
+    else $('qr').textContent='QR library could not load';
+  }
+  function render(){
+    const list=[...posts.values()].filter(p=>!hidden.has(p.id)).sort((a,b)=>a.time-b.time);
+    $('cards').innerHTML=list.map(p=>`<div class="card" style="--c:${colorOf(p.n||'?')}"><p>${esc(p.t)}</p><small>${esc(p.n||(getLang()==='en'?'Anonymous':'匿名'))} · ${new Date(p.time*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</small><button data-id="${esc(p.id)}" aria-label="hide">${getLang()==='en'?'Hide':'隱藏'}</button></div>`).join('');
+    $('count').textContent=(getLang()==='en'?'Posts: ':'留言數：')+list.length;
+  }
+  async function poll(){
+    try{
+      const j=await call(api,{action:'list',room,since});let changed=false;
+      for(const m of j.posts||[]){
+        if(posts.has(m.id))continue;
+        posts.set(m.id,{id:String(m.id),time:Math.round(m.time/1000),n:String(m.n||'').slice(0,24),t:String(m.t||'').slice(0,280)});since=Math.max(since,m.time);changed=true;
+      }
+      fails=0;$('envWarn').hidden=true;
+      $('pollStatus').textContent=(getLang()==='en'?'Live · updated ':'即時更新中 · ')+new Date().toLocaleTimeString();
+      if(changed)render();
+    }catch(e){
+      fails++;
+      if(fails>=2){$('envWarn').hidden=false;$('envWarn').innerHTML=getLang()==='en'
+        ?`The wall cannot reach your Google Sheet. Check the Web app URL in the setup box, and open the <a href="${GH}" target="_blank" rel="noopener">GitHub version of the Idea Wall</a> (the Claude preview cannot connect). You can still use the Padlet / Google Forms QR option.`
+        :`想法牆連不到你的 Google 試算表。請檢查設定區的網頁應用程式網址，並使用 <a href="${GH}" target="_blank" rel="noopener">GitHub 版想法牆</a>（Claude 預覽頁面無法連線）。你仍可使用「Padlet / Google 表單」產生 QR code。`}
+      $('pollStatus').textContent=getLang()==='en'?'Reconnecting…':'重新連線中…';
+    }
+  }
+  function start(){
+    if(!apiOk(api)){$('setupBox').open=true;$('apiMsg').textContent=getLang()==='en'?'Paste your Web app URL first.':'請先貼上網頁應用程式網址。';$('setupBox').scrollIntoView({behavior:'smooth'});return}
+    q=question();$('prompt').textContent=q;$('roomCode').textContent=room;
+    const url=joinLink();$('joinUrl').textContent=url;drawQR(url);
+    clearInterval(timer);poll();timer=setInterval(poll,3000);
+    try{history.replaceState(null,'','?room='+room+'&host=1&lang='+getLang()+'&q='+encodeURIComponent(q))}catch(e){}
+  }
+  $('startBtn').onclick=start;
+  $('newRoom').onclick=()=>{room=rnd();posts.clear();since=0;hidden.clear();render();start()};
+  $('apiUrl').addEventListener('change',()=>{api=$('apiUrl').value.trim();try{localStorage.setItem('wall-api',api)}catch(e){}});
+  $('apiTest').onclick=async()=>{api=$('apiUrl').value.trim();try{localStorage.setItem('wall-api',api)}catch(e){}
+    if(!apiOk(api)){$('apiMsg').textContent=getLang()==='en'?'The URL should start with https://script.google.com/':'網址應該以 https://script.google.com/ 開頭';return}
+    $('apiMsg').textContent='…';try{await call(api,{});$('apiMsg').textContent=getLang()==='en'?'✔ Connected! Now open the wall.':'✔ 連線成功！可以開啟想法牆了。'}catch(e){$('apiMsg').textContent=getLang()==='en'?'✘ Could not connect. Check that access is set to "Anyone", or open the GitHub version of this page.':'✘ 連線失敗。請確認存取權是「所有人」，或改用 GitHub 版頁面。'}};
+  $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(GS);$('copyCode').lastElementChild.textContent='✔'}catch(e){}};
+  $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;hidden.add(b.dataset.id);try{localStorage.setItem('wall-hidden-'+room,JSON.stringify([...hidden]))}catch(err){}render()});
+  $('fullBtn').onclick=()=>{document.body.classList.toggle('full');try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+  $('qrToggle').onclick=()=>{const b=document.querySelector('.qrbox');b.hidden=!b.hidden};
+  $('copyBtn').onclick=async()=>{
+    const txt=[...posts.values()].filter(p=>!hidden.has(p.id)).map(p=>`${p.n||'-'}: ${p.t}`).join('\n');
+    try{await navigator.clipboard.writeText(q+'\n\n'+txt);$('copyBtn').lastElementChild.textContent='✔ Copied'}catch(e){}
+  };
+  $('extBtn').onclick=()=>{const u=$('extUrl').value.trim();if(/^https:\/\//.test(u)){drawQR(u);$('joinUrl').textContent=u;$('roomCode').textContent='LINK';clearInterval(timer)}};
+  document.addEventListener('langchange',()=>{if(!$('custom').value.trim()&&timer){start()}render()});
+  if(P.get('host')){if(q)$('custom').value=q;start()}else{$('roomCode').textContent=room;$('prompt').textContent=getLang()==='en'?'Choose a question, then press “Open the wall”.':'選好題目後，按「開啟想法牆」。'}
+}
+}
+</script>
+</body>
+</html>
