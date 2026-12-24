@@ -484,6 +484,26 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
 .bgrank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .bgrank li{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:12px 16px;background:var(--bg);border-left:8px solid var(--tc);font-size:calc(22px * var(--fs));font-weight:800}
 .bgrank li span{color:var(--tc)}
+#v-bingo .g5card .bgq{font-size:calc(clamp(24px,3.6vw,32px) * var(--fs));font-weight:800;line-height:1.35;font-family:var(--display)}
+
+
+/* ================= 三關擂台 ================= */
+.views2{flex-direction:column;gap:6px;padding:8px}
+.vgroup{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+.vlabel{flex:0 0 100%;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.06em;color:var(--amber);padding:2px 6px}
+.vgroup button{flex:1 1 0;min-width:8em;line-height:1.25}
+.vgroup button small{display:block;font-size:calc(12px * var(--fs));color:var(--amber);font-weight:800}
+.vgroup button[aria-current="true"] small{color:#FFD9A8}
+.views2 .vgroup:first-child button{font-size:calc(18px * var(--fs));padding:12px 8px;border:2px solid var(--line)}
+.vsub{border-top:1.5px dashed var(--line);padding-top:6px}
+.vsub button{font-size:calc(14px * var(--fs))!important;padding:7px 6px!important}
+.arena{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--amber-soft);border:2px solid var(--amber);border-radius:14px;padding:10px 14px;font-size:calc(17px * var(--fs))}
+.arena .stp{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--muted)}
+.arena .stp b{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.arena .stp.on{color:var(--amber)}.arena .stp.on b{background:var(--amber);border-color:var(--amber);color:var(--paper)}
+.arena .stp.done b{background:var(--good);border-color:var(--good);color:var(--paper)}
+.arena i{color:var(--muted);font-style:normal}
+.arena .tot{font-size:calc(15px * var(--fs));color:var(--ink)}
 
 .hud .objective span{display:inline-block;background:var(--world-glass);color:var(--world-ink);border-radius:999px;padding:6px 16px;max-width:100%}
 </style>
@@ -493,7 +513,7 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
     <div>
       <div class="tag">Grade 9 · Book 5 · Unit 4 &amp; Unit 5 · U5 Bingo</div>
       <h1>九年級英語 <em>B5 教學網站</em></h1>
-      <p class="sub">U4 Do You Know Where the File Is? · U5 The Man Who Shook Hands with Me Is My Favorite Star · U5 賓果連線</p>
+      <p class="sub">🏆 U5 三關擂台：第一關 吊死鬼單字 → 第二關 文法教室 → 第三關 國教 Bingo＋課文討論 · 另有 U4 複習</p>
     </div>
     <div class="stats"><div class="fsz" role="group" aria-label="字體大小"><button id="fsDown" title="字體縮小">A−</button><button id="fsUp" title="字體放大">A+</button></div><button class="btn" id="pageFull">全螢幕</button>
       <div class="stat"><b id="sStreak">0</b><span>連續答對</span></div>
@@ -501,13 +521,17 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
     </div>
   </header>
 
-  <nav class="views" id="views">
-    <button data-v="words">U4 吊死鬼單字</button>
-    <button data-v="read">U4 3D 智慧之家</button>
-    <button data-v="games">U4 搶答擂台</button>
-    <button data-v="grammar">U5 文法教室</button>
-    <button data-v="bingo">🎯 U5 賓果連線</button>
+  <nav class="views views2" id="views">
+    <div class="vgroup"><span class="vlabel">🏆 U5 三關擂台</span>
+      <button data-v="s1"><small>第一關</small>吊死鬼單字</button>
+      <button data-v="s2"><small>第二關</small>文法教室</button>
+      <button data-v="s3"><small>第三關</small>國教 Bingo＋課文討論</button></div>
+    <div class="vgroup vsub"><span class="vlabel">U4 複習</span>
+      <button data-v="u4words">吊死鬼單字</button>
+      <button data-v="read">3D 智慧之家</button>
+      <button data-v="games">搶答擂台</button></div>
   </nav>
+  <div class="arena" id="arena" hidden></div>
   <section class="teams">
     <div class="row"><span class="label" style="margin:0">班級競賽</span>
       <div class="seg" id="tcount"><button data-n="0">個人練習</button><button data-n="2">2 隊</button><button data-n="3">3 隊</button><button data-n="4">4 隊</button><button data-n="5">5 隊</button><button data-n="6">6 隊</button></div>
@@ -564,6 +588,38 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const DECKS = {
+ u5a:{unit:"u5",name:"U5 Words",zh:"課本單字 16 字",items:[
+  ["arrive","v.","抵達","to get to a place","The three friends arrived at the comic con at ten in the morning."],
+  ["planet","n.","行星","a large round thing in space that moves around a star","Earth is the planet which has water and life."],
+  ["uniform","n.","制服","special clothes that students or workers wear","The girl in a school uniform has a tail."],
+  ["tail","n.","尾巴","the part at the back of an animal's body","Zac picked up the tail and asked the girl if it belonged to her."],
+  ["belong","v.","屬於","to be owned by someone","Zac asked the girl if the tail belonged to her."],
+  ["main","adj.","主要的","most important","Who is the main character of the story?"],
+  ["restroom","n.","洗手間","a room with toilets in a public place","Excuse me, where is the restroom?"],
+  ["square","adj.","正方形的","having four equal sides","She has a square box in her hand."],
+  ["neighbor","n.","鄰居","someone who lives very close to you","Mia went to a comic con with her neighbor Tom."],
+  ["foreigner","n.","外國人","a person who comes from another country","Mia found a wallet that belonged to a foreigner."],
+  ["hobby","n.","嗜好","something you like to do in your free time","My hobby is cosplaying."],
+  ["shopkeeper","n.","店主","a person who owns or runs a shop","A shopkeeper is a person who owns or runs a shop."],
+  ["prize","n.","獎","something you get for winning","The girl in the yellow dress won the first prize."],
+  ["knowledge","n.","知識","the things that you know","Ann has a great knowledge of English."],
+  ["theme","n.","主題","the main idea of something","What is the theme of this comic con?"],
+  ["artist","n.","藝術家","a person who draws or makes art","He became an artist after college."]]},
+ u5b:{unit:"u5",name:"U5 Comic Con",zh:"漫畫展與片語 14 字",items:[
+  ["cosplayer","n.","角色扮演者","someone who dresses up as a character from a movie or a comic book","I want to be a cosplayer."],
+  ["costume","n.","戲服、服裝","special clothes that make you look like someone else","Tom was the boy in a black costume."],
+  ["booth","n.","攤位","a small place where people sell or show things","They saw a long line that led to a booth."],
+  ["businessman","n.","商人","someone who works in business","He is a successful businessman."],
+  ["dictionary","n.","字典","a book that explains the meanings of words","I want a dictionary which has many pictures."],
+  ["workbook","n.","練習本","a book that has questions and exercises","Open your workbook to page ten."],
+  ["notice","v.","注意到","to see or hear something","Her tail fell off, but she didn't notice that."],
+  ["public","n.","大眾","all the people","Shinkai Makoto is very popular with the public."],
+  ["hug","n.","擁抱","holding someone close in your arms","Shin got a hug from Peter Matthew."],
+  ["key","n.","關鍵","the most important thing","The story is one key to the movie's success."],
+  ["go on","phr.","發生","to happen","What is going on there?"],
+  ["take over","phr.","接管","to start doing a job that someone else did","His parents wanted him to take over the family business."],
+  ["lead","v.","通往","to go to a place","Look at the line that leads to that booth."],
+  ["bow tie","n.","領結","a tie in the shape of a bow","The woman is going to buy the bow tie which has blue dots on it."]]},
  dlg:{name:"Dialogue",zh:"對話字彙 15 字",items:[
   ["gate","n.","大門","a door in a wall or fence outside a building","People can't get into the building because the gate isn't open."],
   ["file","n.","檔案","a place on a computer where you keep your work","Ela couldn't remember where she saved her file."],
@@ -614,13 +670,14 @@ const DECKS = {
   ["lock","n.","鎖","a thing that keeps a door closed","With a smart door lock, I can open the door without a key."]]}
 };
 const MODES=["hang"];
-let state={deck:"dlg",mode:"hang",streak:0};
-try{const s=JSON.parse(localStorage.getItem("b5u4words")||"{}");if(DECKS[s.deck])state.deck=s.deck;if(MODES.includes(s.mode))state.mode=s.mode}catch(e){}
+let state={deck:"u5a",mode:"hang",streak:0,unit:"u5"};
+const unitOf=d=>d.unit||"u4";
+try{const s=JSON.parse(localStorage.getItem("b5u4words")||"{}");if(DECKS[s.deck])state.deck=s.deck;if(s.unit==="u4"||s.unit==="u5")state.unit=s.unit;if(MODES.includes(s.mode))state.mode=s.mode}catch(e){}
 const $=s=>document.querySelector(s), stage=$("#stage");
-const pool=()=>state.deck==="all"?Object.values(DECKS).flatMap(d=>d.items):DECKS[state.deck].items;
+const pool=()=>state.deck==="all"?Object.values(DECKS).filter(d=>unitOf(d)===state.unit).flatMap(d=>d.items):DECKS[state.deck].items;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function save(){try{localStorage.setItem("b5u4words",JSON.stringify({deck:state.deck,mode:state.mode}))}catch(e){}}
+function save(){try{localStorage.setItem("b5u4words",JSON.stringify({deck:state.deck,mode:state.mode,unit:state.unit}))}catch(e){}}
 function bestKey(){return "b5u4best-"+state.mode+"-"+state.deck}
 function getBest(){try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}}
 function setBest(v,lowerIsBetter){const b=getBest();if(!b||(lowerIsBetter?v<b:v>b)){try{localStorage.setItem(bestKey(),v)}catch(e){}}updateStats()}
@@ -629,8 +686,8 @@ function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.r
 function markEx(ex,w){if(!ex)return"";const stem=w.split(" ")[0].replace(/e$|y$/,"").slice(0,Math.max(3,w.length-2));return esc(ex).replace(new RegExp("\\b("+stem.replace(/[-]/g,"\\-")+"[a-z-]*)","i"),"<mark>$1</mark>")}
 
 function renderDecks(){
-  const el=$("#decks");const total=Object.values(DECKS).reduce((n,d)=>n+d.items.length,0);
-  const list=[...Object.entries(DECKS).map(([k,d])=>[k,d.zh.replace(/\s?\d+.*/,""),d.items.length]),["all","全部混合",total]];
+  const el=$("#decks");const E=Object.entries(DECKS).filter(([k,d])=>unitOf(d)===state.unit);const total=E.reduce((n,[k,d])=>n+d.items.length,0);
+  const list=[...E.map(([k,d])=>[k,d.zh.replace(/\s?\d+.*/,""),d.items.length]),["all","全部混合",total]];
   el.innerHTML=list.map(([k,n,c])=>`<button class="chip" data-d="${k}" aria-pressed="${k===state.deck}">${n}<small>${c}</small></button>`).join("");
   el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.deck=b.dataset.d;save();renderDecks();render()});
 }
@@ -653,7 +710,7 @@ function renderTeams(){
   g.querySelectorAll(".team").forEach(c=>{const i=+c.dataset.i;
     c.querySelector("input").onchange=e=>{teams.names[i]=e.target.value||TEAMDEF[i];saveT();if(window.__bgRefresh)window.__bgRefresh()};
     c.querySelectorAll(".mini").forEach(b=>b.onclick=()=>{if(b.dataset.a==="go")teams.cur=i;else teams.score[i]=Math.max(0,teams.score[i]+(+b.dataset.a));saveT();renderTeams()})});
-  if(window.__bgRefresh)window.__bgRefresh();
+  if(window.__bgRefresh)window.__bgRefresh();if(typeof renderArena==="function"&&$("#arena")&&!$("#arena").hidden)renderArena(curView);
 }
 function award(p){if(!teams.n)return;teams.score[teams.cur]+=p;saveT();renderTeams();
   const c=document.querySelector(`.team[data-i="${teams.cur}"] .tscore`);if(c){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
@@ -679,7 +736,7 @@ function drawWheel(){const cv=$("#wheelcv"),g=cv.getContext("2d"),R=cv.width/2,s
     g.save();g.translate(R,R);g.rotate(a0+st/2);g.textAlign="right";g.textBaseline="middle";g.fillStyle="#fff";g.font=`800 ${k==="bomb"?30:t.length>4?23:26}px "Bricolage Grotesque","Noto Sans TC",sans-serif`;g.fillText(t,R-26,0);g.restore()});
   g.beginPath();g.arc(R,R,44,0,7);g.fillStyle="#fff";g.fill();g.beginPath();g.arc(R,R,30,0,7);g.fillStyle="#1D2a23";g.fill()}
 function wtone(f,d,at,vol=.12){try{wtone.a=wtone.a||new (window.AudioContext||window.webkitAudioContext)();const a=wtone.a,o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+at;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function wheelTick(ti){if(!teams.n||!wheelAuto||wheelOpen)return;sinceWheel++;if(sinceWheel>=3&&(Math.random()<.3||sinceWheel>=7))setTimeout(()=>openWheel(ti),900)}
+function wheelTick(ti){if(!teams.n||!wheelAuto||wheelOpen)return;sinceWheel++;if(sinceWheel>=2&&(Math.random()<.5||sinceWheel>=4))setTimeout(()=>openWheel(ti),900)}
 function tname(i){return `<b style="color:var(--t${i+1})">${esc(teams.names[i])}</b>`}
 function openWheel(ti){if(wheelOpen||!teams.n)return;wheelOpen=true;sinceWheel=0;wheelWho=Math.min(ti,teams.n-1);const ov=$("#wheelov");ov.hidden=false;ov.classList.remove("boom");drawWheel();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWheel);
@@ -931,13 +988,22 @@ document.addEventListener("keydown",e=>{if($("#v-games").hidden||wheelOpen||e.ta
   if(/^[1-6]$/.test(e.key))bzBuzz(+e.key-1);else if(e.key==="Enter"&&bz.phase==="done"){e.preventDefault();bzNew()}else if(e.key==="Enter"&&bz.phase==="idle"&&$("#bzgo")){e.preventDefault();bzNew()}});
 
 /* ================= 分頁切換 ================= */
-let curView="words";
-function showView(v){curView=v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
-  ["words","read","games","grammar","bingo"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="bingo")BINGO.show();document.querySelector("section.teams").hidden=v==="bingo";
-  if(v==="read")init3D();if(v==="games")initBuzz();if(v==="grammar")G5.show();else G5.hide();
+let curView="s1";
+const VALIAS={s1:"words",u4words:"words",s2:"grammar",s3:"bingo"},STAGES=[["s1","吊死鬼單字"],["s2","文法教室"],["s3","國教 Bingo＋課文討論"]];
+function renderArena(v){const a=$("#arena"),si=STAGES.findIndex(s=>s[0]===v);a.hidden=si<0;if(si<0)return;
+  a.innerHTML=STAGES.map(([k,n],i)=>`<span class="stp ${i===si?"on":i<si?"done":""}"><b>${i<si?"✓":i+1}</b>第${"一二三"[i]}關 ${n}</span>`).join("<i>→</i>")
+   +`<span class="spacer"></span>${teams.n?`<span class="tot">${Array.from({length:teams.n},(_,i)=>`<b style="color:var(--t${i+1})">${esc(teams.names[i])}</b> ${teams.score[i]}`).join("　")}</span>`:""}`
+   +(si<2?`<button class="btn primary" id="arnext">前往第${"二三"[si]}關 →</button>`:"");
+  const nx=$("#arnext");if(nx)nx.onclick=()=>{showView(STAGES[si+1][0]);$("#arena").scrollIntoView({block:"start",behavior:"smooth"})}}
+function showView(v){if(!VALIAS[v]&&!["read","games"].includes(v))v=v==="words"?"u4words":v==="grammar"?"s2":v==="bingo"?"s3":"s1";
+  curView=v;const real=VALIAS[v]||v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  if(real==="words"){const u=v==="s1"?"u5":"u4";if(state.unit!==u){state.unit=u;const d=DECKS[state.deck];if(!d||unitOf(d)!==u)state.deck=Object.keys(DECKS).find(k=>unitOf(DECKS[k])===u);save();renderDecks();render()}}
+  if(STAGES.some(s=>s[0]===v)&&(teams.n<3||teams.n>4)){teams.n=3;teams.cur=0;saveT();renderTeams()}
+  ["words","read","games","grammar","bingo"].forEach(x=>$("#v-"+x).hidden=x!==real);if(real==="bingo")BINGO.show();document.querySelector("section.teams").hidden=real==="bingo";
+  if(real==="read")init3D();if(real==="games")initBuzz();if(real==="grammar")G5.show();else G5.hide();renderArena(v);
   try{localStorage.setItem("b5u4view",v)}catch(e){}}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
-try{const v=localStorage.getItem("b5u4view");if(["words","read","games","grammar","bingo"].includes(v))curView=v}catch(e){}
+try{const v=localStorage.getItem("b5u4view");if(["s1","s2","s3","u4words","read","games"].includes(v))curView=v}catch(e){}
 
 /* ================= 3D 課文探索：Noodle Smart House ================= */
 
@@ -1801,12 +1867,44 @@ function draw(cat){const pool=CATS[cat].pool();S.used[cat]=S.used[cat]||[];if(S.
  const left=pool.map((_,k)=>k).filter(k=>!S.used[cat].includes(k));const k=left[Math.random()*left.length|0];S.used[cat].push(k);save();return pool[k]}
 function ensureTeams(){if(teams.n<3||teams.n>4){teams.n=3;teams.cur=0;saveT();renderTeams()}}
 
-function render(){ensureTeams();const v=$("#v-bingo");const n=S.size;
+const TALK=[
+ ["What is a comic con? Have you ever been to one? Which character would you dress up as?","什麼是漫畫展？你去過嗎？你想扮成哪個角色？","I would dress up as ___, the character who ___."],
+ ["Zac found a tail that belonged to a girl. What would you do if you found something that belonged to a stranger?","Zac 撿到女孩的尾巴。如果你撿到陌生人的東西，你會怎麼做？","If I found a ___ that belonged to ___, I would ___."],
+ ["Choose one person in your group. Describe him or her with in / with, and let the class guess who.","選一位組員，用 in / with 描述他，讓全班猜是誰。","The person in ___ with ___ is ___."],
+ ["Shinkai Makoto's parents wanted him to take over the family business, but he became an artist. Should children follow their parents' plans or their own dreams?","新海誠的父母希望他接手家業，他卻成為藝術家。孩子該聽父母安排，還是追自己的夢想？","I think students who ___ should ___ because ___."],
+ ["Your Name became the anime movie that made the most money at the time. Why do you think it was so popular?","《你的名字》曾是最賣座的動畫電影。你覺得它為什麼這麼受歡迎？","The story is the key to its success because ___."],
+ ["Mia gave the wallet back and became \"the hero of the day.\" What makes someone a hero in daily life?","Mia 歸還錢包，成了「今日英雄」。生活中怎樣的人算是英雄？","A hero is a person who ___."],
+ ["Foreign visitors are coming to our school. Which place would you show them? Why?","有外國訪客要來學校，你會帶他們看哪裡？為什麼？","I would show them the ___ which ___."],
+ ["Tabi is our ambassador cat. Design a new costume for Tabi for the next comic con.","Tabi 是我們的大使貓。幫 Tabi 設計下一次漫畫展的造型。","Tabi will be the cat in ___ with ___."],
+ ["What hobby would you like to share with students from other countries?","你想跟其他國家的學生分享什麼嗜好？","My hobby is ___. It is a hobby that ___."],
+ ["Who is a person who inspires you? It can be an artist, a writer or a singer.","誰是啟發你的人？可以是藝術家、作家或歌手。","___ is the ___ who ___."],
+ ["Plan a booth for our school's international day. What is at your booth?","為學校國際日設計一個攤位。你的攤位有什麼？","Our booth is the one with ___. Students who visit it can ___."],
+ ["Anime from Japan is popular around the world. Which story from Taiwan or Vietnam should more people know?","日本動畫風靡全球。哪一個臺灣或越南的故事值得更多人知道？","I want to share a story that ___."]];
+let talk={i:-1,used:[],tid:null,left:0};
+function rndWheel(i){if(wheelAuto&&!wheelOpen){sinceWheel++;if(sinceWheel>=2&&(Math.random()<.5||sinceWheel>=4)){openWheel(i);watchWheel();return true}}return false}
+function tabs(){return `<div class="seg bgtabs" id="bgtabs"><button data-t="bingo" aria-pressed="${S.tab!=="talk"}">🎯 國教 Bingo</button><button data-t="talk" aria-pressed="${S.tab==="talk"}">💬 課文討論</button></div>`}
+function bindTabs(){document.querySelectorAll("#bgtabs button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;save();render()})}
+function talkStop(){clearInterval(talk.tid);talk.tid=null}
+function renderTalk(){const v=$("#v-bingo");const c=talk.i>=0?TALK[talk.i]:null;
+ v.innerHTML=`<div class="bgbar">${tabs()}<span class="label">隊伍</span><div class="seg" id="bgteams">${[3,4].map(k=>`<button data-n="${k}" aria-pressed="${teams.n===k}">${k} 隊</button>`).join("")}</div><span class="spacer"></span><button class="btn" id="bgwh">🎡 大輪盤</button><button class="btn" id="bgend">結算</button></div>
+ <div class="bgmain"><div class="g5card">${c?`<div class="bghead"><span>討論卡 ${talk.used.length} / ${TALK.length}</span><span class="spacer"></span><span class="g5timer" id="tkt">${talk.tid?"⏱ "+talk.left:""}</span></div>
+   <div class="bgq">${esc(c[0])}</div><div class="g5qzh" style="font-size:calc(20px * var(--fs))">${esc(c[1])}</div>
+   <div class="g5note">💡 句型提示：<b>${esc(c[2])}</b></div>
+   <div class="row"><button class="btn" id="tk60">⏱ 討論 60 秒</button><button class="btn" id="tksay">🔊 朗讀題目</button><span class="spacer"></span><button class="btn primary" id="tknext">抽下一張 →</button></div>`
+  :`<div class="bgq">💬 課文討論</div><p>抽一張討論卡，各隊先討論 60 秒，再派一人用英文回答。老師依照右邊的標準幫各隊加分。</p><div class="row"><button class="btn primary wbig" id="tknext">抽討論卡</button></div>`}</div>
+  <div class="bgside"><div class="bgrules"><b>評分標準（每隊每題）</b><ul><li><b>+5</b> 說出完整的英文句子</li><li><b>+10</b> 正確用到 who / which / that 或 in / with</li><li><b>+15</b> 文法正確，而且有理由、有創意</li></ul></div>
+   <div class="bgstats">${Array.from({length:teams.n},(_,i)=>`<div class="bgst" style="${tc(i)}"><b style="color:var(--tc);font-size:calc(19px * var(--fs))">${esc(teams.names[i])}</b><span class="sc">${teams.score[i]}</span><small class="row" style="gap:6px">${[5,10,15].map(p=>`<button class="mini" data-i="${i}" data-p="${p}">+${p}</button>`).join("")}</small></div>`).join("")}</div></div></div>`;
+ bindTabs();$("#bgend").onclick=finish;$("#bgwh").onclick=()=>{openWheel(teams.cur);watchWheel()};
+ v.querySelectorAll("#bgteams button").forEach(b=>b.onclick=()=>{teams.n=+b.dataset.n;teams.cur=Math.min(teams.cur,teams.n-1);saveT();renderTeams();render()});
+ $("#tknext").onclick=()=>{talkStop();if(talk.used.length>=TALK.length)talk.used=[];const left=TALK.map((_,k)=>k).filter(k=>!talk.used.includes(k));talk.i=left[Math.random()*left.length|0];talk.used.push(talk.i);renderTalk()};
+ if(c){$("#tksay").onclick=()=>speak(c[0]);$("#tk60").onclick=()=>{talkStop();talk.left=60;$("#tkt").textContent="⏱ 60";talk.tid=setInterval(()=>{talk.left--;const el=$("#tkt");if(!el){talkStop();return}el.textContent="⏱ "+talk.left;el.classList.toggle("hot",talk.left<=10);if(talk.left<=0){talkStop();el.textContent="時間到！";beep()}},1000)}}
+ v.querySelectorAll(".bgst .mini").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,p=+b.dataset.p;teams.score[i]+=p;saveT();renderTeams();rndWheel(i)})}
+function render(){ensureTeams();if(S.tab==="talk")return renderTalk();talkStop();const v=$("#v-bingo");const n=S.size;
  const lines=i=>S.lines.filter(x=>x.t===i).length,cells=i=>S.cells.filter(c=>c.owner===i).length;
- v.innerHTML=`<div class="bgbar"><span class="label">隊伍</span><div class="seg" id="bgteams">${[3,4].map(k=>`<button data-n="${k}" aria-pressed="${teams.n===k}">${k} 隊</button>`).join("")}</div>
+ v.innerHTML=`<div class="bgbar">${tabs()}<span class="label">隊伍</span><div class="seg" id="bgteams">${[3,4].map(k=>`<button data-n="${k}" aria-pressed="${teams.n===k}">${k} 隊</button>`).join("")}</div>
    <span class="label">盤面</span><div class="seg" id="bgsize">${[5,4].map(k=>`<button data-s="${k}" aria-pressed="${S.size===k}">${k}×${k}</button>`).join("")}</div>
    <span class="label">題目</span><div class="bgcats" id="bgcats">${Object.entries(CATS).map(([k,c])=>`<button data-c="${k}" aria-pressed="${S.cats.includes(k)}">${c.icon} ${c.name}</button>`).join("")}</div>
-   <span class="spacer"></span><button class="btn" id="bgwh">🎡 大輪盤</button><button class="btn" id="bgend">結算</button><button class="btn primary" id="bgnew">新的一局</button></div>
+   <span class="spacer"></span><button class="btn" id="bgwh">🎡 大輪盤</button><button class="btn" id="bgend">結算</button><button class="btn" id="bgzero">分數歸零</button><button class="btn primary" id="bgnew">新盤面</button></div>
  <div class="bgmain"><div class="bgboard" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:repeat(${n},1fr)">${S.cells.map((c,k)=>{
    if(c.free)return `<button class="bgcell free" disabled><span class="ic">🐱</span><span class="n">FREE</span><span style="font-size:calc(12px * var(--fs))">Tabi 自由格</span></button>`;
    const o=c.owner>=0;return `<button class="bgcell ${o?"own":""} ${c.lock?"lock":""}" data-k="${k}" style="${o?tc(c.owner):""}" ${c.lock||S.over?"disabled":""} aria-label="第 ${k+1} 格 ${CATS[c.cat].name}${o?" 已被 "+esc(teams.names[c.owner])+" 佔領":""}"><span class="n">${k+1}</span><span class="ic">${CATS[c.cat].icon}</span>${o?`<span class="tm">${esc(teams.names[c.owner])}</span>`:""}</button>`}).join("")}</div>
@@ -1819,8 +1917,9 @@ function render(){ensureTeams();const v=$("#v-bingo");const n=S.size;
  v.querySelectorAll("#bgcats button").forEach(b=>b.onclick=()=>{const c=b.dataset.c,on=S.cats.includes(c);if(on&&S.cats.length===1)return;
    S.cats=on?S.cats.filter(x=>x!==c):[...S.cats,c];save();b.setAttribute("aria-pressed",!on);
    if(!S.cells.some(x=>x.owner>=0)){newBoard();render()}else b.title="下一局生效"});
- $("#bgnew").onclick=()=>{if(!confirm("開新的一局：盤面清空、各隊分數歸零。確定嗎？"))return;teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();newBoard();render()};
- $("#bgend").onclick=finish;$("#bgwh").onclick=()=>{openWheel(teams.cur);watchWheel()};
+ $("#bgnew").onclick=()=>{if(!confirm("開新盤面？（各隊三關累計分數會保留）"))return;newBoard();render()};
+ $("#bgzero").onclick=()=>{if(!confirm("所有隊伍分數歸零，確定嗎？"))return;teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();render()};
+ bindTabs();$("#bgend").onclick=finish;$("#bgwh").onclick=()=>{openWheel(teams.cur);watchWheel()};
  v.querySelectorAll(".bgname").forEach(x=>x.onchange=()=>{const i=+x.dataset.i;teams.names[i]=x.value||TEAMDEF[i];saveT();renderTeams()});
  v.querySelectorAll(".bgcell[data-k]").forEach(b=>b.onclick=()=>open(+b.dataset.k))}
 
@@ -1844,12 +1943,12 @@ function claim(k,t){S.cells[k].owner=t;award(PTS);const got=newLines(t);save();n
   try{[523,659,784,1047,1319].forEach((f,j)=>wtone(f,.25,j*.11))}catch(e){}
   setTimeout(()=>{overlay(`<div class="bgbig">BINGO!</div><div class="bgq" style="text-align:center">${esc(teams.names[t])} 連成 ${got.length} 條線，+${bonus} 分！</div><div class="row" style="justify-content:center"><button class="btn" id="bgno">先不要</button><button class="btn primary wbig" id="bgwheel">🎡 轉快樂大輪盤</button></div>`);
    $("#bgno").onclick=()=>{closeOv();checkEnd()};$("#bgwheel").onclick=()=>{closeOv();openWheel(t);watchWheel()}},700)}
- else checkEnd()}
+ else if(!rndWheel(t))checkEnd()}
 function watchWheel(){const id=setInterval(()=>{if(!wheelOpen){clearInterval(id);render();checkEnd()}},400)}
-function checkEnd(){if(S.cells.every(c=>c.free||c.owner>=0))finish()}
+function checkEnd(){if(S.tab!=="talk"&&S.cells.every(c=>c.free||c.owner>=0))finish()}
 function finish(){S.over=true;save();render();const order=Array.from({length:teams.n},(_,i)=>i).sort((a,b)=>teams.score[b]-teams.score[a]);
- overlay(`<div class="bgbig">🏆</div><div class="bgq" style="text-align:center">最後排名</div><ol class="bgrank">${order.map((i,r)=>`<li style="${tc(i)}"><span>${["🥇","🥈","🥉","4️⃣"][r]} ${esc(teams.names[i])}</span><span>${teams.score[i]} 分 · ${S.lines.filter(x=>x.t===i).length} 條線</span></li>`).join("")}</ol><div class="row" style="justify-content:center"><button class="btn" id="bgc">看盤面</button><button class="btn primary wbig" id="bgr">再玩一局</button></div>`);
- $("#bgc").onclick=closeOv;$("#bgr").onclick=()=>{closeOv();teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();newBoard();render()}}
+ overlay(`<div class="bgbig">🏆</div><div class="bgq" style="text-align:center">最後排名 · 三關總分</div><ol class="bgrank">${order.map((i,r)=>`<li style="${tc(i)}"><span>${["🥇","🥈","🥉","4️⃣"][r]} ${esc(teams.names[i])}</span><span>${teams.score[i]} 分 · ${S.lines.filter(x=>x.t===i).length} 條線</span></li>`).join("")}</ol><div class="row" style="justify-content:center"><button class="btn" id="bgc">看盤面</button><button class="btn primary wbig" id="bgr">再玩一盤</button></div>`);
+ $("#bgc").onclick=closeOv;$("#bgr").onclick=()=>{closeOv();newBoard();render()}}
 if(!S.cells.length||S.cells.length!==S.size*S.size)newBoard();
 window.__bgRefresh=()=>{if(!$("#v-bingo").hidden&&!$("#bgov:not([hidden])"))render()};
 return {show:render};
