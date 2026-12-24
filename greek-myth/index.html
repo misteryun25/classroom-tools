@@ -26,9 +26,19 @@ button:hover{background:var(--sea)}button:focus-visible,a:focus-visible{outline:
 .acts a{display:grid;gap:8px;align-content:start;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink)}
 .acts a:hover{border-color:var(--c)}
 .acts b{font-size:23px}.acts span{font-size:18px;color:var(--soft)}
+nav.top .lang{margin-left:auto;background:#fff!important;color:#0e3a91!important;font-weight:700;flex:none;position:sticky;right:0;box-shadow:-12px 0 12px var(--blue)}
 </style>
 </head>
 <body>
+<script>
+{/* language switch: keep the same section, remember the choice for home and activity pages */
+const me='zh',other='en',target='en.html';
+const P=new URLSearchParams(location.search);let saved=null;try{saved=localStorage.getItem('myth-lang')}catch(e){}
+if(!P.get('lang')&&saved&&saved!==me){location.replace(target+location.hash)}
+else{try{localStorage.setItem('myth-lang',me)}catch(e){}}
+addEventListener('DOMContentLoaded',()=>document.getElementById('langSwitch').addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem('myth-lang',other)}catch(err){}location.href=target+'?lang='+other+location.hash}));
+}
+</script>
 
 <style>
 nav.top{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
@@ -40,7 +50,7 @@ nav.top a.u10{background:var(--terra)}
 </style>
 <nav class="top"><div class="wrap scroll">
 <b class="en">MYTHOS</b>
-<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a href="#troy">特洛伊考古</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#activities">課堂活動</a><a href="#videos">影片</a><a href="en.html" style="background:#fff;color:#0e3a91">English</a>
+<a href="#origin">起源</a><a href="#gods">十二主神</a><a href="#tales">神話故事</a><a href="#epics">伊里亞德與奧德賽</a><a href="#troy">特洛伊考古</a><a class="u10" href="#unit10">第三冊 Unit 10</a><a href="#activities">課堂活動</a><a href="#videos">影片</a><a href="en.html" class="lang" id="langSwitch" aria-label="Switch to English">中文 / EN</a>
 </div></nav>
 
 <style>

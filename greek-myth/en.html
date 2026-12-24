@@ -224,12 +224,22 @@ footer ul{padding-left:1.2em;margin:8px 0 18px}
 .acts a:hover{border-color:var(--c)}
 .acts b{font-size:23px}.acts span{font-size:18px;color:var(--soft)}
 
+nav.top .lang{margin-left:auto;background:#fff!important;color:#0e3a91!important;font-weight:700;flex:none;position:sticky;right:0;box-shadow:-12px 0 12px var(--blue)}
 </style>
 </head>
 <body>
+<script>
+{/* language switch: keep the same section, remember the choice for home and activity pages */
+const me='en',other='zh',target='index.html';
+const P=new URLSearchParams(location.search);let saved=null;try{saved=localStorage.getItem('myth-lang')}catch(e){}
+if(!P.get('lang')&&saved&&saved!==me){location.replace(target+location.hash)}
+else{try{localStorage.setItem('myth-lang',me)}catch(e){}}
+addEventListener('DOMContentLoaded',()=>document.getElementById('langSwitch').addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem('myth-lang',other)}catch(err){}location.href=target+'?lang='+other+location.hash}));
+}
+</script>
 <nav class="top"><div class="wrap scroll">
 <b class="en">MYTHOS</b>
-<a href="#origin">Origins</a><a href="#gods">Twelve Olympians</a><a href="#tales">Myths</a><a href="#epics">Iliad &amp; Odyssey</a><a href="#troy">Troy dig</a><a class="u10" href="#unit10">Book 3 Unit 10</a><a href="#activities">Class activities</a><a href="#videos">Videos</a><a href="index.html" style="background:#fff;color:#0e3a91">中文版</a>
+<a href="#origin">Origins</a><a href="#gods">Twelve Olympians</a><a href="#tales">Myths</a><a href="#epics">Iliad &amp; Odyssey</a><a href="#troy">Troy dig</a><a class="u10" href="#unit10">Book 3 Unit 10</a><a href="#activities">Class activities</a><a href="#videos">Videos</a><a href="index.html" class="lang" id="langSwitch" aria-label="切換到中文">中文 / EN</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
