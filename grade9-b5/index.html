@@ -505,31 +505,38 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
 .arena i{color:var(--muted);font-style:normal}
 .arena .tot{font-size:calc(15px * var(--fs));color:var(--ink)}
 
+/* ===== 簡潔版介面 ===== */
+.hd5{align-items:center}
+.hd5 h1{font-size:calc(clamp(26px,4.6vw,40px) * var(--fs))}
+.views3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+.views3 button{min-width:0;font-size:calc(clamp(16px,2.4vw,21px) * var(--fs));padding:12px 6px;line-height:1.25}
+.views3 button small{display:block;font-size:calc(12px * var(--fs));color:var(--amber);font-weight:800;letter-spacing:.08em}
+.views3 button[aria-current="true"] small{color:#FFD9A8}
+.arena{background:var(--paper);border:1.5px solid var(--line);padding:8px 12px;gap:8px}
+.arena .tot{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:baseline;gap:6px;border-left:5px solid var(--tc);background:var(--bg);border-radius:8px;padding:4px 10px}
+.tchip b{color:var(--tc)}.tchip .tn{font-family:var(--display);font-size:calc(22px * var(--fs))}
+.tchip small{color:var(--muted);font-size:calc(12px * var(--fs))}
+#tcount button[data-n="0"],#tcount button[data-n="2"],#tcount button[data-n="5"],#tcount button[data-n="6"]{display:none}
+.teams .tbtns .mini[data-a="go"]{font-size:calc(12px * var(--fs))}
+#v-words>section>.label{display:none}
+#treset{display:none}
+@media (max-width:560px){.views3 button{min-width:0;font-size:calc(15px * var(--fs));padding:10px 4px}.arena .btn{padding:7px 10px}}
+
 .hud .objective span{display:inline-block;background:var(--world-glass);color:var(--world-ink);border-radius:999px;padding:6px 16px;max-width:100%}
 </style>
 
 <div class="wrap">
-  <header>
-    <div>
-      <div class="tag">Grade 9 · Book 5 · Unit 4 &amp; Unit 5 · U5 Bingo</div>
-      <h1>九年級英語 <em>B5 教學網站</em></h1>
-      <p class="sub">🏆 U5 三關擂台：第一關 吊死鬼單字 → 第二關 文法教室 → 第三關 國教 Bingo＋課文討論 · 另有 U4 複習</p>
-    </div>
+  <header class="hd5">
+    <h1>九年級英語 <em>U5 三關擂台</em></h1>
     <div class="stats"><div class="fsz" role="group" aria-label="字體大小"><button id="fsDown" title="字體縮小">A−</button><button id="fsUp" title="字體放大">A+</button></div><button class="btn" id="pageFull">全螢幕</button>
-      <div class="stat"><b id="sStreak">0</b><span>連續答對</span></div>
-      <div class="stat"><b id="sBest">0</b><span>單字最佳</span></div>
-    </div>
+      <div hidden><b id="sStreak">0</b><b id="sBest">0</b></div></div>
   </header>
 
-  <nav class="views views2" id="views">
-    <div class="vgroup"><span class="vlabel">🏆 U5 三關擂台</span>
-      <button data-v="s1"><small>第一關</small>吊死鬼單字</button>
-      <button data-v="s2"><small>第二關</small>文法教室</button>
-      <button data-v="s3"><small>第三關</small>國教 Bingo＋課文討論</button></div>
-    <div class="vgroup vsub"><span class="vlabel">U4 複習</span>
-      <button data-v="u4words">吊死鬼單字</button>
-      <button data-v="read">3D 智慧之家</button>
-      <button data-v="games">搶答擂台</button></div>
+  <nav class="views views3" id="views">
+    <button data-v="s1"><small>第一關</small>吊死鬼單字</button>
+    <button data-v="s2"><small>第二關</small>文法搶答</button>
+    <button data-v="s3"><small>第三關</small>Bingo＋討論</button>
   </nav>
   <div class="arena" id="arena" hidden></div>
   <section class="teams">
@@ -585,7 +592,6 @@ h1{font-size:calc(clamp(22px,3.6vw,36px) * var(--fs));line-height:1.1}
   <div class="wheelbox"><div class="wptr"></div><canvas id="wheelcv" width="560" height="560"></canvas></div>
   <div class="wres" id="wres"></div><div class="row" id="wact"></div>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const DECKS = {
  u5a:{unit:"u5",name:"U5 Words",zh:"課本單字 16 字",items:[
@@ -672,7 +678,7 @@ const DECKS = {
 const MODES=["hang"];
 let state={deck:"u5a",mode:"hang",streak:0,unit:"u5"};
 const unitOf=d=>d.unit||"u4";
-try{const s=JSON.parse(localStorage.getItem("b5u4words")||"{}");if(DECKS[s.deck])state.deck=s.deck;if(s.unit==="u4"||s.unit==="u5")state.unit=s.unit;if(MODES.includes(s.mode))state.mode=s.mode}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("b5u4words")||"{}");if(DECKS[s.deck]&&DECKS[s.deck].unit==="u5")state.deck=s.deck;if(MODES.includes(s.mode))state.mode=s.mode}catch(e){}
 const $=s=>document.querySelector(s), stage=$("#stage");
 const pool=()=>state.deck==="all"?Object.values(DECKS).filter(d=>unitOf(d)===state.unit).flatMap(d=>d.items):DECKS[state.deck].items;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -700,17 +706,25 @@ let teams={n:2,cur:0,score:[0,0,0,0,0,0],names:[...TEAMDEF]};
 try{const t=JSON.parse(localStorage.getItem("b5u4teams")||"null");if(t&&Array.isArray(t.score))teams=Object.assign(teams,t)}catch(e){}
 while(teams.score.length<6)teams.score.push(0);while(teams.names.length<6)teams.names.push(TEAMDEF[teams.names.length]);if(teams.n>6)teams.n=6;
 function saveT(){try{localStorage.setItem("b5u4teams",JSON.stringify(teams))}catch(e){}}
-function renderTeams(){
+var ARS=null;
+function arsZero(){return {s1:[0,0,0,0,0,0],s2:[0,0,0,0,0,0],s3:[0,0,0,0,0,0]}}
+function arsLoad(){if(ARS)return;try{ARS=JSON.parse(localStorage.getItem("b5arena")||"null")}catch(e){}if(!ARS||!ARS.st)ARS={snap:null,st:arsZero()}}
+function arenaTrack(){arsLoad();const sc=teams.score.slice(0,6);
+  if(!ARS.snap){ARS.snap=sc}else{if(sc.every(x=>x===0))ARS.st=arsZero();else if(["s1","s2","s3"].includes(window.curViewG))sc.forEach((v,i)=>{ARS.st[window.curViewG][i]+=v-ARS.snap[i]});ARS.snap=sc}
+  try{localStorage.setItem("b5arena",JSON.stringify(ARS))}catch(e){}}
+function arenaLine(i){arsLoad();return ["s1","s2","s3"].map((k,j)=>`${"一二三"[j]}關 ${ARS.st[k][i]}`).join("・")}
+window.arenaLine=arenaLine;
+function renderTeams(){arenaTrack();
   document.querySelectorAll("#tcount button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===teams.n));
   $("#wheelBtn").hidden=$("#wheelAuto").hidden=!teams.n;const g=$("#tgrid");g.hidden=!teams.n;if(!teams.n){g.innerHTML="";if(window.__bgRefresh)window.__bgRefresh();return}
   g.innerHTML=Array.from({length:teams.n},(_,i)=>`<div class="team t${i+1}" data-i="${i}" aria-current="${i===teams.cur}">
     <div class="tname"><input id="tname${i}" value="${esc(teams.names[i])}" aria-label="隊名"><span class="turn">輪到我們</span></div>
-    <div class="tscore">${teams.score[i]}</div>
+    <div class="tscore">${teams.score[i]}</div><small class="tbrk" style="color:var(--muted);font-size:calc(12px * var(--fs))">${arenaLine(i)}</small>
     <div class="row tbtns"><button class="mini" data-a="-1">−1</button><button class="mini" data-a="1">+1</button><span class="spacer"></span><button class="mini" data-a="go">換我們</button></div></div>`).join("");
   g.querySelectorAll(".team").forEach(c=>{const i=+c.dataset.i;
     c.querySelector("input").onchange=e=>{teams.names[i]=e.target.value||TEAMDEF[i];saveT();if(window.__bgRefresh)window.__bgRefresh()};
     c.querySelectorAll(".mini").forEach(b=>b.onclick=()=>{if(b.dataset.a==="go")teams.cur=i;else teams.score[i]=Math.max(0,teams.score[i]+(+b.dataset.a));saveT();renderTeams()})});
-  if(window.__bgRefresh)window.__bgRefresh();if(typeof renderArena==="function"&&$("#arena")&&!$("#arena").hidden)renderArena(curView);
+  if(window.__bgRefresh)window.__bgRefresh();if(typeof renderArena==="function"&&$("#arena")&&!$("#arena").hidden)renderArena(window.curViewG||curView);
 }
 function award(p){if(!teams.n)return;teams.score[teams.cur]+=p;saveT();renderTeams();
   const c=document.querySelector(`.team[data-i="${teams.cur}"] .tscore`);if(c){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
@@ -736,7 +750,7 @@ function drawWheel(){const cv=$("#wheelcv"),g=cv.getContext("2d"),R=cv.width/2,s
     g.save();g.translate(R,R);g.rotate(a0+st/2);g.textAlign="right";g.textBaseline="middle";g.fillStyle="#fff";g.font=`800 ${k==="bomb"?30:t.length>4?23:26}px "Bricolage Grotesque","Noto Sans TC",sans-serif`;g.fillText(t,R-26,0);g.restore()});
   g.beginPath();g.arc(R,R,44,0,7);g.fillStyle="#fff";g.fill();g.beginPath();g.arc(R,R,30,0,7);g.fillStyle="#1D2a23";g.fill()}
 function wtone(f,d,at,vol=.12){try{wtone.a=wtone.a||new (window.AudioContext||window.webkitAudioContext)();const a=wtone.a,o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+at;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function wheelTick(ti){if(!teams.n||!wheelAuto||wheelOpen)return;sinceWheel++;if(sinceWheel>=2&&(Math.random()<.5||sinceWheel>=4))setTimeout(()=>openWheel(ti),900)}
+function wheelTick(ti){if(!teams.n||!wheelAuto||wheelOpen)return;sinceWheel++;if(sinceWheel>=1&&(Math.random()<.65||sinceWheel>=3))setTimeout(()=>openWheel(ti),900)}
 function tname(i){return `<b style="color:var(--t${i+1})">${esc(teams.names[i])}</b>`}
 function openWheel(ti){if(wheelOpen||!teams.n)return;wheelOpen=true;sinceWheel=0;wheelWho=Math.min(ti,teams.n-1);const ov=$("#wheelov");ov.hidden=false;ov.classList.remove("boom");drawWheel();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWheel);
@@ -945,16 +959,41 @@ function askQ(el,q,cb){const [type,text,x]=q;let tries=0,done=false;const api={r
   return api}
 
 /* ================= 搶答擂台 ================= */
+/* ================= 第二關：U5 文法搶答題庫 ================= */
+let U5BZ=null;
+function u5bzBank(){if(U5BZ)return U5BZ;const B=window.G5BANK,out={prep:[],rel:[],agree:[],trans:[],comb:[]};
+ const mc=(q,right,wrongs,why)=>["mc",q,[right,...wrongs.filter(w=>w!==right).slice(0,3)],why];
+ const PREPS=["in","with","on","under","at","next to","across from"];
+ B.QP.forEach(([q,a])=>out.prep.push(mc(q,a[0],shuffle(B.QPOPT.filter(o=>!a.includes(o))),a[0]==="in"?"穿著、衣服顏色 → in":a[0]==="with"?"特徵、配件 → with":"位置用介系詞片語")));
+ const cat={0:"prep",1:"prep",7:"prep",2:"rel",3:"rel",8:"rel",4:"agree",5:"agree",6:"agree",9:"agree"};
+ const why={prep:"in＝穿著；with＝特徵、配件；at／on／under＝位置",rel:"人 → who / that；動物、事物 → which / that",agree:"關係子句的動詞要跟先行詞的單複數一致"};
+ B.SA.forEach((q,i)=>{const c=cat[i];out[c].push(mc(q[0],q[1][q[2]],q[1],why[c]))});
+ [...B.SORTQ.map(x=>[x[0],x[1]]),...B.SB].forEach(([q,c])=>out.rel.push(mc(q,c==="P"?"who":"which",["who","which","where","what"],c==="P"?"人 → who / that":"動物、事物 → which / that")));
+ B.DET.forEach(([s,wi,opts,w])=>{const words=s.split(" ");const bad=words[wi].replace(/\.$/,"");
+  const q=`改錯：${s}　「${bad}」應該改成？`;const c=/單數|複數|be 動詞|V-ing/.test(w)?"agree":/人要用|物品/.test(w)?"rel":/穿著/.test(w)?"prep":"comb";out[c].push(mc(q,opts[0],opts,w))});
+ const swapPrep=a=>{const m=a.match(/\b(next to|across from|in|with|on|under|at)\b/);if(!m)return [];return shuffle(PREPS.filter(p=>p!==m[1])).slice(0,3).map(p=>a.replace(m[0],p))};
+ B.TR.forEach(([q,a])=>out.trans.push(mc(`${q} = ？（改成介系詞片語）`,a,swapPrep(a),/wearing/.test(q)?"who is wearing → in":/has|carrying/.test(q)?"who has / is carrying → with":"刪掉 who/which + be，保留介系詞片語")));
+ B.SD.forEach(([q,a])=>out.trans.push(mc(`改寫：${q}`,a,swapPrep(a),"關係子句 → 介系詞片語")));
+ B.SC.forEach(([q,a])=>{const rp=a.includes(" who ")?"who":"which",other=rp==="who"?"which":"who",subj=rp==="who"?(/students/.test(a)?"they":"she"):"it";
+  out.comb.push(mc(`合併句子：${q}`,a,[a.replace(" "+rp+" "," "+other+" "),a.replace(" "+rp+" "," "),a.replace(" "+rp+" "," "+rp+" "+subj+" ")],`用 ${rp} 合併；關係代名詞當主詞，不可省略，也不能再加 ${subj}。`))});
+ B.PUZ.forEach(([tiles,ans])=>{let rest=ans[0].toLowerCase().replace(/\.$/,""),left=[...tiles],order=[];
+  while(left.length){const k=left.findIndex(t=>rest.startsWith(t.toLowerCase()));if(k<0)break;order.push(left[k]);rest=rest.slice(left[k].length).trim();left.splice(k,1)}
+  if(!left.length){order[0]=order[0][0].toUpperCase()+order[0].slice(1);order[order.length-1]+=".";out.comb.push(["sc","把句子排好",order.join("|"),ans[0]])}});
+ U5BZ=out;return out}
+const BZ5CATS=[["all","全部"],["prep","介系詞片語"],["rel","關係代名詞"],["agree","主詞動詞一致"],["trans","句子轉換"],["comb","合併・改錯・重組"]];
+const BZ5NAME={prep:"介系詞片語",rel:"關係代名詞",agree:"主詞動詞一致",trans:"句子轉換",comb:"合併・改錯・重組"};
+
 const BZCATS=[["all","全部"],["vocab","單字"],["dlg","對話"],["read","閱讀"],["gram","文法"],["listen","聽力"]];
-const bz={cat:"all",phase:"idle",who:-1,out:new Set(),api:null,timer:null,left:0,decks:{},n:0};
-function bzPool(cat){const st=(ix,ks)=>ix.flatMap(i=>ks.flatMap(k=>QB[i][k].map(q=>({q,k:PARAS[i].tag+" "+KLABEL[k]}))));
+const bz={unit:"u5",cat:"all",phase:"idle",who:-1,out:new Set(),api:null,timer:null,left:0,decks:{},n:0};
+function bzPool(cat){if(bz.unit==="u5"){const P5=u5bzBank(),f=k=>P5[k].map(q=>({q,k:BZ5NAME[k]}));return cat==="all"?Object.keys(P5).flatMap(f):f(cat)}
+  const st=(ix,ks)=>ix.flatMap(i=>ks.flatMap(k=>QB[i][k].map(q=>({q,k:PARAS[i].tag+" "+KLABEL[k]}))));
   const P={vocab:QV.map(q=>({q,k:"單字"})),dlg:st([0,1,2],["main","content"]),read:st([3,4,5,6],["main","content"]),gram:st([0,1,2,3,4,5,6],["grammar"]),listen:QL.map(q=>({q,k:"聽力"}))};
   return cat==="all"?Object.values(P).flat():P[cat]}
-function bzDraw(){if(!bz.decks[bz.cat]||!bz.decks[bz.cat].length)bz.decks[bz.cat]=shuffle(bzPool(bz.cat));return bz.decks[bz.cat].pop()}
+function bzDraw(){const K=bz.unit+bz.cat;if(!bz.decks[K]||!bz.decks[K].length)bz.decks[K]=shuffle(bzPool(bz.cat));return bz.decks[K].pop()}
 function bzStop(){clearInterval(bz.timer);bz.timer=null;const t=$("#bztime");if(t)t.style.width="0%"}
-function initBuzz(){const el=$("#gpick");el.innerHTML=BZCATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===bz.cat}">${n}<small>${bzPool(k).length}</small></button>`).join("");
+function initBuzz(){const el=$("#gpick");el.innerHTML=(bz.unit==="u5"?BZ5CATS:BZCATS).map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===bz.cat}">${n}<small>${bzPool(k).length}</small></button>`).join("");
   el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{bz.cat=b.dataset.c;initBuzz();bzIdle()});if(bz.phase==="idle")bzIdle()}
-function bzIdle(){bzStop();bz.phase="idle";$("#gstage").innerHTML=`<div class="result"><div class="cat">Buzzer round</div><div class="big">搶答擂台</div>
+function bzIdle(){bzStop();bz.phase="idle";$("#gstage").innerHTML=`<div class="result"><div class="cat">Buzzer round</div><div class="big">${bz.unit==="u5"?"第二關 U5 文法搶答":"U4 搶答擂台"}</div>
   <ul class="bzrules"><li>老師按「出題」，全班先看題目。</li><li>想回答的隊伍舉手，老師點該隊的搶答鈕（或按鍵盤 1–6）。</li><li>搶到的隊伍限時作答：選擇、是非、聽力 +2；填空、重組、排序、配對 +3。</li><li>答錯或超時，這一題不能再搶，換其他隊。</li><li>答對後可能出現快樂大輪盤。</li></ul>
   <button class="btn primary wbig" id="bzgo">出題</button></div>`;$("#bzgo").onclick=bzNew}
 function bzBar(){const bar=$("#bzbar");if(!bar)return;
@@ -989,21 +1028,22 @@ document.addEventListener("keydown",e=>{if($("#v-games").hidden||wheelOpen||e.ta
 
 /* ================= 分頁切換 ================= */
 let curView="s1";
-const VALIAS={s1:"words",u4words:"words",s2:"grammar",s3:"bingo"},STAGES=[["s1","吊死鬼單字"],["s2","文法教室"],["s3","國教 Bingo＋課文討論"]];
-function renderArena(v){const a=$("#arena"),si=STAGES.findIndex(s=>s[0]===v);a.hidden=si<0;if(si<0)return;
-  a.innerHTML=STAGES.map(([k,n],i)=>`<span class="stp ${i===si?"on":i<si?"done":""}"><b>${i<si?"✓":i+1}</b>第${"一二三"[i]}關 ${n}</span>`).join("<i>→</i>")
-   +`<span class="spacer"></span>${teams.n?`<span class="tot">${Array.from({length:teams.n},(_,i)=>`<b style="color:var(--t${i+1})">${esc(teams.names[i])}</b> ${teams.score[i]}`).join("　")}</span>`:""}`
-   +(si<2?`<button class="btn primary" id="arnext">前往第${"二三"[si]}關 →</button>`:"");
-  const nx=$("#arnext");if(nx)nx.onclick=()=>{showView(STAGES[si+1][0]);$("#arena").scrollIntoView({block:"start",behavior:"smooth"})}}
-function showView(v){if(!VALIAS[v]&&!["read","games"].includes(v))v=v==="words"?"u4words":v==="grammar"?"s2":v==="bingo"?"s3":"s1";
-  curView=v;const real=VALIAS[v]||v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
-  if(real==="words"){const u=v==="s1"?"u5":"u4";if(state.unit!==u){state.unit=u;const d=DECKS[state.deck];if(!d||unitOf(d)!==u)state.deck=Object.keys(DECKS).find(k=>unitOf(DECKS[k])===u);save();renderDecks();render()}}
+const VALIAS={s1:"words",u4words:"words",s2:"games",g5:"grammar",s3:"bingo"},STAGES=[["s1","吊死鬼單字"],["s2","文法搶答"],["s3","國教 Bingo＋課文討論"]];
+function renderArena(v){const a=$("#arena"),si=STAGES.findIndex(s=>s[0]===v);a.hidden=si<0&&v!=="g5";if(a.hidden)return;
+  a.innerHTML=`<span class="tot">${teams.n&&v==="s3"?Array.from({length:teams.n},(_,i)=>`<span class="tchip" style="--tc:var(--t${i+1})"><b>${esc(teams.names[i])}</b> <b class="tn">${teams.score[i]}</b><small>${arenaLine(i)}</small></span>`).join(""):""}</span><span class="spacer"></span>`
+   +(v==="g5"?`<button class="btn primary" id="arback">← 回到擂台</button>`:`<button class="btn" id="argram">📘 文法講解</button><button class="btn" id="arreset">重新開始</button>`+(si<2?`<button class="btn primary" id="arnext">第${"二三"[si]}關 →</button>`:""));
+  const g=$("#argram");if(g)g.onclick=()=>showView("g5");const bk=$("#arback");if(bk)bk.onclick=()=>showView("s2");
+  const rs=$("#arreset");if(rs)rs.onclick=()=>{if(!confirm("三關分數全部歸零，從第一關重新開始？"))return;teams.score=teams.score.map(()=>0);teams.cur=0;saveT();renderTeams();showView("s1")};
+  const nx=$("#arnext");if(nx)nx.onclick=()=>{showView(STAGES[si+1][0]);$("#views").scrollIntoView({block:"start",behavior:"smooth"})}}
+function showView(v){if(!["s1","s2","s3","g5"].includes(v))v="s1";
+  curView=v;window.curViewG=v;const real=VALIAS[v]||v;document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  if(real==="words"){const u="u5";if(state.unit!==u){state.unit=u;const d=DECKS[state.deck];if(!d||unitOf(d)!==u)state.deck=Object.keys(DECKS).find(k=>unitOf(DECKS[k])===u);save();renderDecks();render()}}
   if(STAGES.some(s=>s[0]===v)&&(teams.n<3||teams.n>4)){teams.n=3;teams.cur=0;saveT();renderTeams()}
   ["words","read","games","grammar","bingo"].forEach(x=>$("#v-"+x).hidden=x!==real);if(real==="bingo")BINGO.show();document.querySelector("section.teams").hidden=real==="bingo";
-  if(real==="read")init3D();if(real==="games")initBuzz();if(real==="grammar")G5.show();else G5.hide();renderArena(v);
+  if(real==="games"){const u="u5";if(bz.unit!==u){bz.unit=u;bz.cat="all";bz.phase="idle"}}if(real==="read")init3D();if(real==="games")initBuzz();if(real==="grammar")G5.show();else G5.hide();renderArena(v);
   try{localStorage.setItem("b5u4view",v)}catch(e){}}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
-try{const v=localStorage.getItem("b5u4view");if(["s1","s2","s3","u4words","read","games"].includes(v))curView=v}catch(e){}
+try{const v=localStorage.getItem("b5u4view");if(["s1","s2","s3","g5"].includes(v))curView=v}catch(e){}
 
 /* ================= 3D 課文探索：Noodle Smart House ================= */
 
@@ -1757,6 +1797,7 @@ function render(){stopTimer();document.querySelectorAll("#g5nav button").forEach
 document.querySelectorAll("#g5nav button").forEach(b=>b.onclick=()=>setSub(b.dataset.s));
 host.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();speak(b.dataset.say)}});
 let inited=false;
+window.G5BANK={QP,QPOPT,SORTQ,PUZ,DET,TR,SA,SB,SC,SD};
 return {show(){if(!inited){inited=true;render()}},hide:stopTimer};
 })();
 
@@ -1881,7 +1922,7 @@ const TALK=[
  ["Plan a booth for our school's international day. What is at your booth?","為學校國際日設計一個攤位。你的攤位有什麼？","Our booth is the one with ___. Students who visit it can ___."],
  ["Anime from Japan is popular around the world. Which story from Taiwan or Vietnam should more people know?","日本動畫風靡全球。哪一個臺灣或越南的故事值得更多人知道？","I want to share a story that ___."]];
 let talk={i:-1,used:[],tid:null,left:0};
-function rndWheel(i){if(wheelAuto&&!wheelOpen){sinceWheel++;if(sinceWheel>=2&&(Math.random()<.5||sinceWheel>=4)){openWheel(i);watchWheel();return true}}return false}
+function rndWheel(i){if(wheelAuto&&!wheelOpen){sinceWheel++;if(sinceWheel>=1&&(Math.random()<.65||sinceWheel>=3)){openWheel(i);watchWheel();return true}}return false}
 function tabs(){return `<div class="seg bgtabs" id="bgtabs"><button data-t="bingo" aria-pressed="${S.tab!=="talk"}">🎯 國教 Bingo</button><button data-t="talk" aria-pressed="${S.tab==="talk"}">💬 課文討論</button></div>`}
 function bindTabs(){document.querySelectorAll("#bgtabs button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;save();render()})}
 function talkStop(){clearInterval(talk.tid);talk.tid=null}
@@ -1947,7 +1988,7 @@ function claim(k,t){S.cells[k].owner=t;award(PTS);const got=newLines(t);save();n
 function watchWheel(){const id=setInterval(()=>{if(!wheelOpen){clearInterval(id);render();checkEnd()}},400)}
 function checkEnd(){if(S.tab!=="talk"&&S.cells.every(c=>c.free||c.owner>=0))finish()}
 function finish(){S.over=true;save();render();const order=Array.from({length:teams.n},(_,i)=>i).sort((a,b)=>teams.score[b]-teams.score[a]);
- overlay(`<div class="bgbig">🏆</div><div class="bgq" style="text-align:center">最後排名 · 三關總分</div><ol class="bgrank">${order.map((i,r)=>`<li style="${tc(i)}"><span>${["🥇","🥈","🥉","4️⃣"][r]} ${esc(teams.names[i])}</span><span>${teams.score[i]} 分 · ${S.lines.filter(x=>x.t===i).length} 條線</span></li>`).join("")}</ol><div class="row" style="justify-content:center"><button class="btn" id="bgc">看盤面</button><button class="btn primary wbig" id="bgr">再玩一盤</button></div>`);
+ overlay(`<div class="bgbig">🏆</div><div class="bgq" style="text-align:center">最後排名 · 三關總分</div><ol class="bgrank">${order.map((i,r)=>`<li style="${tc(i)}"><span>${["🥇","🥈","🥉","4️⃣"][r]} ${esc(teams.names[i])}</span><span>${teams.score[i]} 分 <small style="font-weight:600;font-size:.7em;color:var(--muted)">(${window.arenaLine?arenaLine(i):""})</small></span></li>`).join("")}</ol><div class="row" style="justify-content:center"><button class="btn" id="bgc">看盤面</button><button class="btn primary wbig" id="bgr">再玩一盤</button></div>`);
  $("#bgc").onclick=closeOv;$("#bgr").onclick=()=>{closeOv();newBoard();render()}}
 if(!S.cells.length||S.cells.length!==S.size*S.size)newBoard();
 window.__bgRefresh=()=>{if(!$("#v-bingo").hidden&&!$("#bgov:not([hidden])"))render()};
