@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台灣出發五城街景之旅</title>
+<meta name="claude:search" content="沉浸式旅遊體驗：從桃園、台中或高雄機場選一班實際航班，飛往東京、首爾、香港、胡志明市或曼谷，選 3 到 6 天行程，搭機、換乘交通工具，逐站走進 Google 街景，由導遊解說並收集護照印章。黃色機場指標風格的互動頁面，也可稱為虛擬旅行、街景旅行、線上旅行團。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16171a);--ink:light-dark(#14161a,#f3f2ec);--sub:light-dark(#565b64,#b0b3ba);--line:light-dark(#dcdcd6,#383a40);--soft:light-dark(#f5f4ee,#212327);--y:#ffd21f;--k:#14161a;--b:light-dark(#0b52c4,#8db8ff);--accent:#e8412a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--b)}
+.go{min-height:52px;padding:10px 22px;border:0;border-radius:8px;background:var(--y);color:var(--k);font-weight:900;font-size:18px}
+.gh{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700}
+.wrap{max-width:1080px;margin:auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#plan header{background:var(--y);color:var(--k);padding-top:max(26px,env(safe-area-inset-top))}
+#plan header .wrap{display:grid;gap:4px 28px;grid-template-columns:minmax(0,1fr)}
+#plan h1{font-size:clamp(32px,8vw,52px);font-weight:900;line-height:1.1}
+#plan header p{max-width:32em;font-weight:500;margin-top:8px}
+#hero{margin-top:16px;border-radius:14px 14px 0 0;overflow:hidden;height:clamp(180px,34vw,300px)}
+#hero svg,.pic svg{display:block;width:100%;height:100%}
+#plan section{padding:30px 0 4px}
+#plan h2{font-size:22px;font-weight:900;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{min-height:56px;border:0;border-left:2px solid var(--ink);background:none;font-weight:700;line-height:1.3;padding:6px 2px}
+.seg button:first-child{border-left:0}
+.seg small{display:block;font-weight:500;font-size:13px}
+.seg [aria-pressed=true],.fl [aria-pressed=true]{background:var(--y);color:var(--k)}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ds button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);text-align:left}
+.ds .pic{height:92px}
+.ds b{display:block;padding:8px 12px 10px;font-size:18px}
+.ds [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.ds [aria-pressed=true] b{background:var(--y);color:var(--k)}
+@media(max-width:520px){.ds{grid-template-columns:repeat(6,minmax(0,1fr))}.ds button{grid-column:span 2}.ds button:nth-child(-n+2){grid-column:span 3}.ds .pic{height:74px}.ds b{padding:7px 8px 9px;font-size:17px}}
+.fl{display:grid;gap:0;border-top:2px solid var(--ink)}
+.fl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.fl b{font-size:17px}.fl span{font-size:14px}.fl time{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;grid-row:1/3;grid-column:2;text-align:right;line-height:1.3}
+.fl time small{display:block;font-size:13px;font-weight:500}
+.note{font-size:14px;color:var(--sub);margin-top:8px}
+.tp{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tp button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 10px;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.tp i{grid-row:1/3;width:26px;height:26px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:900;line-height:1}
+.tp span{font-size:14px;color:var(--sub);line-height:1.5}
+.tp [aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+.tp [aria-pressed=true] i{background:var(--y);color:var(--k);border-color:var(--k)}
+#days{list-style:none;padding:0;margin:0}
+#days li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#days li>b{font-size:18px;font-weight:900}#days strong{display:block}#days span{color:var(--sub);font-size:15px}
+.cta{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);margin-top:26px;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:2}
+.cta .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.cta p{font-weight:700;line-height:1.35;font-size:15px}.cta .go{flex:none}
+footer{background:var(--soft);padding:26px 0 36px;font-size:14px;color:var(--sub)}
+footer p+p{margin-top:8px}
+</style>
+<main id="plan">
+<header><div class="wrap"><div><h1>台灣出發，走進街景</h1><p>選機場、選航班、選天數。坐在窗邊起飛，落地後搭車、搭船，一站一站走進當地的 Google 街景。</p></div><div id="hero"></div></div></header>
+<div class="wrap">
+<section><h2>從哪裡出發？</h2><div class="seg" id="from" style="--n:3"></div></section>
+<section><h2>想去哪裡？</h2><div class="ds" id="to"></div></section>
+<section><h2>選一班飛機</h2><div class="fl" id="fl"></div><p class="note" id="fn"></p></section>
+<section><h2>玩幾天？</h2><div class="seg" id="nd" style="--n:4"></div></section>
+<section id="tpS"><h2 id="tpH"></h2><div class="tp" id="tp"></div></section>
+<section><h2>你的行程</h2><ol id="days"></ol></section>
+</div>
+<div class="cta"><div class="wrap"><p id="sum"></p><button class="go" id="board">辦理登機</button></div></div>
+<footer><div class="wrap">
+<p>航班依桃園、臺中、高雄機場 2026 年 12 月下旬公告班表與公開時刻表整理。標「抵達為推估」的時間由航程推算。班表每天可能不同，實際購票請以航空公司為準；這裡不提供訂位。</p>
+<p>行程參考旅行社常見團體路線編排，交通時間為概估。街景影像由 Google 與網友提供，拍攝日期可能早於現況。飛行與乘車畫面為 3D 模擬。</p><p>機場地景：<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH（含修改後的 Copernicus Sentinel 2016、2017 資料，CC BY 4.0）。天空、建築、樹木素材：Poly Haven、ambientCG（CC0）。3D 引擎：three.js。</p>
+<p>行程參考：<a href="https://www.colatour.com.tw/C10T_Ticket/C10T02_Feature.aspx?ItemNo=9266">可樂旅遊富士山一日</a>、<a href="https://www.wingontravel.com/tours/detail-19857">永安旅遊胡志明市美拖頭頓 5 天</a>、<a href="https://www.wingontravel.com/tours/detail-8046">永安旅遊首爾春川南怡島</a>、<a href="https://www.wingontravel.com/tours/detail-18292">永安旅遊曼谷美功與丹能莎朵</a></p>
+</div></footer>
+</main>
+
+<style>
+#fly .tl{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:2;display:flex;gap:8px}#fly .tl button,#ride .sk{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:rgba(14,16,20,.72);color:#fff;font-weight:700;font-size:15px}#ld{position:absolute;inset:0;z-index:1;background:#14161a;color:#fff;display:grid;place-content:center;text-align:center;font-weight:700;font-size:19px}
+#fly.d3 .win{display:none}
+#fly{position:fixed;inset:0;background:#e9e7df;color:#14161a;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:auto}
+.cabin{position:relative;overflow:hidden;display:grid;place-items:center;padding:18px;min-height:300px}
+.win{position:relative;width:min(64vw,300px,46vh);aspect-ratio:3/4.1;border-radius:46%/36%;overflow:hidden;background:linear-gradient(#2f86e0,#a9d8f7 70%,#e9f6fb);box-shadow:0 0 0 12px #f7f6f1,0 0 0 15px #cbc8bd,0 0 0 40px #efede5,0 0 0 42px #d6d3c8}
+.win .pic{position:absolute;inset:0;transition:transform 3.5s ease-out,opacity 2.5s}
+.win .pic svg{width:auto;max-width:none;height:46%;position:absolute;bottom:0;left:50%;transform:translateX(-50%)}.win .pic svg>rect:first-child,.win .pic svg>circle:nth-child(2){display:none}
+.win .cl{position:absolute;inset:0;width:200%;animation:cl 9s linear infinite}
+@keyframes cl{to{transform:translateX(-50%)}}
+.win .wing{position:absolute;right:-6%;bottom:12%;width:88%}
+#fly[data-p="0"] .out{transform:translateY(0)}#fly[data-p="1"] .out,#fly[data-p="2"] .out{transform:translateY(105%);opacity:.6}
+#fly .in{transform:translateY(105%);opacity:0}#fly[data-p="2"] .in{transform:none;opacity:1}
+.cl{opacity:0;transition:opacity 2.5s}#fly[data-p="1"] .cl{opacity:1}#fly[data-p="2"] .cl{opacity:.35}
+.pas{background:var(--y);color:#14161a;padding:18px 0 max(18px,env(safe-area-inset-bottom))}
+.pas .r{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.pas .r b{font-size:32px;font-weight:900;line-height:1.1}.pas .r span{display:block;font-size:14px;font-weight:500}
+.pas .r div:last-child{text-align:right}
+.bar{height:4px;background:#14161a33;margin:16px 0 12px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;width:0;background:#14161a}
+.bar svg{position:absolute;right:-13px;top:-11px;width:26px}
+.pas p{min-height:3.3em;font-weight:500}.pas .f{display:flex;gap:10px;margin-top:10px}.pas .gh{background:none;border-color:#14161a;color:#14161a}
+.pas .go{background:#14161a;color:#fff}
+</style>
+<main id="fly" hidden>
+<div class="cabin" id="cab"><div id="ld" hidden>正在登機，請稍候</div><div class="tl"><button id="vw" hidden>機外視角</button><button id="mu" hidden>關閉聲音</button></div><div class="win"><div class="pic out"></div><div class="pic in"></div>
+<svg class="cl" viewBox="0 0 600 410" preserveAspectRatio="none"><g fill="#fff"><path id="c1" d="M20 300q10-40 50-30 20-40 60-15 45-10 50 30 40 0 30 25H20z"/><use href="#c1" x="300"/><path id="c2" opacity=".8" d="M190 130q8-26 36-20 16-24 42-8 26-4 30 20 16 2 12 14H190z"/><use href="#c2" x="300"/><use href="#c2" x="-120" y="250" /><use href="#c2" x="180" y="250"/></g></svg>
+<svg class="wing" viewBox="0 0 260 120"><path d="M260 120V62L70 22 52 0 40 2l10 24-22 2 12 10z" fill="#d9dde2"/><path d="M260 120V92L50 26l-10 4z" fill="#aeb5be"/><path d="M52 0 40 2l10 24 20-4z" fill="#e8412a"/></svg></div></div>
+<div class="pas"><div class="wrap"><div class="r"><div><span id="fa"></span><b id="fac"></b></div><div><span id="fb"></span><b id="fbc"></b></div></div>
+<div class="bar"><i id="fp"><svg viewBox="0 0 24 24"><path fill="#14161a" d="M22 12c0-1-1-1.600-2-1.600h-5L10 3H8l2.300 7.400H6L4 8H2.500l1.200 4-1.200 4H4l2-2.400h4.300L8 21h2l5-7.400h5c1 0 2-.6 2-1.600z"/></svg></i></div>
+<p id="ann" aria-live="polite"></p><div class="f"><button class="gh" id="say0">聽廣播</button><button class="go" id="skip">跳過飛行</button></div></div></div>
+</main>
+
+<style>
+#trip{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg)}
+.top{background:var(--y);color:var(--k);padding:max(8px,env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.top b{font-weight:900;font-size:18px;line-height:1.25}.top span{display:block;font-size:13px;font-weight:500}
+.top .gh{background:none;border-color:var(--k);padding:4px 12px;flex:none}
+.view{position:relative;background:var(--soft);overflow:hidden}
+.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#alt{position:absolute;inset:0;display:grid}
+#alt>*{grid-area:1/1}
+#alt .c{align-self:center;justify-self:center;text-align:center;background:var(--bg);border-radius:12px;padding:20px;margin:16px;max-width:340px;z-index:1}
+#alt .c a{display:block;margin-top:12px;background:var(--y);color:var(--k);font-weight:900;font-size:18px;padding:14px;border-radius:8px;text-decoration:none}
+#alt .c a.full{background:var(--k);color:#fff}#alt .c p{font-size:15px;line-height:1.5}
+#ride{position:absolute;inset:0;background:var(--k);color:#fff;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;transition:opacity .5s;z-index:3}
+#ride.off{opacity:0;pointer-events:none}#ride.d3{align-content:end;justify-items:start;text-align:left;gap:2px;padding:16px}#ride.d3 .road{position:absolute;inset:0;width:100%;height:100%;border:0}#ride.d3::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}#ride.d3 b,#ride.d3 #rs{position:relative;z-index:1;text-shadow:0 1px 4px #000}#ride.d3 b{font-size:22px}#ride .sk{position:absolute;right:12px;top:12px;z-index:2}
+#ride b{font-size:26px;font-weight:900;line-height:1.3}
+.road{width:min(420px,90%);height:110px;position:relative;overflow:hidden;border-bottom:4px solid var(--y)}
+.road svg.v{position:absolute;bottom:0;left:50%;width:170px;margin-left:-85px;animation:bob .5s ease-in-out infinite alternate}
+.road .bk{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:cl 6s linear infinite}
+@keyframes bob{to{transform:translateY(-2px)}}
+.pan{max-height:50dvh;overflow:auto;border-top:3px solid var(--ink);padding:14px 0 max(12px,env(safe-area-inset-bottom))}
+.pan h2{font-size:23px;font-weight:900}.pan h2+p{color:var(--sub);font-size:14px;margin-bottom:6px}
+#find{margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-weight:500}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act .go{flex:1 1 100%;font-size:17px}
+.act a.gh{text-decoration:none;color:inherit;display:inline-grid;place-items:center}
+@media(min-width:900px){#trip{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}.top{grid-column:1/3}.pan{max-height:none;border-top:0;border-left:3px solid var(--ink)}}
+</style>
+<main id="trip" hidden>
+<div class="top"><div><b id="tt"></b><span id="ts"></span></div><button class="gh" id="exit">結束旅程</button></div>
+<div class="view"><div id="alt" hidden><div class="pic"></div><div class="c"><p id="altp">這個頁面的安全設定不允許直接嵌入街景。點下面的按鈕，會在 Google 地圖打開同一個位置，看完再回來繼續。</p><a class="full" href="https://misteryun25.github.io/classroom-tools/street-tour/" target="_blank" rel="noopener">改用街景內嵌版</a><a id="altl" target="_blank" rel="noopener">打開這一站的街景</a></div></div><div id="ride"><div class="road" id="road"></div><b id="rt"></b><span id="rs"></span><button class="sk" id="rk">跳過</button></div></div>
+<div class="pan"><div class="wrap"><h2 id="sn"></h2><p id="sl"></p><p id="sd"></p><p id="find"></p><div class="act"><button class="gh" id="prev">上一站</button><button class="gh" id="say">聽導遊說</button><a class="gh" id="gm" target="_blank" rel="noopener">地圖開啟</a><button class="go" id="next"></button></div></div></div>
+</main>
+
+<style>
+#pass header{background:var(--y);color:var(--k);padding:max(26px,env(safe-area-inset-top)) 0 22px}
+#pass h1{font-size:clamp(30px,8vw,46px);font-weight:900}
+#pass section{padding:26px 0 0}#pass h2{font-size:22px;font-weight:900;margin-bottom:12px}
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}
+.st a{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-content:center;text-align:center;padding:14px;color:light-dark(#b42a17,#ff9b8a);transform:rotate(var(--r));text-decoration:none;line-height:1.3;font-weight:900;outline-offset:3px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5.5px currentColor}
+.st a:nth-child(3n+2){color:light-dark(#0b52c4,#8db8ff)}.st a:nth-child(3n){color:light-dark(#53348f,#c4adff)}
+.st small{display:block;font-weight:500;font-size:13px}
+.ph{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.ph button{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.ph b{display:block;font-size:18px}
+#pass .act{padding:26px 0 40px}
+</style>
+<main id="pass" hidden><header><div class="wrap"><h1 id="ph1"></h1><p id="pp"></p></div></header><div class="wrap"><section><h2>護照印章</h2><div class="st" id="st"></div></section><section><h2 id="phh"></h2><div class="ph" id="phr"></div></section><div class="act"><button class="go" id="again">再飛一個城市</button></div></div></main>
+<script src="three.min.js"></script>
+<script src="travel3d.js"></script>
+<script>
+// 停留點：[名稱, 當地名稱, 緯度, 經度, 方位, 仰角(負=往上看), 交通方式, 分鐘(約), 導遊說明, 找找看]
+const AIR={
+TPE:{n:'桃園',full:'桃園國際機場',at:[25.0770,121.2322,320,0]},
+RMQ:{n:'台中',full:'臺中國際機場',at:[24.2546,120.6010,1,0]},
+KHH:{n:'高雄',full:'高雄國際機場',at:[22.5690,120.3426,60,0]},
+NRT:{full:'東京成田機場',at:[35.7640,140.3855,1,0]},
+ICN:{full:'首爾仁川機場',at:[37.4487,126.4510,1,0]},
+HKG:{full:'香港國際機場',at:[22.3148,113.9350,50,0]},
+SGN:{full:'胡志明市新山一機場',at:[10.8140,106.6648,330,0]},
+BKK:{full:'曼谷蘇凡納布機場',at:[13.6930,100.7510,1,0]},
+DMK:{full:'曼谷廊曼機場',at:[13.9130,100.6045,1,0]}};
+
+// 去程航班：[航空公司, 班號, 起飛, 抵達(當地), 抵達機場, 抵達時間是否為推估]
+const FL={
+tokyo:{TPE:[['星宇航空','JX800','08:25','12:35','NRT'],['長榮航空','BR198','08:50','12:55','NRT'],['中華航空','CI100','09:30','13:30','NRT'],['台灣虎航','IT202','13:30','17:30','NRT']],
+ RMQ:[['星宇航空','JX314','09:15','13:45','NRT',1]],
+ KHH:[['長榮航空','BR108','07:00','11:25','NRT'],['中華航空','CI102','08:00','12:20','NRT']]},
+seoul:{TPE:[['長榮航空','BR170','07:05','10:30','ICN'],['中華航空','CI160','07:50','11:20','ICN'],['大韓航空','KE2026','12:25','15:50','ICN'],['長榮航空','BR160','15:15','18:45','ICN']],
+ RMQ:[['真航空','LJ186','11:00','14:40','ICN',1],['泰瑞航空','TW670','17:30','21:15','ICN',1],['大韓航空','KE2032','17:50','21:30','ICN',1]],
+ KHH:[['長榮航空','BR146','06:50','10:45','ICN'],['中華航空','CI164','07:15','10:55','ICN']]},
+hongkong:{TPE:[['中華航空','CI903','08:00','10:10','HKG'],['長榮航空','BR851','08:10','10:10','HKG'],['國泰航空','CX489','10:45','13:00','HKG'],['香港航空','HX253','11:45','13:55','HKG']],
+ RMQ:[['香港快運','UO193','10:10','11:55','HKG',1],['香港快運','UO173','13:10','14:55','HKG',1],['香港快運','UO109','18:50','20:35','HKG',1]],
+ KHH:[['國泰航空','CX449','07:15','08:55','HKG'],['中華航空','CI933','07:50','09:30','HKG'],['國泰航空','CX423','13:15','15:00','HKG']]},
+saigon:{TPE:[['中華航空','CI781','07:30','10:00','SGN'],['星宇航空','JX711','07:40','10:30','SGN'],['長榮航空','BR391','09:10','11:35','SGN'],['越捷航空','VJ843','19:10','21:40','SGN']],
+ RMQ:[['華信航空','AE1857','07:55','10:15','SGN',1],['越捷航空','VJ853','15:30','17:50','SGN',1]],
+ KHH:[['越南航空','VN581','07:30','09:35','SGN'],['越捷航空','VJ885','12:45','14:55','SGN'],['越南航空','VN583','13:15','15:20','SGN']]},
+bangkok:{TPE:[['中華航空','CI833','07:00','09:50','BKK'],['長榮航空','BR211','08:20','11:10','BKK'],['星宇航空','JX741','09:25','12:35','BKK'],['泰國航空','TG633','13:55','16:50','BKK']],
+ RMQ:[['泰國獅航','SL7339','11:50','14:45','DMK',1]],
+ KHH:[['中華航空','CI839','14:45','17:35','BKK'],['泰國獅航','SL391','16:40','19:05','DMK']]}};
+
+const CITY={
+tokyo:{n:'東京',c:'日本',tz:1,lang:'ja-JP',cur:'日圓',card:'Suica／PASMO',ph:[['こんにちは','你好'],['ありがとうございます','謝謝'],['いくらですか','多少錢？']],
+ arr:[['新宿歌舞伎町','新宿 歌舞伎町',35.69370,139.70100,10,-5,'機場特快',85,'放好行李，第一站直奔新宿。過了靖國通就是歌舞伎町，招牌一層疊一層，晚上比白天熱鬧。','找找看：馬路對面寫著「歌舞伎町一番街」的紅色拱門。'],
+  ['思い出橫丁','思い出横丁',35.69310,139.69960,1,0,'步行',8,'鐵道旁的窄巷，擠滿只有幾個座位的串燒店。晚餐就在這裡，點幾串烤雞肉配生啤酒。','找找看：巷子上方掛著的大燈籠。']],
+ full:[{t:'淺草下町經典',s:[['淺草雷門','浅草寺 雷門',35.71060,139.79620,10,-5,'地鐵',30,'東京最老的寺院淺草寺，入口就是掛著大紅燈籠的雷門。穿過門是仲見世通，人形燒現烤現賣。','找找看：前方路的盡頭，雷門的紅色大燈籠。'],
+   ['隅田川與晴空塔','隅田川',35.71060,139.79900,80,-15,'步行',7,'從淺草走到河邊，對岸就是 634 公尺高的晴空塔，旁邊金色的雕塑屬於朝日啤酒大樓。','找找看：河對岸的晴空塔和金色大樓。'],
+   ['上野阿美橫町','アメヤ横丁',35.70850,139.77480,1,0,'地鐵',12,'從上野一路延伸到御徒町的商店街，藥妝、乾貨、運動鞋都能撿到便宜，這裡是比價的好地方。','找找看：沿街店家的日文招牌，你認得哪些漢字？']]},
+  {t:'富士山河口湖一日',s:[['新倉山淺間公園','新倉山浅間公園',35.50125,138.80135,215,-5,'遊覽車',120,'爬上近四百階樓梯，五重塔就在眼前。天氣好的時候，富士山會剛好站在塔的後方。','找找看：紅色的五重塔有幾層屋簷？'],
+   ['忍野八海','忍野八海',35.46010,138.83270,200,0,'遊覽車',25,'富士山的雪水滲入地底，多年後從這個小村的八座池子湧出來，水清到看得見池底。','找找看：順著木欄杆走，找到水池。'],
+   ['河口湖大石公園','大石公園',35.52350,138.74600,180,0,'遊覽車',30,'河口湖北岸的花園，隔著湖面看富士山全景，是旅行團必排的拍照點。','找找看：湖的對岸，富士山的山頂。']]},
+  {t:'明治神宮與澀谷',s:[['明治神宮','明治神宮',35.67480,139.69960,350,0,'JR 山手線',10,'走過森林裡的長長參道，才會到達本殿。進門前記得先在手水舍洗手。','找找看：廣場盡頭的鳥居。'],
+   ['表參道','表参道',35.66620,139.71060,310,0,'步行',18,'櫸木林蔭大道兩側都是名家設計的旗艦店，走路看建築就值回票價。','找找看：跨過馬路的行人天橋。'],
+   ['澀谷十字路口','渋谷スクランブル交差点',35.65960,139.70040,310,-3,'地鐵',5,'綠燈一亮，人潮從四面八方同時走進路口。選晚上來，巨型螢幕全部亮起。','找找看：轉一圈，數數看有幾面大螢幕。']]},
+  {t:'鎌倉湘南海岸',s:[['鎌倉大佛','高徳院 鎌倉大仏',35.31650,139.53570,1,0,'JR 橫須賀線',75,'高德院的青銅大佛原本在大殿裡，殿宇毀壞後，祂就這樣坐在露天幾百年。','找找看：參道盡頭的大佛。'],
+   ['鎌倉高校前站','鎌倉高校前駅',35.30670,139.50080,200,0,'江之電',15,'月台外就是海。旁邊的平交道是《灌籃高手》片頭的取景地，拍照請不要站到車道上。','找找看：月台對面的海平線。'],
+   ['鶴岡八幡宮','鶴岡八幡宮',35.32570,139.55620,20,8,'江之電',25,'鎌倉幕府的守護神社。從大石階上往回看，筆直的參道一路通向大海。','找找看：石階下方的紅色舞殿。']]}],
+ dep:['築地場外市場','築地場外市場',35.66580,139.77030,150,0,'地鐵',20,'回程前的早餐：玉子燒、海鮮丼、現烤扇貝，站著吃完再去機場。','找找看：店家的招牌與攤位。']},
+seoul:{n:'首爾',c:'韓國',tz:1,lang:'ko-KR',cur:'韓元',card:'T-money',ph:[['안녕하세요','你好'],['감사합니다','謝謝'],['얼마예요?','多少錢？']],
+ arr:[['明洞商圈','명동',37.56330,126.98530,30,0,'機場巴士',80,'飯店放好行李就到明洞。藥妝店一間接一間，傍晚街頭小吃攤車會全部推出來。','找找看：韓文招牌裡，有沒有你認得的品牌？'],
+  ['南山首爾塔','N서울타워',37.55170,126.98790,150,-20,'纜車',20,'搭纜車上南山，塔下的平台可以看整座首爾的夜景，欄杆上掛滿情侶鎖。','找找看：抬頭找到首爾塔的塔身。']],
+ full:[{t:'古宮韓屋經典',s:[['景福宮光化門','경복궁 광화문',37.57550,126.97690,1,0,'地鐵',15,'朝鮮王朝的正宮。穿韓服入場免費，先看守門將換崗，再往裡面走。每週二休館。','找找看：光化門的三個拱門。'],
+   ['北村韓屋村','북촌한옥마을',37.58260,126.98360,240,0,'步行',20,'坡道兩旁是還有人居住的韓屋。部分巷弄只開放上午 10 點到下午 5 點參觀，請放輕聲音。','找找看：木門旁邊的藍色門牌是幾號？'],
+   ['廣藏市場','광장시장',37.57010,126.99960,1,0,'地鐵',12,'百年傳統市場，坐在攤位前吃綠豆煎餅、麻藥飯捲和刀削麵，是最道地的晚餐。','找找看：攤位前正在排隊的人群。']]},
+  {t:'南怡島京畿一日',s:[['南怡島','남이섬',37.79140,127.52550,1,0,'遊覽車',90,'搭渡輪上島。《冬季戀歌》的水杉大道筆直往前，秋天金黃、冬天覆雪，各有味道。','找找看：道路兩側整齊的高大樹木。'],
+   ['小法國村','쁘띠프랑스',37.71480,127.49080,1,0,'遊覽車',30,'山坡上的歐式小屋聚落，是《來自星星的你》的拍攝地。','找找看：粉色與白色的歐風房屋。'],
+   ['晨靜樹木園','아침고요수목원',37.74370,127.35270,335,0,'遊覽車',40,'依山而建的庭園，冬季晚上有五色星光庭園燈飾。','找找看：樹蔭後方白牆紅柱的傳統建築。']]},
+  {t:'聖水洞與江南',s:[['聖水洞咖啡街','성수동 대림창고',37.54180,127.05650,350,0,'地鐵',25,'舊工廠和倉庫改成咖啡館、快閃店，現在是首爾最潮的街區。','找找看：這間咖啡館保留了哪些舊倉庫的樣子？'],
+   ['星空圖書館','별마당 도서관',37.51020,127.06020,340,-10,'地鐵',15,'COEX 商場裡的開放式圖書館，13 公尺高的書牆免費參觀。','找找看：抬頭看，書牆有多高？'],
+   ['樂天世界','롯데월드',37.51120,127.09820,60,0,'地鐵',12,'室內樂園有冰宮和旋轉木馬，下雨下雪都能玩。旁邊是 555 公尺的樂天世界塔。','找找看：室內樂園裡的燈光裝飾。']]},
+  {t:'愛寶樂園與水原華城',s:[['愛寶樂園','에버랜드',37.29390,127.20190,1,0,'遊覽車',60,'韓國最大的主題樂園，木造雲霄飛車 T-Express 和野生動物世界最熱門。','找找看：樂園裡的歐式建築。'],
+   ['華城行宮','화성행궁',37.28190,127.01400,270,0,'遊覽車',40,'正祖大王出巡時住的行宮，也是韓劇《大長今》的拍攝地。','找找看：正門前飄揚的旗子。'],
+   ['水原八達門','팔달문',37.27760,127.01680,180,-5,'步行',10,'水原華城的南門，外側多了一圈半圓形的甕城。旁邊的炸雞街就是今天的晚餐。','找找看：城門的拱形入口。']]}],
+ dep:['弘大商圈','홍대',37.55520,126.92330,350,0,'地鐵',20,'年輕人的街區，最後採買一輪服飾和文創，再直接搭機場鐵路去仁川。','找找看：街邊的小店門面。']},
+hongkong:{n:'香港',c:'香港',tz:0,lang:'zh-HK',cur:'港幣',card:'八達通',ph:[['你好','你好'],['唔該','謝謝（服務）／麻煩你'],['幾多錢呀？','多少錢？']],
+ arr:[['尖沙咀海濱','尖沙咀海濱',22.29330,114.17230,150,0,'機場快線',35,'維多利亞港最經典的角度。先吹海風看對岸的中環天際線，晚上 8 點再看幻彩詠香江。','找找看：對岸的山，還有最高的那幾棟大樓。'],
+  ['廟街夜市','廟街',22.30600,114.16990,1,0,'港鐵',8,'九龍的老夜市，露天大排檔的辣蟹、煲仔飯是今天的晚餐。','找找看：正在露天座位吃飯的人。']],
+ full:[{t:'港島中環經典',s:[['蘭桂坊與中環','士丹利街',22.28260,114.15530,220,0,'天星小輪',12,'從石板街、大館走到半山手扶梯，老攤檔和摩天大樓只隔一條巷子。','找找看：掛滿紅燈籠和玩具的小攤子。'],
+   ['太平山頂','太平山',22.27130,114.14970,40,3,'山頂纜車',10,'纜車以陡峭的角度爬上山頂，香港島、維港和九龍全部在腳下。','找找看：觀景台欄杆外的城市與海港。'],
+   ['怪獸大廈','益昌大廈',22.28420,114.21230,90,-10,'港鐵',25,'鰂魚涌的密集住宅群，因《變形金剛》取景而爆紅。這裡有居民生活，拍照請降低音量。','找找看：抬頭看看樓有多密，樓下在賣什麼？']]},
+  {t:'大嶼山昂坪大澳',s:[['昂坪廣場','昂坪',22.25610,113.90350,200,0,'昂坪360纜車',25,'從東涌搭約 25 分鐘的纜車上山，下車走過市集就到寶蓮禪寺前的牌坊。','找找看：石造牌坊上刻的字。'],
+   ['天壇大佛','天壇大佛',22.25470,113.90500,200,12,'步行',10,'走上 268 級石階，就到了青銅大佛腳下。從空中看，祂正坐在群山之間。','找找看：山頂的大佛和圓形的基座。'],
+   ['大澳漁村','大澳',22.25400,113.86200,235,0,'巴士',20,'水上棚屋組成的老漁村，搭小艇穿過水道，記得買一包蝦醬或炭燒雞蛋仔。','找找看：蓋在水面上的房子和彩色小船。']]},
+  {t:'迪士尼與旺角',s:[['香港迪士尼樂園','香港迪士尼樂園',22.31330,114.04450,260,0,'迪士尼線',35,'園區不大，一天剛好玩完。魔雪奇緣世界是目前最熱門的區域。','找找看：遠方的車站式建築。'],
+   ['南蓮園池與志蓮淨苑','南蓮園池',22.33930,114.20470,1,0,'港鐵',45,'鑽石山高樓群中的唐代風格園林，木造建築不用一根鐵釘。','找找看：庭園裡的松樹造景。'],
+   ['旺角女人街','通菜街',22.31830,114.17080,350,0,'港鐵',12,'每天中午開始搭棚擺攤，衣服、手機殼、紀念品都能殺價。','找找看：路上正在搭建的綠色棚架。']]},
+  {t:'澳門一日遊',s:[['大三巴牌坊','Ruínas de São Paulo',22.19700,113.54110,330,-5,'港澳渡輪',70,'聖保祿教堂火災後只剩下這面石牆，是澳門歷史城區的地標。','找找看：斜坡盡頭的教堂立面。'],
+   ['議事亭前地','Largo do Senado',22.19360,113.53980,225,0,'步行',8,'黑白波浪紋的葡式碎石路，兩旁是粉色和鵝黃色的歐式建築。','找找看：地上的波浪圖案。'],
+   ['威尼斯人度假村','澳門威尼斯人',22.14800,113.56300,290,-10,'接駁車',20,'金碧輝煌的長廊、室內運河和貢多拉。逛完搭船回香港。','找找看：天花板上的壁畫。']]}],
+ dep:['黃大仙祠','黃大仙祠',22.34230,114.19360,60,0,'港鐵',25,'香港香火最盛的廟，回程前求支籤，再到附近茶樓吃最後一頓飲茶。','找找看：石階上方的彩繪牌樓。']},
+saigon:{n:'胡志明市',c:'越南',tz:-1,lang:'vi-VN',cur:'越南盾',card:'叫車 App／地鐵一號線',ph:[['Xin chào','你好'],['Cảm ơn','謝謝'],['Bao nhiêu tiền?','多少錢？']],
+ arr:[['濱城市場','Chợ Bến Thành',10.77190,106.69850,350,0,'專車',35,'百年市場是胡志明市的門面，咖啡、腰果、手工藝品都有。買東西先問價，再慢慢講價。','找找看：馬路上的機車從哪個方向來？'],
+  ['阮惠步行街','Nguyễn Huệ',10.77600,106.70120,310,0,'步行',12,'盡頭是法國殖民時期蓋的人民委員會大樓。晚上整條街變成市民的大客廳，咖啡公寓就在旁邊。','找找看：路底那棟淺色的法式大樓。']],
+ full:[{t:'西貢法式市區',s:[['統一宮','Dinh Độc Lập',10.77830,106.69650,220,0,'專車',10,'前南越總統府。1975 年 4 月 30 日，坦克衝進這道大門，越戰畫下句點。','找找看：圍欄後方橫向的白色大樓。'],
+   ['中央郵局與聖母大教堂','Bưu điện Trung tâm Sài Gòn',10.77970,106.69980,60,0,'步行',8,'十九世紀末的郵局到今天還能寄明信片，對面就是紅磚砌成的聖母大教堂。','找找看：郵局黃色的外牆和拱窗。'],
+   ['戰爭遺跡博物館','Bảo tàng Chứng tích Chiến tranh',10.77950,106.69220,1,0,'步行',15,'用照片和實物記錄戰爭對平民的傷害。部分展品內容沉重，帶孩子的家庭請先評估。','找找看：展間的牆面是什麼顏色？']]},
+  {t:'古芝地道半日與粉紅教堂',s:[['古芝地道','Địa đạo Củ Chi',11.14300,106.46320,90,0,'遊覽車',100,'地底下挖了超過兩百公里的隧道，裡面有廚房、會議室和醫療站。可以親自鑽一小段。','找找看：搭在林間的茅草棚。'],
+   ['耶穌聖心堂（粉紅教堂）','Nhà thờ Tân Định',10.78820,106.69090,320,-10,'遊覽車',100,'從裡到外都是粉紅色的天主堂，是市區最好拍的一站。教堂內請保持安靜。','找找看：粉紅色的牆和拱門。'],
+   ['西貢歌劇院','Nhà hát Thành phố',10.77650,106.70270,110,0,'專車',10,'1900 年啟用的法式劇院，前方就是同起街，精品店和老旅館都在這一帶。','找找看：左邊白色的弧形屋頂。']]},
+  {t:'美拖湄公河一日',s:[['美拖老街','Mỹ Tho',10.35850,106.37450,1,0,'遊覽車',100,'湄公河三角洲的門戶。先參觀融合東西風格的永長寺，再往碼頭搭船。','找找看：街邊的店面和騎樓。'],
+   ['湄公河果園小徑','Đồng bằng sông Cửu Long',10.35200,106.36800,180,0,'遊船',20,'下船後走進綠色隧道般的小徑，農家端出當季水果和蜂蜜茶，還有民謠表演。','找找看：小徑兩側的植物。'],
+   ['泰山島水鄉','Cù lao Thới Sơn',10.34000,106.35500,180,0,'手搖船',15,'戴上斗笠坐進小船，穿過水椰林的窄水道，午餐是當地名菜炸象魚。','找找看：水邊的椰子葉。']]},
+  {t:'頭頓海濱一日',s:[['耶穌山','Tượng Chúa Kitô Vua',10.32640,107.08470,330,-28,'遊覽車',130,'32 公尺高的基督像張開雙臂面向大海。進入像內要穿有袖上衣、褲裙過膝。','找找看：抬頭找到白色的雕像。'],
+   ['頭頓後灘','Bãi Sau',10.33630,107.09150,90,0,'遊覽車',10,'長長的沙灘是胡志明市民週末的後花園，中午就在海邊吃海鮮。','找找看：沙灘上的遊客和海浪。'],
+   ['頭頓前灘','Bãi Trước',10.34500,107.07100,330,5,'遊覽車',12,'海灣朝西，是看夕陽的地方。看完再搭車回市區。','找找看：沿著海岸線彎曲的公路。']]}],
+ dep:['堤岸天后宮','Hội quán Tuệ Thành',10.75330,106.66130,340,0,'專車',25,'第五郡華人區的媽祖廟，屋頂懸著一圈圈塔香。拜完再吃一碗粿條，出發去機場。','找找看：香爐和正在拜拜的人。']},
+bangkok:{n:'曼谷',c:'泰國',tz:-1,lang:'th-TH',cur:'泰銖',card:'兔子卡（BTS）',ph:[['สวัสดี','你好'],['ขอบคุณ','謝謝'],['เท่าไหร่','多少錢？']],
+ arr:[['四面佛','ศาลพระพรหมเอราวัณ',13.74430,100.54020,60,0,'專車',50,'台灣旅客到曼谷的第一站。從正面開始順時針拜，每一面各有所求。','找找看：金色的神龕和獻上的花串。'],
+  ['耀華力唐人街','ถนนเยาวราช',13.73980,100.51070,290,0,'地鐵 MRT',15,'入夜後整條路變成大餐廳，烤海鮮、魚翅羹、芒果糯米飯，邊走邊吃。','找找看：滿街的霓虹燈和小吃攤。']],
+ full:[{t:'大皇宮與黎明寺',s:[['大皇宮與玉佛寺','พระบรมมหาราชวัง',13.75270,100.49220,190,-5,'專車',30,'1782 年建造的王宮，金色佛塔在陽光下發亮。服裝要遮住肩膀和膝蓋。','找找看：白色圍牆後的尖塔。'],
+   ['臥佛寺','วัดโพธิ์',13.74650,100.49300,315,0,'步行',12,'46 公尺長的臥佛躺滿整座大殿，也是泰式按摩的發源地，走累了就在這裡按一節。','找找看：迴廊的白色柱子。'],
+   ['黎明寺','วัดอรุณ',13.74390,100.49050,280,-5,'渡船',5,'搭渡船到昭披耶河對岸，高塔上貼滿彩色瓷片。傍晚從河上看最美。','找找看：河對岸的尖塔。']]},
+  {t:'美功鐵道與水上市場',s:[['美功鐵道市場','ตลาดร่มหุบ',13.40720,99.99970,280,0,'遊覽車',90,'火車一來，攤販就在幾秒內收起遮陽棚，等車廂貼著菜籃開過去再重新擺好。','找找看：市場中間的鐵軌。'],
+   ['丹能莎朵水上市場','ตลาดน้ำดำเนินสะดวก',13.51950,99.95850,130,0,'遊覽車',30,'坐進長尾船在水道裡逛街，船上的阿姨現煮船麵、現剖椰子。','找找看：隔壁船上的其他遊客。'],
+   ['安帕瓦水上市場','ตลาดน้ำอัมพวา',13.42550,99.95500,220,0,'遊覽車',25,'泰國人自己也愛來的老水岸，以週五到週日最熱鬧，晚上可以搭船看螢火蟲。','找找看：河岸邊並排的木屋和船。']]},
+  {t:'芭達雅海濱一日',s:[['真理寺','ปราสาทสัจธรรม',12.97280,100.88900,1,-15,'遊覽車',130,'完全用木頭雕成的巨大殿堂，從 1981 年蓋到現在還沒完工，參觀時要戴安全帽。','找找看：四面八方的木雕神像。'],
+   ['芭達雅海灘','หาดพัทยา',12.93320,100.88060,200,0,'雙條車',15,'沿著海灘路走，水上活動、海鮮餐廳和夜店街全都連在一起。','找找看：路上載客的雙條車和成排的椰子樹。'],
+   ['四方水上市場','ตลาดน้ำ 4 ภาค',12.86800,100.90520,90,0,'遊覽車',20,'用木橋把泰國四個地區的特色市集連在一起，適合買伴手禮。','找找看：水道兩邊的木造店面。']]},
+  {t:'大城古都一日',s:[['瑪哈泰寺','วัดมหาธาตุ',14.35700,100.56750,1,0,'遊覽車',90,'大城王朝的皇家寺院遺跡，樹根包住的佛頭就在這裡。拍照要蹲下，不能高過佛頭。','找找看：紅磚步道盡頭的塔。'],
+   ['柴瓦塔那蘭寺','วัดไชยวัฒนาราม',14.34320,100.54250,270,-5,'嘟嘟車',15,'河邊的高棉式塔群，很多人租泰服在這裡拍照。','找找看：最高的那座中央塔。'],
+   ['邦芭茵夏宮','พระราชวังบางปะอิน',14.23280,100.57950,1,0,'遊覽車',30,'王室避暑的離宮，泰式水上涼亭旁邊就是歐式宮殿和中國式樓閣。','找找看：樹後面紅白相間的樓閣是哪一國的風格？']]}],
+ dep:['ICONSIAM 暹羅天地','ไอคอนสยาม',13.72630,100.50960,90,0,'接駁船',20,'河岸邊的大型商場，一樓把水上市集搬進室內。最後採買完就去機場。','找找看：往下看，商場有幾層樓？']}};
+{
+const $=i=>document.getElementById(i),mk=(a,f)=>a.map(f).join('');
+// ---------- 五城插畫 ----------
+const sky=(a,b)=>`<rect width="400" height="240" fill="${a}"/><circle cx="318" cy="62" r="26" fill="${b}"/>`;
+const ART={
+tokyo:sky('#ffb8a3','#fff3d6')+`<path d="M20 190 150 70q14-10 30 0l130 120z" fill="#6476b8"/><path d="M150 70q14-10 30 0l28 26-18-4-12 12-14-10-14 12-10-12-16 4z" fill="#fff"/><path d="M0 178h400v62H0z" fill="#3d4a86"/><g fill="#2c3668"><path d="M0 160h34v80H0zM40 172h26v68H40zM330 150h30v90h-30zM364 166h36v74h-36z"/></g><path d="M262 214 281 96h6l19 118h-10l-6-34h-12l-6 34z" fill="#e8412a"/><path d="M276 134h16l2 8h-20zM270 170h28l2 8h-32z" fill="#fff"/><path d="M283 74h2v24h-2z" fill="#e8412a"/><path d="M0 212h400v28H0z" fill="#232b57"/>`,
+seoul:sky('#bfa9ea','#fff')+`<path d="M0 170q60-70 120-40t110-34 170 66v78H0z" fill="#7a62b5"/><path d="M212 40h5v30h-5z" fill="#fff"/><path d="M205 68h19l-3 14h-13zM210 82h9v36h-9z" fill="#fff"/><path d="M0 196h400v44H0z" fill="#dccbb0"/><path d="M96 156h208v52H96z" fill="#b9a283"/><g fill="#3c2f5c"><path d="M124 208v-22q14-14 28 0v22zM184 208v-28q16-16 32 0v28zM248 208v-22q14-14 28 0v22z"/></g><path d="M104 134h192v22H104z" fill="#c4452f"/><path d="M70 136q30-4 44-24h172q14 20 44 24l-6 6H76z" fill="#2f6f63"/><path d="M128 96h144v16H128z" fill="#c4452f"/><path d="M98 98q26-4 38-22h128q12 18 38 22l-6 6H104z" fill="#2f6f63"/>`,
+hongkong:sky('#79c6e8','#fff3c4')+`<path d="M0 160q80-90 160-60t130-20 110 60v100H0z" fill="#2d7f86"/><g fill="#19506b"><path d="M20 120h26v90H20zM52 96h22v114H52zM176 108h24v102h-24zM206 130h30v80h-30zM318 112h26v98h-26zM350 134h34v76h-34z"/></g><path d="M250 70 266 52l16 18v140h-32z" fill="#0f3a55"/><path d="M92 210V92l22-26 22 26v118z" fill="#eaf4f6"/><path d="M92 92l44 38M136 92l-44 38M92 134l44 38M136 134l-44 38" stroke="#19506b" stroke-width="3"/><path d="M0 200h400v40H0z" fill="#136a94"/><path d="M176 214h96l-12 16h-70z" fill="#6b2a1c"/><path d="M186 210q-4-50 30-76v76zM220 210v-66q30 20 32 66z" fill="#e8412a"/>`,
+saigon:sky('#ffd98a','#fff')+`<g fill="#e3a94e"><path d="M0 130h30v110H0zM36 112h24v128H36zM338 122h28v118h-28zM370 140h30v100h-30z"/></g><path d="M300 210q-14-90 10-150 16 60 14 150z" fill="#4c8fa8"/><path d="M296 104h32v7h-32z" fill="#2d6a80"/><path d="M40 160h240v52H40z" fill="#f6efdc"/><path d="M34 160 60 142h200l26 18z" fill="#c4452f"/><path d="M134 92h52v120h-52z" fill="#fff8e8"/><path d="M128 92l32-22 32 22z" fill="#c4452f"/><circle cx="160" cy="116" r="15" fill="#14161a"/><circle cx="160" cy="116" r="12" fill="#fff"/><path d="M160 108v8h7" stroke="#14161a" stroke-width="2.500" fill="none"/><path d="M144 212v-34q16-18 32 0v34z" fill="#6b4a2a"/><g fill="#c9b78c"><path d="M56 212v-26h18v26zM88 212v-26h18v26zM206 212v-26h18v26zM238 212v-26h18v26z"/></g><path d="M0 210h400v30H0z" fill="#8a5a3a"/><path d="M362 212q-4-50 2-86" stroke="#5b4028" stroke-width="6" fill="none"/><path d="M364 126q-40-18-52 14 26-16 52-14-26 18-20 44 8-28 20-44 26 6 32 34 6-34-32-34 10-22 34-16-18-20-34 16z" fill="#2f8f5b"/>`,
+bangkok:sky('#ff9f6b','#fff0c2')+`<path d="M0 150h40v90H0zM46 130h20v110H46zM336 126h22v114h-22zM362 146h38v94h-38z" fill="#c65f54"/><g fill="#fff4dc"><path d="M200 22l5 40 12 36 10 40 22 52h-98l22-52 10-40 12-36z"/><path d="M112 84l3 28 12 36 18 42H80l18-42 11-36zM288 84l3 28 12 36 18 42h-65l18-42 11-36z"/></g><g fill="#e0a43a"><path d="M183 98h34l3 8h-40zM172 138h56l4 8h-64zM98 146h29l4 7H94zM273 146h29l4 7h-37z"/><path d="M190 190v-20q10-12 20 0v20z"/></g><path d="M50 188h300v18H50z" fill="#e9d3a8"/><path d="M0 202h400v38H0z" fill="#3a6f7c"/><path d="M70 222q60 16 140 0l10-10q-6 26-40 26H106q-30 0-36-16z" fill="#7a3b1e"/><path d="M104 208h72v14h-72z" fill="#e8412a"/>`,
+taiwan:sky('#8fd0f5','#fff3c4')+`<path d="M0 180q70-80 130-40t120-50 150 60v90H0z" fill="#3f8f6b"/><path d="M0 200q90-40 200-10t200-14v64H0z" fill="#79b56c"/><path d="M90 216h220l30 24H60z" fill="#54585f"/><path d="M196 220h8v6h-8zM194 231h12v7h-12z" fill="#fff"/>`};
+const pic=k=>`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[k]}</svg>`;
+// ---------- 狀態 ----------
+let S={f:'TPE',c:'tokyo',fl:0,n:5,m:[0,1,2],scr:'plan',i:0,got:[]};
+try{const o=JSON.parse(localStorage.getItem('street5')||'null');if(o&&CITY[o.c]&&FL[o.c][o.f]&&FL[o.c][o.f][o.fl]&&o.n>=3&&o.n<=6&&o.m.length===o.n-2)S=o}catch(e){}
+if(S.scr==='fly')S.scr='plan';
+const save=()=>{try{localStorage.setItem('street5',JSON.stringify(S))}catch(e){}};
+const C=()=>CITY[S.c],F=()=>FL[S.c][S.f][S.fl];
+const mm=t=>{const[a,b]=t.split(':');return a*60+ +b},hh=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+// 依抵達時間決定第一天能玩幾站
+function arrStops(){const a=mm(F()[3])+150,o=[];let t=Math.max(a,900);if(t<=1320)o.push([C().arr[0],t]);t=Math.max(t+120,1110);if(o.length&&t<=1320)o.push([C().arr[1],t]);return o}
+function days(){
+ const d=[{t:'抵達'+C().n,s:arrStops()}];
+ for(const k of [...S.m].sort()){let t=480;d.push({t:C().full[k].t,s:C().full[k].s.map(x=>{t=Math.ceil((t+x[7])/10)*10;const r=[x,t];t+=t<720?150:110;return r})})}
+ d.push({t:'採買與返程',s:[[C().dep,570]]});return d}
+function legs(){const L=[],ap=F()[4];
+ days().forEach((d,i)=>{if(!i)L.push({day:0,air:ap,time:mm(F()[3]),s:[AIR[ap].full,'入境大廳',...AIR[ap].at,'飛機',0,`歡迎來到${C().n}！先過海關、領行李，再換一點${C().cur}，買好${C().card}。`+(d.s.length?'':'今天到得比較晚，直接去飯店休息，明天一早出發。'),C().tz?`提醒：當地時間比台灣${C().tz>0?'快':'慢'} 1 小時，記得調手錶。`:'提醒：當地時間和台灣相同，不用調手錶。']});
+  d.s.forEach(([s,t])=>L.push({day:i,time:t,s}))});return L}
+// ---------- 規劃畫面 ----------
+let pre=0;
+function plan(){
+ const c=C(),on=b=>`aria-pressed="${b}"`;
+ $('hero').innerHTML=pic(S.c);
+ $('from').innerHTML=mk(['TPE','RMQ','KHH'],k=>`<button data-f="${k}" ${on(k===S.f)}>${AIR[k].n}<small>${k}</small></button>`);
+ $('to').innerHTML=mk(Object.keys(CITY),k=>`<button data-c="${k}" ${on(k===S.c)}><div class="pic">${pic(k)}</div><b>${CITY[k].n}</b></button>`);
+ const fs=FL[S.c][S.f];
+ $('fl').innerHTML=mk(fs,([a,no,d,r,ap,e],i)=>`<button data-l="${i}" ${on(i===S.fl)}><b>${a} ${no}</b><span>${AIR[S.f].n} → ${AIR[ap].full}</span><time>${d}–${r}<small>${e?'抵達為推估':'皆為當地時間'}</small></time></button>`);
+ $('fn').textContent=arrStops().length<2?(arrStops().length?'這班到得較晚，第一天只排一站。':'這班深夜抵達，第一天直接進飯店休息。'):'到得夠早，第一天就能玩兩站。';
+ $('nd').innerHTML=mk([3,4,5,6],n=>`<button data-n="${n}" ${on(n===S.n)}>${n} 天<small>${n-1} 夜</small></button>`);
+ $('tpH').textContent=`挑 ${S.n-2} 個整日行程`;
+ $('tp').innerHTML=mk(c.full,(x,i)=>`<button data-m="${i}" ${on(S.m.includes(i))}><i>${S.m.includes(i)?'✓':''}</i><b>${x.t}</b><span>${mk(x.s,(s,j)=>(j?'、':'')+s[0])}</span></button>`);
+ $('days').innerHTML=mk(days(),(d,i)=>`<li><b>第 ${i+1} 天</b><div><strong>${d.t}</strong><span>${i?'':F()[0]+' '+F()[1]+'，'}${d.s.length?mk(d.s,(s,j)=>(j?' → ':'')+s[0][0]):'抵達後入住飯店'}${i===S.n-1?' → 搭機返回'+AIR[S.f].n:''}</span></div></li>`);
+ $('sum').textContent=`${AIR[S.f].n} → ${c.n}　${S.n} 天 ${S.n-1} 夜`;
+ save();clearTimeout(pre);pre=setTimeout(()=>{typeof Travel!=='undefined'&&Travel.preload(S.f,F()[4])},1200)}
+$('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=Object.keys(d)[0];if(!id)return;
+ if(d.f){S.f=d.f;S.fl=0}else if(d.c){if(S.c!==d.c){S.c=d.c;S.fl=0;S.m=[0,1,2,3].slice(0,S.n-2)}}else if(d.l)S.fl=+d.l;
+ else if(d.n){S.n=+d.n;const w=S.n-2;for(let k=0;S.m.length<w;k++)if(!S.m.includes(k))S.m.push(k);S.m=S.m.slice(0,w)}
+ else if(d.m){const k=+d.m;if(S.m.includes(k))return;S.m.shift();S.m.push(k)}
+ plan();const nb=document.querySelector(`#plan [data-${id}="${d[id]}"]`);nb&&nb.focus({preventScroll:true})});
+// ---------- 語音 ----------
+function talk(t,l='zh-TW'){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=l==='zh-TW'?1:.85;speechSynthesis.speak(u)}catch(e){}}
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+// ---------- 飛行 ----------
+let tm=[],raf=0;
+const T3=()=>typeof Travel!=='undefined'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&Travel.ok();
+const stop3=()=>{typeof Travel!=='undefined'&&Travel.stop()};
+const stopFly=()=>{tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);stop3()};
+let quiet=false;try{quiet=localStorage.getItem('street5q')==='1'}catch(e){}
+const mu=()=>{$('mu').textContent=quiet?'開啟聲音':'關閉聲音';typeof Travel!=='undefined'&&Travel.mute(quiet)};
+$('mu').onclick=()=>{quiet=!quiet;try{localStorage.setItem('street5q',quiet?'1':'0')}catch(e){}mu()};
+const TAIL={星宇航空:0xb08d57,長榮航空:0x0f6b4a,中華航空:0xd9a7bd,台灣虎航:0xf28c28,大韓航空:0x7fb6d6,真航空:0x7a4fa0,泰瑞航空:0xc8102e,國泰航空:0x1f6f69,香港航空:0xc8102e,香港快運:0x702f8a,越捷航空:0xd71920,越南航空:0x13627f,華信航空:0x2b6cb0,泰國航空:0x5b2a86,泰國獅航:0xe35205};
+function show(k){for(const x of['plan','fly','trip','pass'])$(x).hidden=x!==k;S.scr=k;save();hush();scrollTo(0,0)}
+function fly(back){
+ show('fly');stopFly();const c=C(),[al,no,d,r,ap]=F();let mins=mm(r)-mm(d)-c.tz*60;
+ const L=back?[ap,S.f]:[S.f,ap],nm=k=>AIR[k].full;
+ $('fa').textContent=nm(L[0]);$('fac').textContent=back?L[0]:d;$('fb').textContent=nm(L[1]);$('fbc').textContent=back?L[1]:r;
+ document.querySelector('.out').innerHTML=pic(back?S.c:'taiwan');document.querySelector('.in').innerHTML=pic(back?'taiwan':S.c);
+ const A=back?[`${al}返程班機準備起飛，請繫好安全帶。實際回程時間以訂位為準。`,'窗外是一片雲海。拿出手機整理照片，想想最喜歡哪一站。',`即將降落${nm(S.f)}。歡迎回家！`]
+ :[`歡迎搭乘${al} ${no} 班機前往${c.n}。請繫好安全帶，豎直椅背，我們準備起飛了。`,`飛機已到達巡航高度，飛行時間約 ${Math.floor(mins/60)} 小時 ${mins%60} 分。空服員正在送餐，窗外是雲海。`,`即將降落${nm(ap)}，當地時間 ${r}。${c.tz?`當地比台灣${c.tz>0?'快':'慢'} 1 小時，請調整手錶。`:'當地和台灣沒有時差。'}`];
+ const ph=p=>{$('fly').dataset.p=p;$('ann').textContent=A[p]};
+ const flat=()=>{$('fly').classList.remove('d3');$('ld').hidden=$('vw').hidden=$('mu').hidden=true;ph(0);tm=[setTimeout(()=>ph(1),4500),setTimeout(()=>ph(2),11500),setTimeout(done,17500)];
+  const t0=performance.now(),st=t=>{const q=Math.min(1,(t-t0)/17000);$('fp').style.width=q*100+'%';if(q<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+ let over=false;
+ if(T3()){$('fly').classList.add('d3');$('fp').style.width='0';$('ld').hidden=false;$('vw').hidden=$('mu').hidden=false;$('vw').textContent='機外視角';mu();$('ann').textContent=A[0];
+  Travel.flight($('cab'),{from:L[0],to:L[1],h0:back?14.5:mm(d)/60,h1:back?17.2:mm(r)/60,color:TAIL[al]||0x23415f,ph:p=>{ph(p);if(p)Travel.chime()},done}).then(c=>{if(!c||over)return;$('ld').hidden=true;$('vw').onclick=()=>{$('vw').textContent=c.toggle()?'窗邊座位':'機外視角'};const st=()=>{$('fp').style.width=Math.min(100,c.time()/c.len*100)+'%';raf=requestAnimationFrame(st)};st()}).catch(e=>{if(!over){console.warn(e);flat()}})}
+ else flat();
+ function done(){if(over)return;over=true;stopFly();back?pass():(S.i=0,S.got=[],show('trip'),stop())}
+ $('skip').onclick=done;$('say0').onclick=()=>talk($('ann').textContent)}
+$('board').onclick=()=>fly(false);
+// ---------- 街景 ----------
+const emb=([a,b,h,p])=>`https://www.google.com/maps/embed?origin=mfe&pb=!3m1!1szh-TW!5m1!1szh-TW!6m7!1m6!2m2!1d${a}!2d${b}!3f${h}!4f${-p}!5f0.8`;
+const gmap=([a,b,h,p])=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${a},${b}&heading=${h}&pitch=${-p}&fov=90`;
+let blocked=false;
+document.addEventListener('securitypolicyviolation',e=>{if(/^(frame|child)-src/.test(e.effectiveDirective||e.violatedDirective)){blocked=true;alt()}});
+function alt(){const f=$('sv');if(f)f.remove();$('alt').hidden=false;$('gm').hidden=true}
+const V={ // 交通工具
+bus:`<svg class="v" viewBox="0 0 170 80"><rect x="6" y="12" width="158" height="52" rx="9" fill="#ffd21f"/><path d="M16 20h26v20H16zM47 20h26v20H47zM78 20h26v20H78zM109 20h26v20h-26zM140 20h22v26h-22z" fill="#bfe4f7"/><path d="M6 48h158v6H6z" fill="#e8412a"/><g fill="#444"><circle cx="42" cy="66" r="12"/><circle cx="128" cy="66" r="12"/></g><circle cx="42" cy="66" r="5" fill="#ccc"/><circle cx="128" cy="66" r="5" fill="#ccc"/></svg>`,
+rail:`<svg class="v" viewBox="0 0 170 80"><path d="M0 14h134q30 6 34 46v8H0z" fill="#eef0f2"/><path d="M8 24h24v18H8zM40 24h24v18H40zM72 24h24v18H72zM132 24h12q10 6 14 20h-26z" fill="#3a5f86"/><path d="M104 22h20v44h-20z" fill="#cfd5db"/><path d="M0 50h167v7H0z" fill="#e8412a"/><path d="M0 68h168v8H0z" fill="#555"/></svg>`,
+boat:`<svg class="v" viewBox="0 0 170 80"><path d="M4 48h162l-20 28H26z" fill="#e8412a"/><path d="M34 24h92v24H34z" fill="#fff"/><path d="M42 30h14v11H42zM64 30h14v11H64zM86 30h14v11H86zM108 30h12v11h-12z" fill="#3a5f86"/><path d="M28 18h104v7H28z" fill="#ffd21f"/></svg>`,
+cable:`<svg class="v" viewBox="0 0 170 100"><path d="M0 8 170 2" stroke="#ccc" stroke-width="3"/><path d="M84 6v22" stroke="#ccc" stroke-width="5"/><rect x="42" y="28" width="86" height="58" rx="12" fill="#e8412a"/><path d="M50 36h32v26H50zM88 36h32v26H88z" fill="#bfe4f7"/></svg>`,
+car:`<svg class="v" viewBox="0 0 170 80"><path d="M10 62V44l26-6 18-20h56l24 22 26 6v16z" fill="#fff"/><path d="M46 38 60 24h20v14zM86 24h22l16 14H86z" fill="#3a5f86"/><g fill="#444"><circle cx="46" cy="64" r="13"/><circle cx="126" cy="64" r="13"/></g><circle cx="46" cy="64" r="5" fill="#ccc"/><circle cx="126" cy="64" r="5" fill="#ccc"/></svg>`,
+walk:`<svg class="v" viewBox="0 0 170 80"><g fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M84 28 80 52l12 10 4 14M80 52 70 76M84 30l16 12 10-2M82 32 68 44"/></g><circle cx="88" cy="13" r="9" fill="#fff"/><rect x="64" y="26" width="14" height="20" rx="4" fill="#e8412a"/></svg>`};
+const kind=m=>/步行/.test(m)?'walk':/船|小輪/.test(m)?'boat':/纜車/.test(m)?'cable':/鐵|JR|線|江之電|機場特快|機場快/.test(m)?'rail':/專車|嘟嘟|雙條/.test(m)?'car':'bus';
+const back=`<svg class="bk" viewBox="0 0 840 110" preserveAspectRatio="none"><g fill="#33363d"><path id="bg" d="M10 110V50h40v60zM60 110V24h34v86zM104 110V66h50v44zM170 110V38h30v72zM214 110V58h44v52zM270 110V14h32v96zM316 110V60h56v50zM384 110V40h30v70z"/><use href="#bg" x="420"/></g></svg>`;
+let rideT=0,svT=0,endRide=()=>{};
+function stop(jump){
+ const L=legs();S.i=Math.min(S.i,L.length-1);const l=L[S.i],s=l.s,pv=L[S.i-1],pos=[s[2],s[3],s[4],s[5]];hush();
+ if(!S.got.includes(S.i))S.got.push(S.i);save();
+ $('tt').textContent=`${C().n}　第 ${l.day+1} 天`;$('ts').textContent=`當地時間 ${hh(l.time)}　第 ${S.i+1}／${L.length} 站`;
+ $('sn').textContent=s[0];$('sl').textContent=s[1]===s[0]?C().c:s[1];$('sd').textContent=s[8];$('find').textContent=s[9];
+ $('gm').href=$('altl').href=gmap(pos);
+ $('prev').hidden=!S.i;$('next').textContent=S.i===L.length-1?'前往機場回台灣':L[S.i+1].day>l.day?(l.day===0&&!arrStops().length?'入住飯店，明天出發':'回飯店，明天繼續'):'下一站：'+L[S.i+1].s[0];
+ document.querySelector('.pan').scrollTop=0;
+ document.querySelector('#alt .pic').innerHTML=pic(S.c);
+ const o=$('sv');if(o)o.remove();stop3();clearTimeout(rideT);clearTimeout(svT);
+ const sv=()=>{clearTimeout(svT);if($('sv'))return;if(blocked)alt();else{$('alt').hidden=true;$('gm').hidden=false;const f=document.createElement('iframe');f.id='sv';f.title=s[0]+' Google 街景';f.allow='accelerometer; gyroscope; fullscreen';f.referrerPolicy='no-referrer-when-downgrade';f.src=emb(pos);document.querySelector('.view').prepend(f)}};const R=$('ride');
+ endRide=()=>{endRide=()=>{};clearTimeout(rideT);sv();R.classList.add('off');const n=S.i;setTimeout(()=>{if(S.i===n&&R.classList.contains('off'))stop3()},520)};
+ if(l.air||jump){sv();R.classList.add('off');return}
+ $('rt').textContent=(pv&&l.day>pv.day?`第 ${l.day+1} 天，早安！`:'')+`搭${s[6]}前往${s[0]}`.replace('搭步行前往','走路到');
+ $('rs').textContent=`車程約 ${s[7]} 分鐘`.replace('車程',/步行/.test(s[6])?'步行':'路程');
+ R.classList.remove('off','d3');
+ const flat=()=>{R.classList.remove('d3');$('road').innerHTML=back+V[kind(s[6])];sv();rideT=setTimeout(()=>endRide(),2800)};
+ if(T3()){R.classList.add('d3');$('road').textContent='';mu();const me=endRide;Travel.ride($('road'),{mode:s[6],hour:Math.max(0,l.time-Math.min(s[7],40))/60,city:S.c,min:s[7],name:s[0],local:s[1],done:()=>me()}).then(c=>{if(c)svT=setTimeout(sv,4200)}).catch(e=>{if(me===endRide){console.warn(e);flat()}})}else flat()}
+$('next').onclick=()=>{if(S.i>=legs().length-1){const o=$('sv');if(o)o.remove();fly(true)}else{S.i++;stop()}};
+$('prev').onclick=()=>{if(S.i){S.i--;stop(true)}};
+$('rk').onclick=()=>endRide();
+$('say').onclick=()=>talk($('sd').textContent+$('find').textContent);
+$('exit').onclick=()=>{clearTimeout(rideT);clearTimeout(svT);endRide=()=>{};stop3();const o=$('sv');if(o)o.remove();pass()};
+// ---------- 護照 ----------
+function pass(){show('pass');const c=C(),L=legs();
+ $('ph1').textContent=`${c.n} ${S.n} 天 ${S.n-1} 夜`;$('pp').textContent=`${F()[0]} ${F()[1]}，${AIR[S.f].n}出發。蓋了 ${S.got.length}／${L.length} 個印章，點印章可以再看一次街景。`;
+ $('st').innerHTML=mk([...S.got].sort((a,b)=>a-b).filter(i=>L[i]),i=>`<a href="${gmap(L[i].s.slice(2,6)).replace(/&/g,'&amp;')}" target="_blank" rel="noopener" style="--r:${(i*37)%13-6}deg">${L[i].s[0]}<small>第 ${L[i].day+1} 天 ${hh(L[i].time)}</small></a>`);
+ $('phh').textContent='學三句當地話，點一下聽發音';
+ $('phr').innerHTML=mk(c.ph,(p,i)=>`<button data-p="${i}"><b lang="${c.lang}">${p[0]}</b>${p[1]}</button>`)}
+$('phr').onclick=e=>{const b=e.target.closest('button');if(b)talk(C().ph[b.dataset.p][0],C().lang)};
+$('again').onclick=()=>{S.i=0;S.got=[];show('plan');plan()};
+// ---------- 啟動 ----------
+window.claude?.hot?.snapshot(()=>S);
+plan();if(S.scr==='trip'){show('trip');stop(true)}else if(S.scr==='pass')pass();
+}
+</script>
+</body></html>
