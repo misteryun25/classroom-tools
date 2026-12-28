@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文法捷運｜國中英文文法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#1C2733; --muted:#56636F; --line:#D5DDE3;
+  --track:#C3CDD5; --soft:#F5F7F9; --good:#1E8E3E; --bad:#D93025; --goodbg:#E6F4EA; --badbg:#FCE8E6;
+  --star:#E8A400;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131920; --surface:#1C242D; --ink:#E7ECF1; --muted:#9DA9B5; --line:#2E3A46;
+    --track:#3A4855; --soft:#222B35; --good:#5BC27A; --bad:#FF7B6E; --goodbg:#17311F; --badbg:#3A1C1A;
+    --star:#F2C14E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131920; --surface:#1C242D; --ink:#E7ECF1; --muted:#9DA9B5; --line:#2E3A46;
+  --track:#3A4855; --soft:#222B35; --good:#5BC27A; --bad:#FF7B6E; --goodbg:#17311F; --badbg:#3A1C1A;
+  --star:#F2C14E;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+[data-u]{--ct:var(--c)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-u]{--ct:color-mix(in srgb,var(--c) 55%,#fff)}}
+:root[data-theme="dark"] [data-u]{--ct:color-mix(in srgb,var(--c) 55%,#fff)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2F80ED;outline-offset:3px;border-radius:6px}
+img,svg{max-width:100%}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px}
+.brand-mark{width:30px;height:30px;border-radius:50%;border:5px solid #0070BD;display:grid;place-items:center;font-size:12px;font-weight:900}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted)}
+.top nav a[aria-current="page"]{background:var(--soft);color:var(--ink)}
+
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+
+/* hero */
+.hero h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.25;margin:4px 0 6px}
+.lead{max-width:34em;color:var(--muted);font-size:18px;margin:0 0 6px}
+.lead b{color:var(--ink)}
+.stars-total{margin-left:12px;font-weight:800;color:var(--star);white-space:nowrap}
+
+.metro{margin:20px -20px 0;padding:24px 20px 8px;overflow-x:auto}
+.metro-ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);min-width:900px;margin-bottom:4px}
+.metro ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,1fr);min-width:900px}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;padding-top:8px;text-align:center}
+.stn .seg{position:absolute;top:32px;left:0;right:0;height:12px;background:var(--c)}
+.metro li:first-child .seg{left:50%;border-radius:6px 0 0 6px}
+.metro li:last-child .seg{right:50%}
+.stn .dot{position:relative;width:48px;height:48px;border-radius:50%;background:var(--surface);border:7px solid var(--c);display:grid;place-items:center;font-weight:900;font-size:17px;transition:transform .15s}
+.stn:hover .dot{transform:scale(1.12)}
+.stn .icon{font-size:26px;line-height:1;margin-top:10px}
+.stn .nm{font-weight:800;font-family:"Noto Sans TC",sans-serif;font-size:15px;line-height:1.3;margin-top:6px;padding:0 4px}
+.stn .st{font-size:14px;color:var(--star);letter-spacing:2px}
+.stn .st.none{color:var(--track)}
+
+@media (max-width:720px){
+  .metro{overflow:visible;margin:28px 0 0;padding:0}
+  .metro-ends{display:none}
+  .metro ol{grid-template-columns:1fr;min-width:0}
+  .stn{flex-direction:row;align-items:center;gap:14px;padding:6px 0;text-align:left}
+  .stn .seg{top:0;bottom:0;left:21px;right:auto;width:12px;height:auto}
+  .metro li:first-child .seg{left:21px;top:50%;border-radius:6px 6px 0 0}
+  .metro li:last-child .seg{right:auto;bottom:50%}
+  .stn .icon{margin:0;order:2}
+  .stn .nm{margin:0;order:3;flex:1;font-size:16px}
+  .stn .st{order:4}
+  .stn .dot{flex:none;width:54px;height:54px}
+}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:48px 0 0;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how h3{margin:0 0 4px;font-size:18px;font-family:"Noto Sans TC",sans-serif}
+.how p{margin:0;color:var(--muted);font-size:15px}
+.how .e{font-size:30px}
+@media (max-width:900px){.how{grid-template-columns:1fr 1fr;gap:20px}}
+@media (max-width:520px){.how{grid-template-columns:1fr}}
+
+h2.sec{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:20px;margin:40px 0 12px}
+.sub{color:var(--muted);margin:0 0 20px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.game{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border-radius:14px;padding:14px 16px;border:1px solid transparent}
+.game:hover{border-color:var(--line)}
+.game .e{font-size:26px;line-height:1}
+.game h3{margin:0;font-size:17px;font-family:"Noto Sans TC",sans-serif;line-height:1.3}
+.game p{margin:0;color:var(--muted);font-size:14px}
+
+/* unit */
+.uhead{display:flex;align-items:center;gap:14px}
+.ubadge{width:46px;height:46px;flex:none;border-radius:50%;border:7px solid var(--c);display:grid;place-items:center;font-weight:900;font-size:16px;background:var(--surface)}
+.uhead h1{margin:0;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+.uhead .en{margin:0;font-weight:700;color:var(--muted);font-size:15px}
+.unav{display:flex;justify-content:space-between;gap:10px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.unav a{text-decoration:none;color:var(--muted)}
+.unav a:hover{color:var(--ink)}
+
+.tabs{display:flex;gap:4px;margin:18px 0 20px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs a{text-decoration:none;padding:10px 16px;font-weight:800;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap;font-family:"Noto Sans TC",sans-serif}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--c)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.card{background:var(--surface);border-radius:16px;padding:20px 22px 16px}
+.card-h{display:flex;align-items:center;gap:14px}
+.card-i-unused{width:58px;height:58px;flex:none;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,var(--surface));display:grid;place-items:center;font-size:30px}
+.card h3{margin:0;font-family:"Noto Sans TC",sans-serif;font-size:19px;line-height:1.3;display:flex;align-items:center;gap:10px}
+.ci{font-size:24px}
+.formula{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.formula span{background:var(--soft);border-left:5px solid var(--c);border-radius:4px 10px 10px 4px;padding:6px 12px;font-weight:700;font-size:15.5px;line-height:1.45}
+.card ul{margin:0;padding-left:1.15em}
+.card li{margin:4px 0}
+.hl{color:var(--ct);font-weight:900}
+.exs{margin-top:12px;display:grid;gap:6px}
+.ex{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700}
+.ex .t{flex:1}
+.say{border:0;background:var(--surface);border-radius:50%;width:34px;height:34px;flex:none;cursor:pointer;font-size:16px;border:1px solid var(--line)}
+.tbl{overflow-x:auto;margin-top:14px}
+.tbl table{border-collapse:collapse;width:100%;font-weight:700;font-size:15px;min-width:520px}
+.tbl th{font-family:"Noto Sans TC",sans-serif;text-align:left;padding:8px;border-bottom:3px solid var(--c);font-size:14px}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.banner{background:var(--surface);border-radius:18px;padding:18px;margin-bottom:16px}
+.banner h3{margin:0 0 8px;font-family:"Noto Sans TC",sans-serif}
+.banner svg{display:block;width:100%;height:auto}
+.banner .svgwrap{overflow-x:auto}
+.banner .svgwrap svg{min-width:560px}
+
+/* flow */
+.flows{display:grid;gap:22px}
+.flow{background:var(--surface);border-radius:18px;padding:22px}
+.flow h3{margin:0 0 16px;font-family:"Noto Sans TC",sans-serif;font-size:22px}
+.flow ol{list-style:none;margin:0;padding:0}
+.fstep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 16px;align-items:center}
+.fq{display:flex;gap:12px;align-items:center;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
+.qn{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;font-weight:900}
+.fyes{display:flex;gap:10px;align-items:center}
+.fyes::before{content:"";width:22px;height:3px;background:var(--c);flex:none}
+.yl{font-size:13px;font-weight:900;color:#fff;background:var(--good);border-radius:999px;padding:2px 10px;flex:none;font-family:"Noto Sans TC",sans-serif}
+.fyes strong{display:block;font-size:16.5px}
+.fex{display:block;color:var(--muted);font-weight:700;font-size:15px}
+.fno{grid-column:1;padding:4px 0 4px 26px;font-weight:800;color:var(--muted);font-size:14px;border-left:3px dashed var(--track);margin-left:14px}
+.fend{display:flex;gap:10px;align-items:center;border:2px solid var(--c);border-radius:14px;padding:12px 14px;font-weight:800;max-width:calc(60% - 8px)}
+.fend .yl{background:var(--c)}
+.flow.seq .fno{display:none}
+@media (max-width:640px){
+  .fstep{grid-template-columns:1fr}
+  .fyes{padding:8px 0 0 14px}
+  .fend{max-width:none}
+}
+
+/* story */
+.story{background:var(--surface);border-radius:20px;padding:26px clamp(18px,4vw,40px)}
+.story-h{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.story h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:900}
+.story-zh{margin:0;color:var(--muted);font-weight:700}
+.story-tip{color:var(--muted);margin:14px 0 10px;font-size:15.5px}
+.story-tip b{color:var(--ct)}
+.story-tools{display:flex;gap:4px}
+.lnk{border:0;background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.lnk[aria-pressed="true"]{background:var(--c);color:#fff}
+.story-tools .btn{padding:8px 16px;font-size:15px}
+.note{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:5;margin:16px 0 6px;background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--muted);font-size:15.5px;border-left:5px solid var(--track)}
+.note.on{color:var(--ink);border-left-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.note b{color:var(--ct);font-family:"Nunito",sans-serif}
+.passage{max-width:40em;font-size:20px;line-height:2;font-weight:600}
+.passage p{margin:18px 0}
+.gp{font:inherit;background:none;border:0;padding:0 1px;cursor:pointer;color:inherit;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:5px;border-radius:4px}
+.gp:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.gp.on{background:var(--c);color:#fff;text-decoration:none;padding:0 4px}
+.s-say{display:none;width:28px;height:28px;font-size:13px;vertical-align:middle}
+.zh-t{display:none}
+.passage.show-zh p{margin:10px 0}
+.passage.show-zh .sen{display:block;padding:8px 0;border-bottom:1px dashed var(--line)}
+.passage.show-zh .zh-t{display:block;font-size:16px;line-height:1.6;color:var(--muted);font-weight:500;font-family:"Noto Sans TC",sans-serif}
+.passage.show-zh .s-say{display:inline-block}
+.write{margin-top:16px;background:var(--surface);border-radius:20px;padding:22px clamp(18px,4vw,40px)}
+.write h3{margin:0 0 6px;font-family:"Noto Sans TC",sans-serif;font-size:18px}
+.write p{margin:4px 0}
+.frame{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0!important;font-weight:700;font-family:"Nunito",sans-serif}
+.frame b{font-family:"Noto Sans TC",sans-serif}
+.write textarea{width:100%;margin-top:8px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:18px;background:var(--bg);color:var(--ink);resize:vertical}
+.write textarea:focus{border-color:var(--c);outline:none}
+.saved{align-self:center;color:var(--muted);font-size:14px;font-weight:700}
+
+/* animation */
+.anim-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.stage{position:relative;min-height:190px;background:var(--surface);border-radius:18px;padding:36px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;overflow:hidden}
+.tk{position:relative;display:inline-block;padding:.18em .45em;margin:.28em .2em;border-radius:12px;background:var(--soft);font-weight:800;font-size:clamp(22px,4.2vw,36px);line-height:1.25;white-space:nowrap;color:var(--ink)}
+.tk.glue{margin-left:-.2em;border-top-left-radius:0;border-bottom-left-radius:0;padding-left:.08em}
+.tk:has(+ .glue:not(.punc)){border-top-right-radius:0;border-bottom-right-radius:0;padding-right:.08em;margin-right:0}
+.tk.punc{background:none;padding-left:0;padding-right:0}
+.tk.k{background:var(--c);color:#fff}
+.tk.x{background:var(--badbg);color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px}
+.tk.m{color:var(--muted)}
+.tk.ghost{position:absolute;margin:0;pointer-events:none}
+.cap{margin:14px 0 10px;font-size:18px;font-weight:700;min-height:1.6em}
+.cap .step{display:inline-block;margin-right:10px;font-size:14px;color:var(--muted);font-weight:800}
+.actl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ab{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px}
+.ab:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-left:8px}
+.dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:var(--track);cursor:pointer}
+.dot.on{background:var(--c);width:26px;border-radius:6px}
+
+/* practice */
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pbtn{display:block;text-decoration:none;background:var(--surface);border:2px solid transparent;border-radius:18px;padding:22px}
+.pbtn:hover{border-color:var(--c)}
+.pbtn .e{font-size:34px}
+.pbtn h3{margin:8px 0 2px;font-family:"Noto Sans TC",sans-serif}
+.pbtn p{margin:0;color:var(--muted)}
+
+/* game shell */
+.gshell{max-width:720px;margin:0 auto}
+.gtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.gtop a{font-weight:700;color:var(--muted);text-decoration:none}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px;font-family:"Noto Sans TC",sans-serif}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 20px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.qcount{font-weight:800;color:var(--muted);font-size:15px;margin:0}
+.qtext{font-size:clamp(20px,3vw,25px);font-weight:800;margin:6px 0 18px;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:18px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.why{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:700}
+.why.ok{background:var(--goodbg)}
+.why.no{background:var(--badbg)}
+.why b{font-family:"Noto Sans TC",sans-serif}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.c{background:var(--c);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{text-align:center;padding:36px 24px}
+.result .bigstar{font-size:52px;color:var(--star);letter-spacing:6px}
+.result h2{font-family:"Noto Sans TC",sans-serif;font-size:30px;margin:6px 0}
+.result .row{justify-content:center}
+
+/* build */
+.zh{font-size:22px;font-weight:800;font-family:"Noto Sans TC",sans-serif;margin:6px 0 16px}
+.slot{min-height:64px;border:2px dashed var(--track);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slot.ok{border-style:solid;border-color:var(--good);background:var(--goodbg)}
+.slot.no{border-style:solid;border-color:var(--bad);animation:shake .35s}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:50px}
+.tile{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:800;font-size:18px;cursor:pointer;border-bottom-width:4px}
+.slot .tile{border-color:var(--c)}
+.hint{color:var(--muted);font-weight:700;margin-top:10px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* rush */
+.hud{display:flex;gap:10px;margin-bottom:14px}
+.hud div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}
+.hud b{display:block;font-size:26px;line-height:1.2}
+.hud span{font-size:13px;color:var(--muted);font-weight:700}
+.flash-ok{animation:fok .4s}
+.flash-no{animation:shake .35s}
+@keyframes fok{50%{background:var(--goodbg)}}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.mc{aspect-ratio:1/1;border-radius:14px;border:2px solid var(--line);background:#0070BD;color:#fff;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:6px;font-size:15px;line-height:1.3;text-align:center}
+.mc.up{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.mc.got{background:var(--goodbg);color:var(--good);border-color:var(--good);cursor:default}
+.mc .back{font-size:28px}
+
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pick a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800}
+.pick a:hover{border-color:var(--c)}
+.pick .n{width:34px;height:34px;border-radius:50%;border:5px solid var(--c);display:grid;place-items:center;font-size:13px;flex:none}
+.pick .s{margin-left:auto;color:var(--star);font-size:13px;letter-spacing:1px}
+
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>文法捷運</a>
+  <nav aria-label="主選單">
+    <a href="#/" id="nav-home">路線圖</a>
+    <a href="#/games" id="nav-games">遊戲站</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+
+<script>
+const U = [
+{ id:1, short:"名詞與限定詞", title:"名詞與限定詞", en:"Nouns & Determiners", i:"🍎", c:"#0070BD",
+  cards:[
+  {i:"🍎", t:"可數與不可數名詞", f:"🍎 數得出來 → a / an、加 s ｜ 💧 數不出來 → 不加 s、不用 a",
+   p:["可數：apple, book, student → **an** apple、three **books**","不可數：water, milk, bread, money, homework, advice, information","不可數用「容器」來數：a **glass** of milk、two **pieces** of paper、a **bottle** of water","專有名詞 🏷️ 大寫開頭，通常不加冠詞：Taiwan, Mary, Taipei 101"],
+   ex:["I drink **a glass of** milk every morning.","She has **a lot of** homework today."]},
+  {i:"➕", t:"名詞複數變化", f:"一般 +s ｜ s x sh ch o → +es ｜ 子音+y → ies ｜ f / fe → ves",
+   p:["book → books、cat → cats","bus → bus**es**、box → box**es**、dish → dish**es**、watch → watch**es**、potato → potato**es**（例外：photos, pianos）","baby → bab**ies**；母音+y 直接加 s：boy → boys","knife → kni**ves**、leaf → lea**ves**","不規則：man → men、child → children、foot → feet、tooth → teeth、mouse → mice；單複同形：fish, sheep, deer"],
+   ex:["There are two **children** and three **sheep** on the farm."]},
+  {i:"🎯", t:"冠詞 a / an / the", f:"a / an = 隨便一個 ｜ the = 特定那一個",
+   p:["a / an 看「**發音**」不看字母：**an** hour、**an** umbrella、**a** university、**a** useful book","the 用在：第二次提到、獨一無二（the sun）、樂器（play the piano）、序數與最高級前","不加冠詞：球類（play basketball）、三餐（have breakfast）、交通（by bus）"],
+   ex:["I saw **a** dog. **The** dog was very cute.","He plays **the** guitar, and I play baseball."]},
+  {i:"👉", t:"this / that / these / those", f:"👉 近：this（單）these（複） ｜ 👉🏠 遠：that（單）those（複）",
+   p:["後面名詞的單複數要一致：this book / these books","回答問句時換成 it / they：Is this your pen? Yes, **it** is."],
+   ex:["**These** shoes are new, but **those** shoes are old."]},
+  {i:"🔢", t:"基數與序數", f:"基數 one, two… 數數量 ｜ 序數 first, second… 排順序",
+   p:["序數三巨頭：first、second、third；其他多半加 th：fourth, sixth","要小心：five → **fifth**、nine → **ninth**、twelve → **twelfth**、twenty → **twentieth**","日期與樓層用序數：on May **21st**、on the **third** floor"],
+   ex:["My birthday is on **the twelfth** of July."]},
+  {i:"⚖️", t:"數量詞", f:"可數 many / a few ｜ 不可數 much / a little ｜ 通用 a lot of、some、any",
+   p:["many + 可數複數：many books；much + 不可數：much water","a lot of / lots of 兩種名詞都能用","some 用在肯定句與「邀請」問句；any 用在否定句與一般問句","a few / a little = 有一些（正面）；few / little = 幾乎沒有（負面）"],
+   ex:["Would you like **some** tea?","I don't have **any** money."]}
+  ],
+  flows:[
+   {t:"該用 many 還是 much？", s:[{q:"這個名詞能用 1、2、3 數嗎？",y:"many / a few / few",e:"many apples"},{q:"是水、錢、資訊這類數不出來的東西嗎？",y:"much / a little / little",e:"much money"}], end:"拿不定主意？a lot of 兩邊都能用"},
+   {t:"a 還是 an？", s:[{q:"把字唸出來，第一個「音」是母音嗎？",y:"an",e:"an hour、an egg、an umbrella"}], end:"第一個音是子音 → a：a uniform、a book"}
+  ],
+  quiz:[
+   {q:"I need ___ umbrella.", o:["a","an","the","（不填）"], a:1, w:"umbrella 開頭發母音，用 an。"},
+   {q:"There are three ___ in the box.", o:["knifes","knives","knife","knive"], a:1, w:"f / fe 結尾的複數變 ves。"},
+   {q:"How ___ water do you drink every day?", o:["many","much","few","a few"], a:1, w:"water 不可數，用 much。"},
+   {q:"She plays ___ violin very well.", o:["a","an","the","（不填）"], a:2, w:"樂器前面加 the。"},
+   {q:"___ books on the desk are mine.", o:["This","That","These","It"], a:2, w:"books 是複數，要用 these / those。"},
+   {q:"Would you like ___ cake?", o:["any","some","many","a few"], a:1, w:"邀請別人時用 some。"},
+   {q:"Our classroom is on the ___ floor.", o:["three","third","threeth","thirdth"], a:1, w:"樓層用序數 third。"},
+   {q:"Please give me two ___ of paper.", o:["piece","pieces","glass","glasses"], a:1, w:"paper 不可數，用 pieces of 來數；two 後面用複數。"}
+  ],
+  build:[
+   {zh:"我每天早上喝一杯牛奶。", s:"I drink a glass of milk every morning."},
+   {zh:"那些孩子是我的學生。", s:"Those children are my students."},
+   {zh:"你想要來些茶嗎？", s:"Would you like some tea?"}
+  ]},
+
+{ id:2, short:"代名詞", title:"代名詞", en:"Pronouns", i:"👤", c:"#008659",
+  cards:[
+  {i:"📋", t:"代名詞總表", f:"🎬 主格 ｜ 🎯 受格 ｜ 🏷️ 所有格形容詞 ｜ 🎒 所有格代名詞 ｜ 🪞 反身",
+   table:{h:["🎬 主格","🎯 受格","🏷️ 所有格形容詞","🎒 所有格代名詞","🪞 反身"],
+     r:[["I","me","my","mine","myself"],["you","you","your","yours","yourself / yourselves"],["he","him","his","his","himself"],["she","her","her","hers","herself"],["it","it","its","—","itself"],["we","us","our","ours","ourselves"],["they","them","their","theirs","themselves"]]}},
+  {i:"🎬", t:"主格 vs 受格", f:"🎬 主格在動詞前做動作 ｜ 🎯 受格在動詞、介系詞後被動作",
+   p:["**She** likes **him**. → she 做「喜歡」這個動作，him 被喜歡","介系詞後一定用受格：with **me**、for **them**、between you and **me**"],
+   ex:["**They** often help **us**."]},
+  {i:"🏷️", t:"所有格形容詞 vs 所有格代名詞", f:"🏷️ my + 名詞 ｜ 🎒 mine = my + 名詞",
+   p:["所有格形容詞像標籤，後面一定黏著名詞：**my** bag、**their** house","所有格代名詞像背包，自己就裝著名詞，後面不接東西：This bag is **mine**.","人名所有格：Tom**'s** book、the students**'** room"],
+   ex:["Is this pen **yours**? No, **mine** is blue.","The cat is eating **its** food."]},
+  {i:"🪞", t:"反身代名詞", f:"🪞 主詞 = 受詞 → -self / -selves",
+   p:["自己對自己做：I hurt **myself**.","常用片語：enjoy oneself 玩得愉快、by oneself 獨自、teach oneself 自學、help yourself 請自便"],
+   ex:["We enjoyed **ourselves** at the party."]},
+  {i:"🔁", t:"one / ones / it", f:"one = 同類另一個 ｜ ones = 同類另一些 ｜ it = 就是那一個",
+   p:["I lost my pen. I need to buy a new **one**.（買的是另一支）","I lost my pen. I can't find **it**.（找的是同一支）","These shoes are too small. Do you have bigger **ones**?"]}
+  ],
+  flows:[
+   {t:"代名詞要用哪一格？", s:[{q:"它在動詞前面、是做動作的人嗎？",y:"主格 I, he, she, we, they",e:"He runs fast."},{q:"它在動詞或介系詞後面嗎？",y:"受格 me, him, her, us, them",e:"Look at me."},{q:"後面緊接著一個名詞嗎？",y:"所有格形容詞 my, his, their",e:"my book"},{q:"後面沒有名詞，意思是「…的東西」？",y:"所有格代名詞 mine, hers, theirs",e:"It's mine."}], end:"主詞和受詞是同一人 → 反身代名詞 myself…"}
+  ],
+  quiz:[
+   {q:"Mr. Lin teaches ___ English.", o:["we","us","our","ours"], a:1, w:"teaches 後面是受詞，用受格 us。"},
+   {q:"This is not my book. ___ is in my bag.", o:["My","Me","Mine","I"], a:2, w:"後面沒有名詞，用所有格代名詞 Mine（= my book）。"},
+   {q:"The children enjoyed ___ at the park.", o:["them","their","themselves","theirs"], a:2, w:"enjoy oneself 玩得愉快，children 對應 themselves。"},
+   {q:"Amy and ___ are good friends.", o:["I","me","my","mine"], a:0, w:"在動詞 are 前面當主詞，用主格 I。"},
+   {q:"I don't like this red cap. Show me a blue ___.", o:["it","one","ones","them"], a:1, w:"同類但不同一頂，單數用 one。"},
+   {q:"Is that dog ___? Yes, it's ours.", o:["you","your","yours","yourself"], a:2, w:"後面沒有名詞 → yours。"},
+   {q:"The bird hurt ___ wing.", o:["it","its","it's","itself"], a:1, w:"wing 是名詞，前面用所有格形容詞 its；it's = it is。"}
+  ],
+  build:[
+   {zh:"這本書是她的，不是我的。", s:"This book is hers, not mine."},
+   {zh:"我們在派對上玩得很愉快。", s:"We enjoyed ourselves at the party."},
+   {zh:"他們常常幫助我們。", s:"They often help us."}
+  ]},
+
+{ id:3, short:"句型與問句", title:"基本句型與問句", en:"Sentences & Questions", i:"❓", c:"#D8102A",
+  cards:[
+  {i:"🟰", t:"be 動詞", f:"I → am ｜ 單數 → is ｜ 複數、you → are",
+   p:["否定：be 後面加 not → She **isn't** a teacher.","問句：be 跳到最前面 → **Are** you ready?","過去式：am / is → was；are → were"],
+   ex:["**Is** he your brother? Yes, he **is**."]},
+  {i:"🏃", t:"一般動詞", f:"I / you / 複數 → V 原形 ｜ he / she / it（三單）→ V+s",
+   p:["否定與問句要找助動詞幫忙：do / does / did","He **doesn't** like fish.（doesn't 後面 like 回原形）","**Does** she speak English? Yes, she **does**."],
+   ex:["My sister **watches** TV every night."]},
+  {i:"🔍", t:"WH 問句", f:"WH 疑問詞 + 一般問句？",
+   p:["what 什麼、who 誰、where 哪裡、when 何時、why 為什麼、how 如何","how 家族：how many 數量、how much 價錢或不可數、how old 年紀、how often 頻率、how long 多久","問主詞時直接接動詞：**Who** broke the window?"],
+   ex:["**Where** do you live?","**How often** do you go swimming?"]},
+  {i:"🔄", t:"附加問句", f:"前肯 → 後否 ｜ 前否 → 後肯 ｜ 用代名詞＋同一個助動詞",
+   p:["It is hot today, **isn't it**?","You like music, **don't you**?","She can't swim, **can she**?","特殊：Let's go, **shall we**?　Close the door, **will you**?"]},
+  {i:"📢", t:"祈使句", f:"動詞原形開頭 ｜ 否定：Don't + 原形",
+   p:["省略主詞 you：**Open** the window, please.","**Don't** run in the hallway.","Let's + 原形：**Let's** play ball."]},
+  {i:"😲", t:"感嘆句", f:"What + (a / an) + 形容詞 + 名詞！ ｜ How + 形容詞 / 副詞！",
+   p:["看得到名詞 → What：**What a** beautiful day it is!","只有形容詞 → How：**How** beautiful the flower is!","不可數或複數名詞不加 a：**What** nice people they are!"]},
+  {i:"📦", t:"There is / There are", f:"There is + 單數 / 不可數 ｜ There are + 複數",
+   p:["表示「某處有…」：There **is** a cat under the table.","就近原則，看最靠近的名詞：There **is** a pen and two books.","問句：**Are there** any eggs? 否定：There **aren't** any eggs."]}
+  ],
+  flows:[
+   {t:"否定句和問句怎麼變？", s:[{q:"句子裡有 be 動詞（am / is / are / was / were）嗎？",y:"否定：be 後加 not；問句：be 移到句首",e:"Is she a nurse?"},{q:"句子裡有 can、will、should 等助動詞嗎？",y:"否定：助動詞後加 not；問句：助動詞移到句首",e:"Can you swim?"}], end:"都沒有 → 請 do / does / did 來幫忙，後面動詞回原形"},
+   {t:"附加問句三步驟", seq:true, s:[{q:"找出主詞，換成代名詞",y:"Tom → he、the girls → they"},{q:"找出 be 動詞或助動詞；沒有就用 do / does / did",y:"likes → does"},{q:"前後肯定、否定顛倒",y:"Tom likes it, doesn't he?"}], end:"Let's… 固定配 shall we？"}
+  ],
+  quiz:[
+   {q:"___ your parents at home now?", o:["Is","Are","Do","Does"], a:1, w:"parents 是複數，be 動詞問句 → Are。"},
+   {q:"Tom ___ like vegetables.", o:["don't","doesn't","isn't","not"], a:1, w:"Tom 是三單，一般動詞否定用 doesn't + 原形。"},
+   {q:"___ do you go to school? By bus.", o:["What","Where","How","Why"], a:2, w:"問交通方式用 How。"},
+   {q:"Your sister can dance, ___?", o:["can she","can't she","doesn't she","isn't she"], a:1, w:"前肯後否，助動詞是 can → can't she。"},
+   {q:"___ a lovely girl she is!", o:["How","What","Which","So"], a:1, w:"後面有 a + 形容詞 + 名詞 → What。"},
+   {q:"There ___ some milk in the bottle.", o:["is","are","be","has"], a:0, w:"milk 不可數，用 There is。"},
+   {q:"___ talk in class, please.", o:["Not","No","Don't","Doesn't"], a:2, w:"否定祈使句：Don't + 原形。"},
+   {q:"How ___ do you play basketball? Twice a week.", o:["many","much","long","often"], a:3, w:"問頻率用 How often。"}
+  ],
+  build:[
+   {zh:"你住在哪裡？", s:"Where do you live?"},
+   {zh:"桌子底下有一隻貓。", s:"There is a cat under the table."},
+   {zh:"今天好熱，不是嗎？", s:"It is hot today, isn't it?"}
+  ]},
+
+{ id:4, short:"時態", title:"時態", en:"Tenses", i:"⏰", c:"#B86A00", banner:"timeline",
+  cards:[
+  {i:"🔁", t:"現在簡單式", f:"習慣、事實 → S + V(s)",
+   p:["線索字：every day、usually、always、often、on Sundays","三單加 s：she goes、he watches、it rains"],
+   ex:["The sun **rises** in the east.","I usually **get** up at six."]},
+  {i:"▶️", t:"現在進行式", f:"現在正在做 → am / is / are + V-ing",
+   p:["線索字：now、right now、Look!、Listen!","V-ing 變化：去 e → mak**ing**；短母音重複字尾 → run**ning**、swim**ming**；ie → y → l**ying**"],
+   ex:["Look! The baby **is sleeping**."]},
+  {i:"⏪", t:"過去簡單式", f:"過去做完的事 → V-ed ／ 不規則過去式",
+   p:["線索字：yesterday、last week、two days ago、in 2020","規則：play → played、stop → stop**ped**、study → stud**ied**","不規則：go → went、eat → ate、see → saw、buy → bought、take → took","否定與問句用 did，動詞回原形：Did you **go**? I didn't **go**."],
+   ex:["We **visited** Tainan last summer."]},
+  {i:"⏸️", t:"過去進行式", f:"過去某時正在做 → was / were + V-ing",
+   p:["線索字：at eight last night、at that time","長動作用進行式，打斷它的短動作用過去簡單式","while 後常接長動作：While Mom **was cooking**, I did my homework."],
+   ex:["I **was taking** a shower when the phone **rang**."]},
+  {i:"⏩", t:"未來式", f:"will + V ｜ be going to + V",
+   p:["線索字：tomorrow、next week、soon、in the future","will：當下決定、單純預測 → It's cold. I **will** close the window.","be going to：早就計畫、眼前有跡象 → Look at the clouds. It **is going to** rain."],
+   ex:["I **am going to** visit my aunt this weekend."]},
+  {i:"🌉", t:"現在完成式", f:"從過去一路連到現在 → have / has + p.p.",
+   p:["經驗：ever、never、before → Have you ever **been** to Japan?","完成：already、just、yet → I have **already finished** my homework.","持續：since + 時間點、for + 一段時間 → She **has lived** here **since** 2020 / **for** six years.","have been to 去過（人回來了） vs have gone to 去了（人還沒回來）"]}
+  ],
+  flows:[
+   {t:"看時間線索判斷時態", s:[{q:"有 now、Look!、Listen! 嗎？",y:"現在進行式 am / is / are + V-ing"},{q:"有 yesterday、last、ago 嗎？",y:"過去簡單式 V-ed"},{q:"是在說過去某個時刻「正在」做什麼嗎？",y:"過去進行式 was / were + V-ing"},{q:"有 tomorrow、next、soon 嗎？",y:"未來式 will / be going to + V"},{q:"有 since、for、already、yet、ever、never 嗎？",y:"現在完成式 have / has + p.p."}], end:"有 every、usually、always，或是不變的事實 → 現在簡單式"},
+   {t:"will 還是 be going to？", s:[{q:"是說話前就計畫好的事，或眼前已經有跡象？",y:"be going to",e:"I'm going to see a movie tonight."}], end:"現在才決定、或單純猜測未來 → will"}
+  ],
+  quiz:[
+   {q:"Listen! Someone ___ at the door.", o:["knocks","is knocking","knocked","will knock"], a:1, w:"Listen! 表示正在發生 → 現在進行式。"},
+   {q:"I ___ a movie with my friends last night.", o:["see","saw","have seen","am seeing"], a:1, w:"last night → 過去簡單式，see 的過去式是 saw。"},
+   {q:"My father ___ to work by MRT every day.", o:["go","goes","went","going"], a:1, w:"every day 是習慣，主詞三單 → goes。"},
+   {q:"Look at the dark clouds. It ___ rain.", o:["is going to","will to","rains","rained"], a:0, w:"眼前有跡象的預測用 be going to。"},
+   {q:"We ___ in this city since 2018.", o:["live","lived","have lived","are living"], a:2, w:"since + 時間點 → 現在完成式。"},
+   {q:"What ___ you doing at nine last night?", o:["are","were","did","do"], a:1, w:"過去某時正在做 → 過去進行式 were + V-ing。"},
+   {q:"Have you finished your homework ___?", o:["already","yet","since","ago"], a:1, w:"完成式的疑問句、否定句句尾用 yet。"},
+   {q:"Jenny isn't here. She ___ to the library.", o:["has been","has gone","have gone","goes"], a:1, w:"人不在這裡 → 去了還沒回來：has gone to。"}
+  ],
+  build:[
+   {zh:"我從來沒去過日本。", s:"I have never been to Japan."},
+   {zh:"電話響的時候我正在洗澡。", s:"I was taking a shower when the phone rang."},
+   {zh:"我這個週末要去拜訪阿姨。", s:"I am going to visit my aunt this weekend."}
+  ]},
+
+{ id:5, short:"形容詞與副詞", title:"形容詞與副詞", en:"Adjectives & Adverbs", i:"📏", c:"#7A52B3",
+  cards:[
+  {i:"🎨", t:"形容詞 vs 副詞", f:"🎨 形容詞修飾名詞 ｜ 🏎️ 副詞修飾動詞、形容詞、整句",
+   p:["形容詞放名詞前或 be 動詞後：a **happy** boy / He is **happy**.","副詞多半是形容詞 + ly：quick → quick**ly**、happy → happ**ily**、gentle → gent**ly**","例外：good → **well**、fast → **fast**、hard → **hard**（hardly 是「幾乎不」）"],
+   ex:["She is a **careful** driver. She drives **carefully**."]},
+  {i:"📈", t:"比較級與最高級", f:"兩者比 → 比較級 + than ｜ 三者以上 → the + 最高級",
+   p:["短字：tall → tall**er** → tall**est**；nice → nice**r**；big → big**ger**；easy → eas**ier**","長字：beautiful → **more** beautiful → **the most** beautiful","不規則：good / well → better → best、bad → worse → worst、many / much → more → most、little → less → least","範圍：in + 地方或團體（in my class）、of + all 或數字（of the three）"],
+   ex:["An elephant is **bigger than** a mouse.","This is **the most interesting** book **of** the three."]},
+  {i:"🟰", t:"同等比較", f:"as + 原級 + as 一樣… ｜ not as + 原級 + as 不如…",
+   p:["Tom is **as tall as** his father.","My bag is **not as heavy as** yours."]},
+  {i:"📊", t:"頻率副詞", f:"always 100% ＞ usually ＞ often ＞ sometimes ＞ seldom ＞ never 0%",
+   p:["位置口訣：**be 後、一般動詞前**；有助動詞就放助動詞後","She **is always** late. / She **always gets** up early. / I **can never** forget it."]},
+  {i:"🗺️", t:"時間與地方副詞", f:"先地方、後時間：here / there / home → today / yesterday",
+   p:["I went **there yesterday**.","home、here、there 前面不加 to：go **home**、come **here**"]},
+  {i:"🤝", t:"too / either", f:"肯定句的「也」→ too ｜ 否定句的「也不」→ either",
+   p:["I like cats. Tom likes cats, **too**.","I don't like snakes. Amy doesn't like snakes, **either**."]}
+  ],
+  flows:[
+   {t:"形容詞還是副詞？", s:[{q:"它在描述一個名詞（人、事、物）嗎？",y:"形容詞",e:"a slow bus"},{q:"它跟在 be、look、feel 等連綴動詞後面嗎？",y:"形容詞",e:"You look tired."},{q:"它在描述動作「怎麼做」嗎？",y:"副詞",e:"He walks slowly."}], end:"修飾形容詞或整個句子，也用副詞：very, really, luckily"},
+   {t:"比較級還是最高級？", s:[{q:"只比兩個對象、句子裡有 than？",y:"比較級 -er / more"},{q:"三個以上、有 in / of 劃出範圍？",y:"the + 最高級 -est / most"}], end:"兩者一樣 → as + 原級 + as"}
+  ],
+  quiz:[
+   {q:"Tina sings very ___.", o:["good","well","better","nice"], a:1, w:"修飾動詞 sings 用副詞 well。"},
+   {q:"This box is ___ than that one.", o:["heavy","heavier","heaviest","more heavy"], a:1, w:"有 than → 比較級；子音 + y → ier。"},
+   {q:"Mount Jade is ___ mountain in Taiwan.", o:["high","higher","the highest","the most high"], a:2, w:"在台灣這個範圍內最高 → the highest。"},
+   {q:"He ___ late for school.", o:["never is","is never","never be","be never"], a:1, w:"頻率副詞放在 be 動詞後面。"},
+   {q:"I can't swim. My brother can't swim, ___.", o:["too","also","either","neither"], a:2, w:"否定句的「也不」用 either。"},
+   {q:"The math test was ___ than the English test.", o:["difficult","more difficult","most difficult","difficulter"], a:1, w:"多音節字的比較級用 more。"},
+   {q:"Please speak ___. The baby is sleeping.", o:["quiet","quietly","quieter","quietest"], a:1, w:"修飾動作 speak 用副詞。"}
+  ],
+  build:[
+   {zh:"大象比老鼠大多了。", s:"An elephant is much bigger than a mouse."},
+   {zh:"她總是很早起床。", s:"She always gets up early."},
+   {zh:"這是三本書中最有趣的一本。", s:"This is the most interesting book of the three."}
+  ]},
+
+{ id:6, short:"介系詞與句型", title:"介系詞與其他句型", en:"Prepositions & Patterns", i:"📍", c:"#00796B", banner:"pyramid",
+  cards:[
+  {i:"🔻", t:"時間介系詞", f:"in 大範圍 ▶ on 某一天 ▶ at 精確時間點",
+   p:["in：年、月、季節、上午下午 → in 2026、in May、in summer、in the morning","on：星期、日期、特定的那一天 → on Monday、on May 5th、on Sunday morning","at：時刻、短時間點 → at 7:30、at noon、at night"],
+   ex:["The class starts **at** eight **on** Monday."]},
+  {i:"📍", t:"地點介系詞", f:"at 一個點 📍 ｜ on 一個面 🟫 ｜ in 一個空間 📦",
+   p:["at the bus stop、at school、at home","on the desk、on the wall、on the second floor","in the box、in the room、in Taipei"]},
+  {i:"🧭", t:"方位介系詞片語", f:"under 下 ｜ behind 後 ｜ in front of 前 ｜ next to 旁 ｜ between A and B 之間 ｜ across from 對面",
+   p:["The bank is **between** the park **and** the school.","The MRT station is **across from** the hospital."]},
+  {i:"🎁", t:"give / buy + 人 + 物", f:"🎁 交到對方手上 → 物 + to + 人 ｜ 🛒 替對方做 → 物 + for + 人",
+   p:["to 家族：give、send、show、tell、lend、pass、bring","for 家族：buy、make、cook、get、find","He gave **me** a gift. = He gave a gift **to** me.","Mom made **us** a cake. = Mom made a cake **for** us."]},
+  {i:"🕰️", t:"used to + V", f:"過去常常（現在不這樣了）→ used to + 原形",
+   p:["I **used to** live in Kaohsiung.","別搞混：be used to + V-ing = 習慣於 → I **am used to getting** up early."]},
+  {i:"⏳", t:"花時間、花錢", f:"It takes + 人 + 時間 + to V ｜ 人 + spend + 時間 / 錢 + on N ／ V-ing",
+   p:["**It takes** me ten minutes **to walk** to school.","I **spent** 500 dollars **on** this book.","She **spends** an hour **reading** every day."]}
+  ],
+  flows:[
+   {t:"時間用 at、on 還是 in？", s:[{q:"是幾點幾分、noon、night 這種時間點嗎？",y:"at",e:"at 6:00"},{q:"是星期幾、幾月幾日、某個特定的日子嗎？",y:"on",e:"on Friday"}], end:"年、月、季節、上午 / 下午 → in"},
+   {t:"to 還是 for？", s:[{q:"東西要「交到」對方手上（給、寄、借、展示）嗎？",y:"to",e:"send a letter to her"}], end:"是替對方做、買、煮 → for"}
+  ],
+  quiz:[
+   {q:"We have no classes ___ Saturday.", o:["in","on","at","for"], a:1, w:"星期幾用 on。"},
+   {q:"My grandpa was born ___ 1955.", o:["in","on","at","by"], a:0, w:"年份用 in。"},
+   {q:"Can you lend your bike ___ me?", o:["for","to","with","at"], a:1, w:"lend 是把東西交給對方 → to。"},
+   {q:"Dad bought a new watch ___ me.", o:["to","for","at","of"], a:1, w:"buy 是替對方買 → for。"},
+   {q:"I ___ play video games a lot, but now I don't.", o:["use to","used to","am used to","was used to"], a:1, w:"過去常常、現在不 → used to + 原形。"},
+   {q:"It ___ me two hours to finish the report.", o:["spent","took","cost","paid"], a:1, w:"It takes + 人 + 時間 + to V。"},
+   {q:"There is a picture ___ the wall.", o:["in","on","at","under"], a:1, w:"牆是一個面 → on。"}
+  ],
+  build:[
+   {zh:"從我家走到學校要花十分鐘。", s:"It takes me ten minutes to walk to school."},
+   {zh:"我以前住在高雄。", s:"I used to live in Kaohsiung."},
+   {zh:"媽媽幫我們做了一個蛋糕。", s:"Mom made a cake for us."}
+  ]},
+
+{ id:7, short:"動詞用法", title:"動詞用法", en:"Verb Patterns", i:"🔧", c:"#C2185B",
+  cards:[
+  {i:"🦺", t:"助動詞 do / does / did", f:"助動詞扛時態，後面動詞放輕鬆 → 原形",
+   p:["I **don't** know. / She **doesn't** know. / They **didn't** know.","強調用法：I **do** love this song."]},
+  {i:"📏", t:"have to / should / must", f:"have to 必須（規定） ｜ should 應該（建議） ｜ must 一定要（強烈）",
+   p:["三單用 has to：He **has to** wear a uniform.","don't have to = 不必；mustn't = 禁止，意思差很多！","You **should** see a doctor. / You **shouldn't** stay up late."]},
+  {i:"👃", t:"連綴動詞", f:"look / sound / smell / taste / feel / seem / become / get + 形容詞",
+   p:["五官感覺後面接形容詞：The soup **tastes good**.（不說 tastes well）","You **look tired**. / That **sounds great**!","接名詞要加 like：He looks **like** his father."]},
+  {i:"👀", t:"感官動詞", f:"see / watch / hear / listen to / feel + 受詞 + V 原形（看到全程）／ V-ing（看到正在）",
+   p:["I **saw** him **cross** the street.（看完整個過程）","I **heard** her **singing** in the room.（聽到她正在唱）"]},
+  {i:"🕹️", t:"使役動詞", f:"make / let / have + 受詞 + V 原形",
+   p:["Mom **made** me **clean** my room.（叫、逼）","**Let** me **help** you.（讓、允許）","help + 受詞 + (to) V 都可以：He helped me (to) carry the box."]},
+  {i:"🔄", t:"被動語態", f:"主詞是「被」做的 → be + p.p.（+ by 人）",
+   p:["時態看 be：is made / was built / will be done / can be seen","The window **was broken** by Tom.","常見 p.p.：write → written、speak → spoken、make → made、build → built、take → taken"],
+   ex:["English **is spoken** in many countries."]}
+  ],
+  flows:[
+   {t:"主動還是被動？", s:[{q:"主詞自己做出這個動作嗎？（Tom 打破窗戶）",y:"主動：照時態寫動詞",e:"Tom broke the window."}], end:"主詞是被做的那一方 → 被動 be + p.p.：The window was broken."},
+   {t:"動詞後面接什麼？", s:[{q:"前面是 can、should、will、do 等助動詞嗎？",y:"原形 V",e:"should go"},{q:"前面是 make、let、have + 受詞嗎？",y:"原形 V",e:"let me go"},{q:"前面是 look、smell、taste 等連綴動詞嗎？",y:"形容詞",e:"smells good"}], end:"感官動詞 + 受詞 → 原形（全程）或 V-ing（正在）"}
+  ],
+  quiz:[
+   {q:"The cake smells ___.", o:["good","well","nicely","badly"], a:0, w:"連綴動詞 smell 後面接形容詞。"},
+   {q:"My mother makes me ___ my room every day.", o:["clean","to clean","cleaning","cleaned"], a:0, w:"使役動詞 make + 受詞 + 原形。"},
+   {q:"I saw a boy ___ across the street just now.", o:["run","to run","runs","ran"], a:0, w:"感官動詞 see + 受詞 + 原形（或 V-ing）。"},
+   {q:"Tomorrow is Sunday. We ___ go to school.", o:["have to","don't have to","must","should"], a:1, w:"星期天不必上學 → don't have to。"},
+   {q:"This bridge ___ in 1990.", o:["built","was built","is built","builds"], a:1, w:"橋是被蓋的，而且是過去 → was built。"},
+   {q:"He ___ get up early on weekends.", o:["don't","doesn't","isn't","not"], a:1, w:"三單一般動詞的否定 → doesn't。"},
+   {q:"You look sick. You ___ see a doctor.", o:["should","shouldn't","don't","let"], a:0, w:"給建議用 should。"}
+  ],
+  build:[
+   {zh:"讓我來幫你。", s:"Let me help you."},
+   {zh:"這道湯嚐起來很好喝。", s:"The soup tastes very good."},
+   {zh:"英文在許多國家被使用。", s:"English is spoken in many countries."}
+  ]},
+
+{ id:8, short:"非限定動詞", title:"非限定動詞", en:"Infinitives, Gerunds & Participles", i:"🧩", c:"#4F7A12",
+  cards:[
+  {i:"🎯", t:"不定詞 to V", f:"to V 像箭頭指向未來 🎯：想要、打算、目的",
+   p:["want / hope / plan / decide / need / would like + **to V**","表示目的：I went to the store **to buy** milk.","虛主詞：**It is** important **to exercise** every day."]},
+  {i:"🔁", t:"動名詞 V-ing", f:"V-ing 是已經在做的事 🔁：享受、完成、練習",
+   p:["enjoy / finish / keep / practice / mind / avoid + **V-ing**","當主詞：**Swimming** is fun.","介系詞後一定接 V-ing：good at **drawing**、Thank you for **helping** me."]},
+  {i:"⚠️", t:"意思會變的動詞", f:"to V = 還沒做 ⏩ ｜ V-ing = 做過了 ⏪",
+   p:["stop **to V** 停下來去做 vs stop **V-ing** 停止正在做的事","remember / forget **to V** 記得／忘了要去做 vs **V-ing** 記得／忘了做過","like / love / start / begin 兩種都可以，意思差不多"],
+   ex:["He stopped **to rest**.","He stopped **smoking**."]},
+  {i:"🗺️", t:"WH + to V", f:"what / how / where / when + to V =「該…」",
+   p:["I don't know **what to do**. = what I should do","Can you teach me **how to swim**?","Tell me **where to go**."]},
+  {i:"😴", t:"分詞當形容詞", f:"V-ing 令人…／主動、正在 ｜ p.p. 感到…／被動、已完成",
+   p:["The movie is **boring**. → I am **bored**.","The news is **exciting**. → We are **excited**.","a **sleeping** baby 正在睡的嬰兒 / a **broken** window 被打破的窗戶"]}
+  ],
+  flows:[
+   {t:"to V 還是 V-ing？", s:[{q:"前面是介系詞（in、at、for、of…）嗎？",y:"V-ing",e:"interested in reading"},{q:"前面是 want、hope、plan、decide 這種「朝未來」的動詞嗎？",y:"to V",e:"want to go"},{q:"前面是 enjoy、finish、keep、practice 這種「已經在做」的動詞嗎？",y:"V-ing",e:"enjoy singing"}], end:"表示目的「為了…」→ to V"},
+   {t:"-ing 還是 -ed 形容詞？", s:[{q:"描述的是「人自己的感覺」嗎？",y:"-ed：bored, excited, interested",e:"I'm bored."}], end:"描述「事物帶給人的感覺」→ -ing：boring, exciting, interesting"}
+  ],
+  quiz:[
+   {q:"I enjoy ___ to music.", o:["listen","to listen","listening","listened"], a:2, w:"enjoy + V-ing。"},
+   {q:"She decided ___ abroad.", o:["study","to study","studying","studied"], a:1, w:"decide + to V。"},
+   {q:"Thank you for ___ me.", o:["help","to help","helping","helped"], a:2, w:"介系詞 for 後面接 V-ing。"},
+   {q:"I don't know ___ to do next.", o:["how","what","where","why"], a:1, w:"what to do「該做什麼」。"},
+   {q:"The game was so ___ that everyone screamed.", o:["excite","excited","exciting","excites"], a:2, w:"描述比賽帶給人的感覺 → exciting。"},
+   {q:"Don't forget ___ the door when you leave.", o:["lock","to lock","locking","locked"], a:1, w:"還沒做、要記得去做 → forget to V。"},
+   {q:"He went to the library ___ some books.", o:["borrow","to borrow","borrowing","borrowed"], a:1, w:"表示目的 → to V。"},
+   {q:"Look at the ___ glass on the floor.", o:["break","breaking","broken","broke"], a:2, w:"被打破的 → 過去分詞 broken。"}
+  ],
+  build:[
+   {zh:"每天運動是很重要的。", s:"It is important to exercise every day."},
+   {zh:"你可以教我怎麼游泳嗎？", s:"Can you teach me how to swim?"},
+   {zh:"我很享受和朋友一起唱歌。", s:"I enjoy singing with my friends."}
+  ]},
+
+{ id:9, short:"連接與子句", title:"連接詞與子句", en:"Conjunctions & Clauses", i:"🔗", c:"#455A64",
+  cards:[
+  {i:"➕", t:"對等連接詞", f:"and 加 ➕ ｜ but 轉 ↩️ ｜ so 結果 ➡️ ｜ or 選 ⚖️",
+   p:["I was tired, **so** I went to bed early.","not only A but also B：動詞跟著 B → **Not only** you **but also** he **is** right.","both A and B 用複數動詞：**Both** Amy **and** Ben **are** students."]},
+  {i:"💭", t:"that 名詞子句", f:"think / know / hope / believe / be sure + (that) + S + V",
+   p:["I think **(that)** he is right.","I'm sure **that** we will win."]},
+  {i:"🔎", t:"WH 名詞子句（間接問句）", f:"WH + 主詞 + 動詞（直述句語序，不倒裝）",
+   p:["Where does he live? → Do you know **where he lives**?","What time is it? → Can you tell me **what time it is**?","Yes / No 問句改用 if / whether：I wonder **if** she is at home."]},
+  {i:"⏱️", t:"時間、原因、條件子句", f:"when / before / after / while / until ｜ because ｜ if",
+   p:["because 和 so 不能同句一起用；although 和 but 也不能一起用","條件句用現在式代替未來：**If** it **rains** tomorrow, we **will** stay home.","時間子句也一樣：I'll call you **when** I **get** home."]},
+  {i:"💥", t:"so … that / too … to", f:"so + 形容詞 / 副詞 + that 如此…以致於 ｜ too + 形容詞 + to V 太…而不能",
+   p:["He was **so** tired **that** he fell asleep.","The box is **too** heavy **to** carry. = The box is so heavy that I can't carry it."]},
+  {i:"🪝", t:"關係子句", f:"名詞 + who（人）／ which（物）／ that（人或物）／ whose（…的）",
+   p:["The girl **who** is singing is my sister.","This is the book **which** I bought yesterday.","I have a friend **whose** father is a pilot."]}
+  ],
+  flows:[
+   {t:"兩個句子用哪個連接詞？", s:[{q:"後句是前句的「原因」嗎？",y:"because",e:"I stayed home because it rained."},{q:"後句是前句的「結果」嗎？",y:"so",e:"It rained, so I stayed home."},{q:"前後意思相反嗎？",y:"but 或 although（二選一）"},{q:"是「如果…就…」的條件嗎？",y:"if（用現在式代替未來）"}], end:"單純補充 → and；要描述前面的名詞 → who / which / that"},
+   {t:"關係代名詞怎麼選？", s:[{q:"被修飾的是人嗎？",y:"who 或 that"},{q:"被修飾的是物或動物嗎？",y:"which 或 that"}], end:"表示「…的」所有關係 → whose"}
+  ],
+  quiz:[
+   {q:"I was sick, ___ I didn't go to school.", o:["because","but","so","or"], a:2, w:"後句是結果 → so。"},
+   {q:"Do you know where ___?", o:["does he live","he lives","he live","lives he"], a:1, w:"間接問句用直述句語序。"},
+   {q:"If it ___ tomorrow, we will stay at home.", o:["rains","will rain","rained","rain"], a:0, w:"if 條件子句用現在式代替未來。"},
+   {q:"The man ___ is talking to my dad is my teacher.", o:["which","who","whose","what"], a:1, w:"修飾人 → who。"},
+   {q:"The soup was ___ hot that I couldn't eat it.", o:["too","very","so","such"], a:2, w:"so + 形容詞 + that。"},
+   {q:"Not only Tom but also his sisters ___ good at math.", o:["is","are","am","be"], a:1, w:"not only A but also B，動詞跟著 B（sisters）→ are。"},
+   {q:"___ it was raining, they still played outside.", o:["Because","Although","So","If"], a:1, w:"前後相反 → Although。"},
+   {q:"This is the bike ___ my father gave me.", o:["who","which","whose","where"], a:1, w:"修飾物 → which。"}
+  ],
+  build:[
+   {zh:"你知道他住在哪裡嗎？", s:"Do you know where he lives?"},
+   {zh:"如果明天下雨，我們就待在家。", s:"If it rains tomorrow, we will stay home."},
+   {zh:"正在唱歌的女孩是我妹妹。", s:"The girl who is singing is my sister."}
+  ]}
+];
+
+const PAIRS = [
+ ["🍎 apples","可數名詞"],["💧 water","不可數名詞"],["an hour","a / an 看發音"],["🪞 myself","反身代名詞"],
+ ["🎒 mine","所有格代名詞"],["❓ How often","問頻率"],["⏪ yesterday","過去簡單式"],["▶️ Look!","現在進行式"],
+ ["🌉 since 2020","現在完成式"],["⏩ tomorrow","未來式"],["📈 taller than","比較級"],["🏆 the tallest","最高級"],
+ ["🤝 either","否定句的「也不」"],["⏰ at 7:00","時間點用 at"],["📦 in May","月份用 in"],["🎁 give it to me","交給對方用 to"],
+ ["🛒 buy it for me","替人做用 for"],["👃 smells good","連綴動詞 + 形容詞"],["🕹️ let me go","使役動詞 + 原形"],["🔄 was built","被動語態"],
+ ["🎯 want to go","不定詞 to V"],["🔁 enjoy singing","動名詞 V-ing"],["😴 bored","人感到…"],["🥱 boring","事物令人…"],
+ ["🪝 who","關代修飾人"],["💥 so … that","如此…以致於"]
+];
+
+/* ---------- stories: [[文字|說明]] 標出文法點 ---------- */
+const STORIES = {
+1:{t:"Picnic Sunday", zh:"星期天野餐", i:"🧺", p:[
+  [["Every Sunday, my family has [[a picnic|picnic 是可數名詞，第一次提到用 a]] in [[Da'an Park|專有名詞：大寫開頭，不加冠詞]].","每個星期天，我們家都會在大安森林公園野餐。"],
+   ["We always bring [[a lot of|a lot of 可數、不可數都能用]] food.","我們總是帶很多食物。"],
+   ["Mom makes [[five sandwiches|five 是基數；sandwich 字尾 ch → 加 es]] and brings [[two bottles of juice|juice 不可數，用 bottles of 來數]].","媽媽做五個三明治，還帶兩瓶果汁。"],
+   ["Dad brings [[an orange|orange 開頭是母音音 → an]], [[three peaches|peach 字尾 ch → 加 es]], and [[some bread|肯定句用 some；bread 不可數，不加 s]].","爸爸帶一顆柳橙、三顆桃子和一些麵包。"]],
+  [["My little brother doesn't bring [[any|否定句用 any]] food. He only brings a ball.","我弟弟沒帶任何食物，他只帶了一顆球。"],
+   ["[[The ball|第二次提到同一顆球 → the]] is old, but he loves it.","那顆球舊舊的，但他很喜歡。"],
+   ["There are [[many children|many + 可數複數；child 的複數是 children]] in the park, but we only see [[a few dogs|a few + 可數複數 = 有幾隻]].","公園裡有很多小孩，但我們只看到幾隻狗。"],
+   ["This is our [[twentieth|序數：twenty → twentieth]] picnic this year.","這是我們今年第二十次野餐。"],
+   ["Look at [[those kites|遠處、複數 → those]] in [[the sky|天空是獨一無二的 → the]]!","看天上那些風箏！"]]],
+ task:"介紹你書包裡有什麼，至少用到 a / an、some，還有一個「數字＋複數名詞」。",
+ frame:"In my schoolbag, I have a ___ and an ___. I also have three ___ and some ___."},
+
+2:{t:"Whose Pencil Box?", zh:"這是誰的鉛筆盒？", i:"✏️", p:[
+  [["[[I|主格：在動詞 have 前面，做動作的人]] have a best friend. [[Her name|所有格形容詞 her + 名詞 name]] is Lily.","我有一個最好的朋友，她的名字叫 Lily。"],
+   ["Today, Lily can't find her pencil box.","今天 Lily 找不到她的鉛筆盒。"],
+   ["She asks [[me|在動詞 asks 後面 → 受格]], “Is this pencil box [[yours|後面沒有名詞 → 所有格代名詞 yours]]?”","她問我：「這個鉛筆盒是你的嗎？」"],
+   ["“No, it isn't [[mine|mine = my pencil box]]. My pencil box is green.”","「不是，那不是我的。我的鉛筆盒是綠色的。」"]],
+  [["Then we see Tom. He has a red pencil box in [[his hand|所有格形容詞 his + 名詞 hand]].","接著我們看到 Tom，他手上拿著一個紅色鉛筆盒。"],
+   ["Lily says, “That's [[it|it = 就是那一個鉛筆盒，同一個東西]]! It's [[mine|所有格代名詞，後面不接名詞]]!”","Lily 說：「就是那個！那是我的！」"],
+   ["Tom gives it to [[her|介系詞 to 後面 → 受格]].","Tom 把它還給她。"],
+   ["The box is old, so Lily's mom wants to buy her a new [[one|同類但不同一個 → one]].","那個盒子很舊了，所以 Lily 的媽媽想幫她買一個新的。"],
+   ["But Lily says, “I can fix it [[myself|反身代名詞：自己來做]].”","但 Lily 說：「我可以自己修好它。」"],
+   ["[[We|主格]] laugh and enjoy [[ourselves|enjoy oneself 玩得很開心；we → ourselves]] after school.","放學後我們笑著，玩得很開心。"]]],
+ task:"介紹一位朋友，用到主格、所有格形容詞和所有格代名詞。",
+ frame:"My friend's name is ___. She/He likes ___. Her/His ___ is ___. My ___ is ___, but hers/his is ___."},
+
+3:{t:"Welcome to My School", zh:"歡迎來我的學校", i:"🏫", p:[
+  [["Hi! [[I am|I 配 am]] Kevin, and this [[is|單數主詞 → is]] my school.","嗨！我是 Kevin，這是我的學校。"],
+   ["[[There are|There are + 複數名詞]] thirty classrooms, and [[there is|There is + 單數名詞]] a big library.","這裡有三十間教室，還有一間很大的圖書館。"],
+   ["The library [[doesn't open|三單一般動詞否定：doesn't + 原形]] on Sundays.","圖書館星期天不開。"]],
+  [["[[Do you like|一般動詞問句：Do + 主詞 + 原形]] sports? Our school has a great gym.","你喜歡運動嗎？我們學校有一座很棒的體育館。"],
+   ["[[What a big gym|感嘆句：What + a + 形容詞 + 名詞]] it is!","好大的體育館啊！"],
+   ["[[How often|問頻率用 How often]] do we have PE class? Twice a week.","我們多久上一次體育課？一週兩次。"],
+   ["My teacher always says, “[[Don't run|否定祈使句：Don't + 原形]] in the hallway!”","老師總是說：「不要在走廊奔跑！」"],
+   ["After class, my friends say, “[[Let's go|Let's + 原形]] to the playground!”","下課後，朋友們說：「我們去操場吧！」"],
+   ["School is fun, [[isn't it|附加問句：前肯後否，is → isn't it]]?","上學很好玩，不是嗎？"]]],
+ task:"介紹你的學校，用到 There is / There are、一個問句和一個感嘆句。",
+ frame:"There is a ___ in my school. There are ___. Do you like ___? What a ___ it is!"},
+
+4:{t:"A Busy Morning", zh:"兵荒馬亂的早晨", i:"⏰", p:[
+  [["I [[get up|現在簡單式：每天的習慣]] at six every morning.","我每天早上六點起床。"],
+   ["But yesterday I [[got up|過去簡單式：yesterday；get → got]] at eight!","可是昨天我八點才起床！"],
+   ["When I [[was brushing|過去進行式：當時正在做的長動作]] my teeth, my mom [[called|過去簡單式：打斷的短動作]] me.","我正在刷牙的時候，媽媽叫我。"],
+   ["“Hurry up! The bus [[is coming|現在進行式：此刻正在發生]]!”","「快點！公車來了！」"],
+   ["I ran to the bus stop, but I [[missed|過去簡單式：miss → missed]] the bus.","我跑到公車站，但還是錯過了公車。"]],
+  [["I [[have been|現在完成式：從年初到現在的經驗]] late three times this year.","我今年已經遲到三次了。"],
+   ["So I [[have already set|already + 現在完成式；set 的 p.p. 還是 set]] two alarms for tomorrow.","所以我已經為明天設了兩個鬧鐘。"],
+   ["I [[am going to|be going to：已經計畫好的事]] go to bed early tonight.","我今晚打算早點睡。"],
+   ["Tomorrow I [[will be|will：對未來的預測]] on time!","明天我一定會準時！"]]],
+ task:"寫一篇小日記，用到至少三種時態：每天的習慣、昨天發生的事、明天的計畫。",
+ frame:"Every day I ___. Yesterday I ___. When I was ___, ___. Tomorrow I am going to ___."},
+
+5:{t:"Bobo and Mimi", zh:"Bobo 和 Mimi", i:"🐶", p:[
+  [["I have two pets, a dog named Bobo and a cat named Mimi.","我有兩隻寵物，一隻叫 Bobo 的狗和一隻叫 Mimi 的貓。"],
+   ["Bobo is [[bigger than|兩者比較：big → bigger + than]] Mimi, but Mimi is [[smarter|smart → smarter]].","Bobo 比 Mimi 大，但 Mimi 比較聰明。"],
+   ["Bobo runs [[fast|fast 當副詞還是 fast]], and Mimi walks [[quietly|修飾動詞 walks → 副詞]].","Bobo 跑得很快，Mimi 走路很安靜。"],
+   ["Bobo [[is always|頻率副詞放在 be 動詞後面]] hungry, but Mimi [[seldom eats|頻率副詞放在一般動詞前面]] a lot.","Bobo 總是很餓，但 Mimi 很少吃很多。"]],
+  [["Bobo is [[not as quiet as|not as + 原級 + as：不如…]] Mimi.","Bobo 沒有 Mimi 那麼安靜。"],
+   ["Bobo doesn't like baths. Mimi doesn't like baths, [[either|否定句的「也不」→ either]].","Bobo 不喜歡洗澡，Mimi 也不喜歡。"],
+   ["I love them. My sister loves them, [[too|肯定句的「也」→ too]].","我愛牠們，我妹妹也愛牠們。"],
+   ["We play [[happily|修飾動詞 play → 副詞]] [[at home after school|先地方、後時間]].","放學後我們在家開心地玩。"],
+   ["To me, they are [[the best|good → better → best，三者以上用最高級]] pets in the world!","對我來說，牠們是世界上最棒的寵物！"]]],
+ task:"比較兩個人或兩樣東西，用到比較級、最高級和頻率副詞。",
+ frame:"___ is taller/bigger than ___. ___ is the ___ in my family. ___ always ___, but ___ never ___."},
+
+6:{t:"Grandma's Birthday", zh:"奶奶的生日", i:"🎂", p:[
+  [["My grandma's birthday is [[on May 20th|特定日期 → on]].","我奶奶的生日是五月二十日。"],
+   ["Her party starts [[at six|時間點 → at]] [[in the evening|上午、下午、晚上 → in the…]].","她的派對在晚上六點開始。"],
+   ["The restaurant is [[across from|方位片語：在…的對面]] the MRT station.","餐廳在捷運站對面。"],
+   ["Grandma [[used to cook|used to + 原形：過去常常（現在不了）]] for everyone, but now we cook for her.","奶奶以前常常煮飯給大家吃，現在換我們煮給她吃。"]],
+  [["Mom made a big cake [[for her|make 是「替」對方做 → for]].","媽媽為她做了一個大蛋糕。"],
+   ["I gave a card [[to her|give 是「交給」對方 → to]].","我送了一張卡片給她。"],
+   ["[[It took me two hours to draw|It takes + 人 + 時間 + to V（過去式 took）]] the card.","我花了兩個小時畫這張卡片。"],
+   ["Dad [[spent 2,000 dollars on|人 + spend + 錢 + on + 物]] flowers.","爸爸花了兩千元買花。"],
+   ["We put the flowers [[on the table|桌面是一個面 → on]], [[between Grandma and Grandpa|between A and B：在兩者之間]].","我們把花放在桌上，就在爺爺奶奶中間。"]]],
+ task:"描述一次家庭聚會，用到時間介系詞、地點介系詞和 give / buy + 人 + 物。",
+ frame:"The party was on ___ at ___. It was in/at ___. I gave ___ to ___. It took me ___ to ___."},
+
+7:{t:"My First Dinner", zh:"我做的第一頓晚餐", i:"🍳", p:[
+  [["Last weekend, my mom [[let me cook|使役動詞 let + 受詞 + 原形]] dinner.","上週末，媽媽讓我煮晚餐。"],
+   ["She said, “You [[should wash|should + 原形：給建議]] your hands first.”","她說：「你應該先洗手。」"],
+   ["I [[had to cut|have to 的過去式 had to：必須]] the vegetables carefully.","我必須小心地切菜。"],
+   ["I [[heard the oil pop|感官動詞 hear + 受詞 + 原形]], and I [[watched Mom add|感官動詞 watch + 受詞 + 原形]] some salt.","我聽到油爆開的聲音，看著媽媽加了一點鹽。"]],
+  [["The soup [[smelled good|連綴動詞 smell + 形容詞]], and it [[tasted great|連綴動詞 taste + 形容詞]].","湯聞起來很香，嚐起來也很棒。"],
+   ["My dad [[didn't believe|過去否定：didn't + 原形]] I made it.","爸爸不相信是我煮的。"],
+   ["All the food [[was eaten|被動語態：食物是「被」吃光的 → was + p.p.]] in ten minutes.","所有食物十分鐘內就被吃光了。"],
+   ["Now I [[don't have to ask|don't have to：不必]] Mom for help every time.","現在我不用每次都請媽媽幫忙了。"]]],
+ task:"寫你第一次做某件事的經驗，用到連綴動詞、使役動詞和被動語態各一次。",
+ frame:"My ___ let me ___. It looked/tasted/sounded ___. I had to ___. The ___ was made by ___."},
+
+8:{t:"My Guitar Story", zh:"我和吉他的故事", i:"🎸", p:[
+  [["I [[decided to learn|decide + to V]] the guitar last year.","我去年決定學吉他。"],
+   ["[[Playing the guitar|動名詞 V-ing 當主詞]] is not easy.","彈吉他並不容易。"],
+   ["At first, I didn't know [[how to hold|WH + to V：如何…]] it.","一開始我連怎麼拿吉他都不知道。"],
+   ["My teacher was fun, so I was never [[bored|描述人的感覺 → -ed]] in class.","老師很有趣，所以我上課從不覺得無聊。"]],
+  [["I [[practice playing|practice + V-ing]] every day [[to get|to V 表示目的：為了…]] better.","我每天練習，為了彈得更好。"],
+   ["Sometimes my fingers hurt, but I [[keep trying|keep + V-ing：持續做]].","有時候手指會痛，但我一直堅持下去。"],
+   ["Last month, I played at the school concert. It was so [[exciting|描述事情帶給人的感覺 → -ing]]!","上個月我在學校音樂會上表演，真的好刺激！"],
+   ["I will never forget [[playing|forget + V-ing：忘記「做過的事」]] on that stage.","我永遠不會忘記在那個舞台上表演。"],
+   ["Now I'm [[interested in writing|介系詞 in 後面 → V-ing]] my own songs.","現在我對自己寫歌很有興趣。"]]],
+ task:"介紹你的一個興趣，用到 to V、V-ing，還有一個 -ing / -ed 形容詞。",
+ frame:"I enjoy ___. I want to ___. ___ is interesting/exciting. I'm interested in ___."},
+
+9:{t:"A Letter to Future Me", zh:"寫給未來的自己", i:"💌", p:[
+  [["Dear Future Me,","親愛的未來的我："]],
+  [["I [[think that|that 名詞子句：當 think 的受詞]] you are taller now.","我想你現在應該長高了。"],
+   ["Do you remember [[where we lived|間接問句：WH + 主詞 + 動詞，不倒裝]] when we were fourteen?","你還記得我們十四歲時住在哪裡嗎？"],
+   ["We lived in a small apartment [[which|關係代名詞 which 修飾物 apartment]] had a big window.","我們住在一間有大窗戶的小公寓。"],
+   ["I study hard [[because|because 表示原因]] I want to be a doctor.","我努力讀書，因為我想當醫生。"],
+   ["[[If you become|if 條件句：用現在式代替未來]] a doctor, you will help many people.","如果你成為醫生，你會幫助很多人。"]],
+  [["Math is hard, [[but|but 表示轉折]] I never give up.","數學很難，但我從不放棄。"],
+   ["Sometimes I am [[so tired that|so + 形容詞 + that：如此…以致於]] I fall asleep at my desk.","有時候我累到在書桌前睡著。"],
+   ["I hope you still have friends [[who|關係代名詞 who 修飾人 friends]] make you laugh.","我希望你身邊還有能讓你開懷大笑的朋友。"],
+   ["[[Not only|not only A but also B：不但…而且…]] my family [[but also my friends believe|動詞跟著 B：friends 是複數 → believe]] in you.","不只我的家人，我的朋友們也相信你。"]],
+  [["Love,","愛你的，"],["Me at 14","十四歲的我"]]],
+ task:"寫一封短信給未來的自己，用到 because / if / so…that 其中兩個，再加一個 who 或 which。",
+ frame:"Dear Future Me, I think that ___. I ___ because ___. If ___, ___. I have a friend who ___."}
+};
+
+/* ---------- animations: 每格 [id, 文字, 樣式]；k=重點 x=錯誤/要拿掉 m=淡化 glue=黏在前一格 ---------- */
+const P=(t)=>["p"+t,t,"glue"];
+const ANIMS = {
+1:[
+ {t:"名詞變複數", f:[
+  {c:"一個盒子：a + 單數名詞", k:[["a","a"],["n1","box"]]},
+  {c:"變成兩個：a 換成 two，x 結尾加 **es**", k:[["a","two","k"],["n1","box"],["e1","es","k glue"]]},
+  {c:"換成 baby：子音 + y 結尾", k:[["a","a"],["b1","bab"],["b2","y","glue"]]},
+  {c:"變複數時，y 先拿掉…", k:[["a","two","k"],["b1","bab"],["b2","y","x glue"]]},
+  {c:"…換成 **ies**", k:[["a","two","k"],["b1","bab"],["b3","ies","k glue"]]},
+  {c:"knife：f / fe 結尾", k:[["a","a"],["f1","kni"],["f2","fe","glue"]]},
+  {c:"fe 變成 **ves**", k:[["a","two","k"],["f1","kni"],["f3","ves","k glue"]]}]},
+ {t:"a 還是 an", f:[
+  {c:"book 開頭是子音 /b/ → **a**", k:[["ar","a","k"],["w1","book"]]},
+  {c:"換成 apple，開頭是母音 /æ/，a 唸起來卡卡的", k:[["ar","a","x"],["w2","apple"]]},
+  {c:"a 後面長出 n → **an** apple", k:[["ar","a","k"],["an","n","k glue"],["w2","apple"]]},
+  {c:"hour 的 h 不發音，開頭是母音 → **an** hour", k:[["ar","a","k"],["an","n","k glue"],["w3","hour"]]},
+  {c:"university 開頭唸 /ju/，是子音 → **a** university", k:[["ar","a","k"],["w4","university"]]}]}
+],
+2:[
+ {t:"名字換成代名詞", f:[
+  {c:"句子裡有兩個人名", k:[["s","Tom"],["v","likes"],["o","Amy"],P(".")]},
+  {c:"Tom 在動詞前面、做動作 → 主格 **He**", k:[["s","He","k"],["v","likes"],["o","Amy"],P(".")]},
+  {c:"Amy 在動詞後面、被喜歡 → 受格 **her**", k:[["s","He","k"],["v","likes"],["o","her","k"],P(".")]}]},
+ {t:"所有格變身", f:[
+  {c:"Amy 的書包", k:[["t","This"],["i","is"],["n","Amy's"],["b","bag"],P(".")]},
+  {c:"Amy's 換成所有格形容詞 **her**，後面要接名詞", k:[["t","This"],["i","is"],["n","her","k"],["b","bag"],P(".")]},
+  {c:"把 bag 移到前面…", k:[["t","This"],["b","bag"],["i","is"],["n","her","k"],P(".")]},
+  {c:"後面沒有名詞了，her 加 s → 所有格代名詞 **hers**", k:[["t","This"],["b","bag"],["i","is"],["n","her","k"],["s","s","k glue"],P(".")]}]},
+ {t:"反身代名詞", f:[
+  {c:"主詞和受詞是同一個人嗎？", k:[["s","I"],["v","see"],["o","me","x"],["r","in the mirror"],P(".")]},
+  {c:"是同一個人 → 用 **myself**", k:[["s","I"],["v","see"],["o","myself","k"],["r","in the mirror"],P(".")]}]}
+],
+3:[
+ {t:"be 動詞：否定與問句", f:[
+  {c:"肯定句", k:[["s","She"],["be","is"],["o","a teacher"],P(".")]},
+  {c:"否定：be 動詞後面加 **not**", k:[["s","She"],["be","is"],["nt","not","k"],["o","a teacher"],P(".")]},
+  {c:"回到肯定句", k:[["s","She"],["be","is"],["o","a teacher"],P(".")]},
+  {c:"問句：be 動詞**跳到最前面**", k:[["be","Is","k"],["s","she"],["o","a teacher"],P("?")]}]},
+ {t:"一般動詞：請 do 幫忙", f:[
+  {c:"三單主詞，動詞加了 s", k:[["s","He"],["v","like"],["vs","s","k glue"],["o","fish"],P(".")]},
+  {c:"沒有 be 動詞，請助動詞 **Do** 來幫忙", k:[["d","Do","k"],["s","he"],["v","like"],["vs","s","k glue"],["o","fish"],P("?")]},
+  {c:"三單的 s **跳到助動詞**上 → Does + 原形", k:[["d","Do","k"],["vs","es","k glue"],["s","he"],["v","like"],["o","fish"],P("?")]},
+  {c:"否定也一樣：**doesn't** + 原形", k:[["s","He"],["d","do","k"],["vs","es","k glue"],["nt","n't","k glue"],["v","like"],["o","fish"],P(".")]}]},
+ {t:"附加問句", f:[
+  {c:"先寫好前面的句子", k:[["s","Tom"],["be","is"],["o","tall"],P(",")]},
+  {c:"找到 be 動詞 is，肯定變否定", k:[["s","Tom"],["be","is"],["o","tall"],P(","),["t1","isn't","k"]]},
+  {c:"Tom 換成代名詞 **he**，加上問號", k:[["s","Tom"],["be","is"],["o","tall"],P(","),["t1","isn't","k"],["t2","he","k"],P("?")]}]}
+],
+4:[
+ {t:"一個動詞，五種時態", f:[
+  {c:"🔁 every day → 現在簡單式", k:[["s","I"],["v","play"],["o","ball"],["t","every day","k"],P(".")]},
+  {c:"⏪ yesterday → 動詞加 **ed**", k:[["s","I"],["v","play"],["ed","ed","k glue"],["o","ball"],["t","yesterday","k"],P(".")]},
+  {c:"▶️ now → **am** + V-**ing**", k:[["s","I"],["au","am","k"],["v","play"],["ing","ing","k glue"],["o","ball"],["t","now","k"],P(".")]},
+  {c:"⏩ tomorrow → **will** + 原形", k:[["s","I"],["au","will","k"],["v","play"],["o","ball"],["t","tomorrow","k"],P(".")]},
+  {c:"🌉 since 2020 → **have** + p.p.", k:[["s","I"],["au","have","k"],["v","play"],["ed","ed","k glue"],["o","ball"],["t","since 2020","k"],P(".")]}]},
+ {t:"長動作被短動作打斷", f:[
+  {c:"長動作：過去正在洗澡 → **was** + V-ing", k:[["s","I"],["au","was","k"],["v","taking a shower"]]},
+  {c:"短動作插進來：電話響了 → 過去簡單式", k:[["s","I"],["au","was","k"],["v","taking a shower"],["w","when"],["s2","the phone"],["v2","rang","k"],P(".")]}]},
+ {t:"三單動詞加 s", f:[
+  {c:"I 後面用原形", k:[["s","I"],["v","watch"],["o","TV"],P(".")]},
+  {c:"換成 **she**（三單）", k:[["s","She","k"],["v","watch"],["o","TV"],P(".")]},
+  {c:"ch 結尾 → 加 **es**", k:[["s","She","k"],["v","watch"],["es","es","k glue"],["o","TV"],P(".")]}]}
+],
+5:[
+ {t:"比較級與最高級", f:[
+  {c:"原級", k:[["a","Tom"],["be","is"],["adj","tall"],P(".")]},
+  {c:"兩人比：加 **er** + **than**", k:[["a","Tom"],["be","is"],["adj","tall"],["er","er","k glue"],["th","than","k"],["b","Ben"],P(".")]},
+  {c:"三人以上：**the** + **est** + 範圍", k:[["a","Tom"],["be","is"],["the","the","k"],["adj","tall"],["er","est","k glue"],["in","in my class","k"],P(".")]},
+  {c:"長的形容詞不加 er，改用 **more**", k:[["a","Amy"],["be","is"],["mo","more","k"],["adj","beautiful"],["th","than","k"],["b","Ann"],P(".")]}]},
+ {t:"頻率副詞放哪裡", f:[
+  {c:"有 be 動詞的句子", k:[["s","She"],["be","is"],["o","late"],P(".")]},
+  {c:"always 放在 **be 動詞後面**", k:[["s","She"],["be","is"],["fq","always","k"],["o","late"],P(".")]},
+  {c:"一般動詞的句子", k:[["s","She"],["v","gets up"],["o","early"],P(".")]},
+  {c:"always 放在 **一般動詞前面**", k:[["s","She"],["fq","always","k"],["v","gets up"],["o","early"],P(".")]}]},
+ {t:"形容詞變副詞", f:[
+  {c:"形容詞修飾名詞 runner", k:[["a","a"],["adj","quick"],["n","runner"]]},
+  {c:"要修飾動詞 runs，加 **ly** 變副詞", k:[["n","He"],["v","runs"],["adj","quick"],["ly","ly","k glue"],P(".")]},
+  {c:"happy：y 要先拿掉…", k:[["n","She"],["v","smiles"],["adj","happ"],["y","y","x glue"],P(".")]},
+  {c:"…換成 **ily**", k:[["n","She"],["v","smiles"],["adj","happ"],["ly","ily","k glue"],P(".")]}]}
+],
+6:[
+ {t:"give / buy + 人 + 物", f:[
+  {c:"give + 人 + 物", k:[["s","He"],["v","gave"],["pn","me"],["th","a gift"],P(".")]},
+  {c:"人和物交換位置，人前面補 **to**", k:[["s","He"],["v","gave"],["th","a gift"],["pr","to","k"],["pn","me"],P(".")]},
+  {c:"buy + 人 + 物", k:[["s","Mom"],["v","bought"],["pn","me"],["th","a cake"],P(".")]},
+  {c:"換位置時，buy 家族補 **for**", k:[["s","Mom"],["v","bought"],["th","a cake"],["pr","for","k"],["pn","me"],P(".")]}]},
+ {t:"in → on → at 越縮越小", f:[
+  {c:"**in**：最大的範圍，月份、年份", k:[["pr","in","k"],["t","May"]]},
+  {c:"**on**：縮小到某一天", k:[["pr","on","k"],["t","May 5th"]]},
+  {c:"**at**：再縮小到時間點", k:[["pr","at","k"],["t","7:00"]]},
+  {c:"組合起來：小的時間放前面", k:[["pr","at","k"],["t","7:00"],["pr2","on","k"],["t2","May 5th"]]}]},
+ {t:"used to", f:[
+  {c:"過去住在高雄", k:[["s","I"],["v","live"],["d","d","k glue"],["o","in Kaohsiung"],P(".")]},
+  {c:"強調「以前常這樣，現在不是了」→ **used to** + 原形", k:[["s","I"],["u","used to","k"],["v","live"],["o","in Kaohsiung"],P(".")]}]}
+],
+7:[
+ {t:"主動變被動", f:[
+  {c:"主動：Tom 打破窗戶", k:[["s","Tom"],["v","broke"],["o","the window"],P(".")]},
+  {c:"受詞和主詞**交換位置**", k:[["o","The window"],["v","broke"],["s","Tom"],P(".")]},
+  {c:"動詞變成 **be + p.p.**：was broken", k:[["o","The window"],["be","was","k"],["v","broken","k"],["s","Tom"],P(".")]},
+  {c:"做動作的人前面加 **by**", k:[["o","The window"],["be","was","k"],["v","broken","k"],["by","by","k"],["s","Tom"],P(".")]}]},
+ {t:"使役動詞 + 原形", f:[
+  {c:"make + 受詞 + to V？", k:[["s","Mom"],["v","made"],["o","me"],["to","to","x"],["b","clean"],["r","my room"],P(".")]},
+  {c:"使役動詞後面用**原形**，to 拿掉", k:[["s","Mom"],["v","made"],["o","me"],["b","clean","k"],["r","my room"],P(".")]}]},
+ {t:"連綴動詞 + 形容詞", f:[
+  {c:"tastes 後面接副詞 well？", k:[["s","The soup"],["v","tastes"],["a","well","x"],P(".")]},
+  {c:"連綴動詞後面接**形容詞** → good", k:[["s","The soup"],["v","tastes"],["a","good","k"],P(".")]}]}
+],
+8:[
+ {t:"WH + to V", f:[
+  {c:"一個問句", k:[["w","Where"],["sh","should"],["s","I"],["v","go"],P("?")]},
+  {c:"放進句子裡，改成直述句順序", k:[["h","I don't know"],["w","where"],["s","I"],["sh","should"],["v","go"],P(".")]},
+  {c:"「主詞 + should」可以縮起來…", k:[["h","I don't know"],["w","where"],["s","I","x"],["sh","should","x"],["v","go"],P(".")]},
+  {c:"…變成 **to** → where to go", k:[["h","I don't know"],["w","where"],["to","to","k"],["v","go"],P(".")]}]},
+ {t:"to V 還是 V-ing", f:[
+  {c:"want 看向未來 → **to** V", k:[["s","I"],["v","want"],["to","to","k"],["b","swim"],P(".")]},
+  {c:"enjoy 享受正在做的事 → V-**ing**", k:[["s","I"],["v","enjoy"],["b","swim"],["m","ming","k glue"],P(".")]},
+  {c:"介系詞 at 後面也用 V-**ing**", k:[["s","I"],["v","am good at"],["b","swim"],["m","ming","k glue"],P(".")]}]},
+ {t:"-ing 還是 -ed", f:[
+  {c:"電影本身「令人」無聊 → **-ing**", k:[["s","The movie"],["be","is"],["a","bor"],["e","ing","k glue"],P(".")]},
+  {c:"人「感到」無聊 → **-ed**", k:[["s","I"],["be","am"],["a","bor"],["e","ed","k glue"],P(".")]}]}
+],
+9:[
+ {t:"間接問句", f:[
+  {c:"直接問句", k:[["w","Where"],["d","does"],["s","he"],["v","live"],P("?")]},
+  {c:"放進 Do you know … 裡面", k:[["h","Do you know"],["w","where"],["d","does"],["s","he"],["v","live"],P("?")]},
+  {c:"子句不倒裝：does 要拿掉…", k:[["h","Do you know"],["w","where"],["d","does","x"],["s","he"],["v","live"],P("?")]},
+  {c:"…它的 s 還給動詞 → where he **lives**", k:[["h","Do you know"],["w","where"],["s","he"],["v","live"],["vs","s","k glue"],P("?")]}]},
+ {t:"關係子句", f:[
+  {c:"兩個句子都在說 the girl", k:[["a","The girl"],["b","is my sister"],P("."),["a2","The girl","m"],["c","is singing"],["p2",".","glue"]]},
+  {c:"第二個 the girl 是人 → 換成 **who**", k:[["a","The girl"],["b","is my sister"],P("."),["a2","who","k"],["c","is singing"],["p2",".","glue"]]},
+  {c:"who 子句**插到** the girl 後面", k:[["a","The girl"],["a2","who","k"],["c","is singing"],["b","is my sister"],P(".")]}]},
+ {t:"because 和 so", f:[
+  {c:"原因 + 結果", k:[["a","It rained"],P(","),["b","I stayed home"],P(".")]},
+  {c:"用 **so** 帶出結果", k:[["a","It rained"],P(","),["so","so","k"],["b","I stayed home"],P(".")]},
+  {c:"用 **because** 帶出原因，前後對調", k:[["b","I stayed home"],["so","because","k"],["a","it rained"],P(".")]},
+  {c:"because 和 so **不能同時出現**", k:[["so2","Because","x"],["a","it rained"],P(","),["so","so","x"],["b","I stayed home"],P(".")]}]}
+]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const app = $('#app');
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>');
+const plain = s=>s.replace(/\*\*/g,'');
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const canSpeak = 'speechSynthesis' in window;
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const starStr = n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+const KEY='grammarMetro.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.stars=S.stars||{}; S.rush=S.rush||0; S.match=S.match||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+let timer=null;
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]'); if(b){say(b.dataset.say)}
+});
+
+function setNav(which){
+  $('#nav-home').toggleAttribute('aria-current',which==='home');
+  $('#nav-games').toggleAttribute('aria-current',which==='games');
+  if(which==='home')$('#nav-home').setAttribute('aria-current','page');
+  if(which==='games')$('#nav-games').setAttribute('aria-current','page');
+}
+
+/* ---------- router ---------- */
+let lastKey='';
+function route(){
+  stopTimer();
+  if(canSpeak)speechSynthesis.cancel();
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  const key=h[0]+(h[1]||'');
+  if(key!==lastKey)window.scrollTo(0,0);
+  lastKey=key;
+  const u=U.find(x=>x.id===+h[1]);
+  if(h[0]==='unit'&&u){setNav('');renderUnit(u,h[2]||'memory')}
+  else if(h[0]==='quiz'&&u){setNav('games');startQuiz(u)}
+  else if(h[0]==='build'&&u){setNav('games');startBuild(u)}
+  else if(h[0]==='pick'){setNav('games');renderPick(h[1]==='build'?'build':'quiz')}
+  else if(h[0]==='rush'){setNav('games');renderRush()}
+  else if(h[0]==='match'){setNav('games');renderMatch()}
+  else if(h[0]==='games'){setNav('games');renderGames()}
+  else {setNav('home');renderHome()}
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- home ---------- */
+function metroHTML(){
+  return `<nav class="metro" aria-label="課程路線，由易到難">
+    <div class="metro-ends"><span>起站：基礎</span><span>終點：進階</span></div>
+    <ol>${U.map(u=>{const s=S.stars[u.id]||0;return `<li><a class="stn" href="#/unit/${u.id}" style="--c:${u.c}">
+      <span class="seg" aria-hidden="true"></span><span class="dot">${u.id}</span>
+      <span class="icon" aria-hidden="true">${u.i}</span><span class="nm">${u.short}</span>
+      <span class="st ${s?'':'none'}" aria-label="${s} 顆星">${starStr(s)}</span></a></li>`}).join('')}</ol>
+  </nav>`;
+}
+function gamesHTML(){
+  return `<div class="games">
+    <a class="game" href="#/pick/quiz"><div class="e">🚉</div><h3>單元闖關</h3><p>選擇題，拿星星</p></a>
+    <a class="game" href="#/pick/build"><div class="e">🧱</div><h3>句子重組</h3><p>看中文排英文</p></a>
+    <a class="game" href="#/rush"><div class="e">⚡</div><h3>限時快答</h3><p>60 秒混合題，最高 ${S.rush} 分</p></a>
+    <a class="game" href="#/match"><div class="e">🃏</div><h3>圖示翻牌</h3><p>圖示配文法${S.match?`，最少 ${S.match} 步`:''}</p></a>
+  </div>`;
+}
+function renderHome(){
+  app.innerHTML=`
+  <section class="hero">
+    <h1>一站一站學會國中英文文法</h1>
+    <p class="lead">9 站由淺到深，點站名上車。<span class="stars-total">★ ${totalStars()} / 27</span></p>
+    ${metroHTML()}
+  </section>
+  <h2 class="sec">遊戲站</h2>
+  ${gamesHTML()}`;
+}
+function renderGames(){
+  app.innerHTML=`<h2 class="sec" style="margin-top:8px">遊戲站</h2>${gamesHTML()}`;
+}
+
+/* ---------- unit ---------- */
+function bannerHTML(kind,u){
+  if(kind==='timeline') return `<div class="banner"><h3>時態時間線</h3><div class="svgwrap">
+  <svg viewBox="0 0 680 190" role="img" aria-label="時間線：過去、現在、未來，現在完成式像一座從過去連到現在的橋">
+    <line x1="30" y1="120" x2="650" y2="120" stroke="currentColor" stroke-width="4"/>
+    <polygon points="650,112 666,120 650,128" fill="currentColor"/>
+    <path d="M130 118 Q235 20 340 118" fill="none" stroke="${u.c}" stroke-width="5" stroke-dasharray="10 7"/>
+    <text x="235" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="${u.c}">🌉 現在完成式</text>
+    <g font-weight="800" font-size="16" fill="currentColor" text-anchor="middle">
+      <circle cx="130" cy="120" r="12" fill="${u.c}"/><text x="130" y="158">⏪ 過去</text><text x="130" y="180" font-size="13" font-weight="700">V-ed ／ was V-ing</text>
+      <circle cx="340" cy="120" r="14" fill="${u.c}"/><text x="340" y="158">▶️ 現在</text><text x="340" y="180" font-size="13" font-weight="700">V(s) ／ is V-ing</text>
+      <circle cx="550" cy="120" r="12" fill="${u.c}"/><text x="550" y="158">⏩ 未來</text><text x="550" y="180" font-size="13" font-weight="700">will V ／ be going to V</text>
+    </g></svg></div></div>`;
+  if(kind==='pyramid') return `<div class="banner"><h3>時間介系詞倒三角：範圍越來越小</h3><div class="svgwrap">
+  <svg viewBox="0 0 600 220" role="img" aria-label="倒三角形：in 年月季節最大，on 某一天居中，at 時間點最小">
+    <polygon points="60,10 540,10 460,80 140,80" fill="${u.c}" opacity=".9"/>
+    <polygon points="140,86 460,86 380,150 220,150" fill="${u.c}" opacity=".65"/>
+    <polygon points="220,156 380,156 300,214" fill="${u.c}" opacity=".4"/>
+    <g font-weight="900" text-anchor="middle">
+      <text x="300" y="40" font-size="24" fill="#fff">in</text><text x="300" y="66" font-size="15" fill="#fff">年、月、季節、上午下午</text>
+      <text x="300" y="114" font-size="22" fill="#fff">on</text><text x="300" y="138" font-size="14" fill="#fff">星期、日期、某一天</text>
+      <text x="300" y="186" font-size="20" fill="currentColor">at</text>
+    </g>
+    <text x="400" y="200" font-size="14" font-weight="800" fill="currentColor">← 幾點幾分、noon、night</text>
+  </svg></div></div>`;
+  return '';
+}
+function cardHTML(c){
+  const formula=c.f.split(' ｜ ').map(x=>`<span>${fmt(x)}</span>`).join('');
+  const pts=c.p?`<ul>${c.p.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:'';
+  const tbl=c.table?`<div class="tbl"><table><thead><tr>${c.table.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${c.table.r.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+  const exs=c.ex&&c.ex.length?`<div class="exs">${c.ex.map(x=>`<div class="ex"><span class="t">${fmt(x)}</span>${canSpeak?`<button class="say" data-say="${esc(plain(x))}" aria-label="唸出例句">🔊</button>`:''}</div>`).join('')}</div>`:'';
+  return `<article class="card"><h3><span class="ci" aria-hidden="true">${c.i}</span>${esc(c.t)}</h3>
+    <div class="formula">${formula}</div>${tbl}${pts}${exs}</article>`;
+}
+function flowHTML(f){
+  return `<section class="flow ${f.seq?'seq':''}"><h3>${esc(f.t)}</h3><ol>
+  ${f.s.map((st,i)=>`<li class="fstep"><div class="fq"><span class="qn">${i+1}</span><span>${fmt(st.q)}</span></div>
+    <div class="fyes"><span class="yl">${f.seq?'例':'是'}</span><div><strong>${fmt(st.y)}</strong>${st.e?`<span class="fex">${fmt(st.e)}</span>`:''}</div></div>
+    <div class="fno">${f.seq?'':'否，往下 ↓'}</div></li>`).join('')}
+  <li class="fend"><span class="yl">${f.seq?'小提醒':'其他'}</span><span>${fmt(f.end)}</span></li></ol></section>`;
+}
+function renderUnit(u,tab){
+  const prev=U.find(x=>x.id===u.id-1), next=U.find(x=>x.id===u.id+1);
+  let body='';
+  if(tab==='logic') body=`<div class="flows">${u.flows.map(flowHTML).join('')}</div>`;
+  else if(tab==='story') body=storyHTML(u);
+  else if(tab==='anim') body=animHTML(u);
+  else if(tab==='practice'){
+    const s=S.stars[u.id]||0;
+    body=`<div class="prac">
+      <a class="pbtn" href="#/quiz/${u.id}"><div class="e">🚉</div><h3>選擇題闖關（${u.quiz.length} 題）</h3><p>目前成績：<span style="color:var(--star)">${starStr(s)}</span></p></a>
+      <a class="pbtn" href="#/build/${u.id}"><div class="e">🧱</div><h3>句子重組（${u.build.length} 句）</h3><p>把單字排成正確的英文句子。</p></a>
+    </div>`;
+  } else { tab='memory'; body=bannerHTML(u.banner,u)+`<div class="cards">${u.cards.map(cardHTML).join('')}</div>`; }
+  const t=(k,l)=>`<a href="#/unit/${u.id}/${k}" ${tab===k?'aria-current="page"':''}>${l}</a>`;
+  app.innerHTML=`<div data-u style="--c:${u.c}">
+    <header class="uhead"><span class="ubadge" aria-label="第 ${u.id} 站">${u.id}</span><div><h1>${u.title}</h1><p class="en">${u.en}</p></div></header>
+    <nav class="tabs" aria-label="學習模式">${t('memory','圖示記憶')}${t('anim','動畫')}${t('logic','邏輯判斷')}${t('story','短文應用')}${t('practice','練習遊戲')}</nav>
+    ${body}
+    <div class="unav"><span>${prev?`<a href="#/unit/${prev.id}">← ${prev.short}</a>`:''}</span><span>${next?`<a href="#/unit/${next.id}">${next.short} →</a>`:''}</span></div></div>`;
+  if(tab==='story')bindStory(u);
+  if(tab==='anim')bindAnim(u);
+}
+
+/* ---------- animation player ---------- */
+function animHTML(u){
+  const A=ANIMS[u.id]||[];
+  return `<div class="anim">
+    <div class="anim-pick" role="group" aria-label="選擇動畫">${A.map((a,i)=>`<button class="lnk" data-ai="${i}" aria-pressed="${i===0}">${esc(a.t)}</button>`).join('')}</div>
+    <div class="stage" id="stage"></div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="actl">
+      <button class="ab" id="aPrev" aria-label="上一步">◀</button>
+      <button class="btn c" id="aPlay">▶ 播放</button>
+      <button class="ab" id="aNext" aria-label="下一步">▶</button>
+      <span class="dots" id="dots"></span>
+    </div></div>`;
+}
+function bindAnim(u){
+  const A=ANIMS[u.id]; if(!A||!A.length)return;
+  const stage=$('#stage'), cap=$('#cap'), dots=$('#dots'), play=$('#aPlay');
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ai=0, fi=0;
+  const isPunc=t=>/^[.,?!]$/.test(t);
+  function draw(animate){
+    const fr=A[ai].f[fi];
+    const old={};
+    stage.querySelectorAll('.tk:not(.ghost)').forEach(el=>{old[el.dataset.id]={el,r:el.getBoundingClientRect(),t:el.textContent}});
+    const sr=stage.getBoundingClientRect();
+    const ids=new Set(fr.k.map(x=>x[0]));
+    const ghosts=[];
+    if(animate&&!reduce)for(const id in old){if(!ids.has(id)){
+      const g=old[id].el.cloneNode(true);g.classList.add('ghost');
+      g.style.left=(old[id].r.left-sr.left)+'px';g.style.top=(old[id].r.top-sr.top)+'px';ghosts.push(g);}}
+    stage.innerHTML=fr.k.map(([id,t,c])=>`<span class="tk ${c||''} ${isPunc(t)?'punc':''}" data-id="${id}">${esc(t)}</span>`).join('');
+    ghosts.forEach(g=>{stage.appendChild(g);
+      const an=g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(28px) scale(.6)'}],{duration:450,easing:'ease-in',fill:'forwards'});
+      an.onfinish=()=>g.remove();});
+    if(animate&&!reduce)stage.querySelectorAll('.tk:not(.ghost)').forEach(el=>{
+      const o=old[el.dataset.id];
+      if(o){
+        const r=el.getBoundingClientRect(), dx=o.r.left-r.left, dy=o.r.top-r.top;
+        if(Math.abs(dx)>1||Math.abs(dy)>1){
+          const earlier=dy>2||(Math.abs(dy)<=2&&dx>0);
+          const arc=Math.hypot(dx,dy)>40?(earlier?-48:40):0;
+          el.style.zIndex=earlier?2:1;
+          el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx/2}px,${dy/2+arc}px)`,offset:.5},{transform:'none'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>{el.style.zIndex=''};
+        }
+        if(o.t!==el.textContent||o.el.className!==el.className)el.animate([{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:800,delay:300});
+      } else el.animate([{opacity:0,transform:'translateY(-30px) scale(.5)'},{opacity:1,transform:'none'}],{duration:550,delay:380,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'});
+    });
+    cap.innerHTML=`<span class="step">${fi+1} / ${A[ai].f.length}</span>${fmt(fr.c)}`;
+    dots.innerHTML=A[ai].f.map((_,j)=>`<button class="dot ${j===fi?'on':''}" data-fi="${j}" aria-label="第 ${j+1} 步"></button>`).join('');
+    $('#aPrev').disabled=fi===0; $('#aNext').disabled=fi===A[ai].f.length-1;
+  }
+  const stop=()=>{stopTimer();play.textContent='▶ 播放'};
+  const go=(n)=>{fi=n;draw(true)};
+  $('#aPrev').onclick=()=>{stop();if(fi>0)go(fi-1)};
+  $('#aNext').onclick=()=>{stop();if(fi<A[ai].f.length-1)go(fi+1)};
+  dots.onclick=e=>{const b=e.target.closest('[data-fi]');if(b){stop();go(+b.dataset.fi)}};
+  play.onclick=()=>{
+    if(timer){stop();return}
+    if(fi===A[ai].f.length-1)go(0);
+    play.textContent='⏸ 暫停';
+    timer=setInterval(()=>{if(fi<A[ai].f.length-1)go(fi+1);else stop()},2600);
+  };
+  document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{
+    stop();ai=+b.dataset.ai;fi=0;
+    document.querySelectorAll('[data-ai]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    draw(false);
+  });
+  draw(false);
+}
+
+/* ---------- story ---------- */
+const stripMarks=s=>s.replace(/\[\[(.+?)\|.+?\]\]/g,'$1');
+function storyFmt(s){
+  return esc(s).replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,a,b)=>`<button class="gp" data-n="${b}">${a}</button>`);
+}
+function storyHTML(u){
+  const st=STORIES[u.id]; if(!st)return '';
+  const count=(JSON.stringify(st.p).match(/\[\[/g)||[]).length;
+  const all=st.p.map(par=>par.map(s=>stripMarks(s[0])).join(' ')).join(' ');
+  let draft=''; try{draft=localStorage.getItem('grammarMetro.write.'+u.id)||''}catch(e){}
+  return `<article class="story">
+    <div class="story-h"><div><h2>${esc(st.t)}</h2><p class="story-zh">${esc(st.zh)}</p></div>
+      <div class="story-tools"><button class="lnk" id="zhT" aria-pressed="false">中文</button>${canSpeak?`<button class="lnk" data-say="${esc(all)}">🔊 朗讀</button>`:''}</div></div>
+    <div class="note" id="note" aria-live="polite">點底線的字，看文法說明</div>
+    <div class="passage" id="psg">${st.p.map(par=>`<p>${par.map(s=>`<span class="sen">${storyFmt(s[0])}${canSpeak?` <button class="say s-say" data-say="${esc(stripMarks(s[0]))}" aria-label="唸出這一句">🔊</button>`:''}<span class="zh-t">${esc(s[1])}</span></span>`).join(' ')}</p>`).join('')}</div>
+  </article>
+  <section class="write">
+    <h3>換你寫</h3>
+    <p>${esc(st.task)}</p>
+    <p class="frame">${esc(st.frame)}</p>
+    <textarea id="wr" rows="6" placeholder="照著框架寫寫看…" aria-label="你的短文">${esc(draft)}</textarea>
+    <div class="row">${canSpeak?'<button class="lnk" id="wrSay">🔊 唸給我聽</button>':''}<span class="saved" id="wrS"></span></div>
+  </section>`;
+}
+function bindStory(u){
+  const psg=$('#psg'); if(!psg)return;
+  psg.addEventListener('click',e=>{
+    const b=e.target.closest('.gp'); if(!b)return;
+    psg.querySelectorAll('.gp.on').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $('#note').innerHTML=`<b>${esc(b.textContent)}</b>　${esc(b.dataset.n)}`;
+    $('#note').classList.add('on');
+  });
+  $('#zhT').onclick=e=>{
+    const on=psg.classList.toggle('show-zh');
+    e.currentTarget.setAttribute('aria-pressed',on);
+    e.currentTarget.textContent=on?'隱藏中文':'中文';
+  };
+  const wr=$('#wr');
+  wr.addEventListener('input',()=>{try{localStorage.setItem('grammarMetro.write.'+u.id,wr.value);$('#wrS').textContent='已自動儲存'}catch(e){}});
+  const ws=$('#wrSay'); if(ws)ws.onclick=()=>{if(wr.value.trim())say(wr.value)};
+}
+
+/* ---------- pick ---------- */
+function renderPick(kind){
+  app.innerHTML=`<div class="gshell"><div class="gtop"><a href="#/games">← 遊戲站</a></div>
+  <h2 class="sec" style="margin-top:0">${kind==='quiz'?'🚉 單元闖關':'🧱 句子重組'}：選一站</h2>
+  <div class="pick">${U.map(u=>`<a href="#/${kind}/${u.id}" style="--c:${u.c}"><span class="n">${u.id}</span>${u.short}${kind==='quiz'?`<span class="s">${starStr(S.stars[u.id]||0)}</span>`:''}</a>`).join('')}</div></div>`;
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(u){
+  const qs=shuffle(u.quiz).map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===q.a})))}));
+  const st={i:0,score:0};
+  const draw=()=>{
+    if(st.i>=qs.length)return end();
+    const q=qs[st.i];
+    app.innerHTML=`<div class="gshell" data-u style="--c:${u.c}">
+      <div class="gtop"><a href="#/unit/${u.id}/practice">← 回第 ${u.id} 站</a><span class="tag">${u.short}</span></div>
+      <div class="bar"><i style="width:${st.i/qs.length*100}%"></i></div>
+      <div class="qbox"><p class="qcount">第 ${st.i+1} ／ ${qs.length} 題</p>
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+      <div id="fb"></div></div></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k, ok=q.opts[k].ok;
+      if(ok)st.score++;
+      app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('right');else if(j===k)x.classList.add('wrong')});
+      $('#fb').innerHTML=`<div class="why ${ok?'ok':'no'}"><b>${ok?'答對了！':'差一點！'}</b> ${esc(q.w)}</div>
+        <div class="row"><button class="btn c" id="nx">${st.i+1<qs.length?'下一題':'看成績'}</button></div>`;
+      $('#nx').focus();
+      $('#nx').onclick=()=>{st.i++;draw()};
+    });
+  };
+  const end=()=>{
+    const r=st.score/qs.length, stars=r>=.85?3:r>=.6?2:st.score>0?1:0;
+    const best=Math.max(S.stars[u.id]||0,stars); S.stars[u.id]=best; save();
+    const next=U.find(x=>x.id===u.id+1);
+    app.innerHTML=`<div class="gshell" data-u style="--c:${u.c}"><div class="qbox result">
+      <div class="bigstar" aria-label="${stars} 顆星">${starStr(stars)}</div>
+      <h2>答對 ${st.score} ／ ${qs.length} 題</h2>
+      <p class="sub">${stars===3?'這一站你已經很熟了！':stars===2?'不錯，回頭看看邏輯判斷，就能拿滿分。':'先回圖示記憶複習一下，再來挑戰。'}</p>
+      <div class="row"><button class="btn c" id="again">再玩一次</button>
+      <a class="btn ghost" href="#/unit/${u.id}/${stars===3?'practice':'logic'}">${stars===3?'回到這一站':'看邏輯判斷'}</a>
+      ${next?`<a class="btn ghost" href="#/unit/${next.id}">前往下一站</a>`:'<a class="btn ghost" href="#/">回路線圖</a>'}</div></div></div>`;
+    $('#again').onclick=()=>startQuiz(u);
+  };
+  draw();
+}
+
+/* ---------- build ---------- */
+function startBuild(u){
+  const items=shuffle(u.build); let i=0;
+  const draw=()=>{
+    if(i>=items.length){
+      app.innerHTML=`<div class="gshell" data-u style="--c:${u.c}"><div class="qbox result"><div class="bigstar">🧱</div>
+        <h2>${items.length} 句全部完成！</h2><p class="sub">試著把每一句大聲唸出來，印象會更深。</p>
+        <div class="row"><button class="btn c" id="again">再玩一次</button><a class="btn ghost" href="#/unit/${u.id}/practice">回第 ${u.id} 站</a></div></div></div>`;
+      $('#again').onclick=()=>startBuild(u); return;
+    }
+    const it=items[i], words=it.s.split(' ');
+    let pool=shuffle(words.map((w,k)=>({w,k})));
+    if(pool.every((p,k)=>p.k===k)&&pool.length>1)pool.reverse();
+    let ans=[], tries=0, done=false;
+    app.innerHTML=`<div class="gshell" data-u style="--c:${u.c}">
+      <div class="gtop"><a href="#/unit/${u.id}/practice">← 回第 ${u.id} 站</a><span class="tag">${u.short}</span></div>
+      <div class="bar"><i style="width:${i/items.length*100}%"></i></div>
+      <div class="qbox"><p class="qcount">第 ${i+1} ／ ${items.length} 句：點單字排出英文句子</p>
+      <p class="zh">${esc(it.zh)}</p>
+      <div class="slot" id="slot" aria-label="你的答案"></div>
+      <div class="pool" id="pool"></div>
+      <div id="fb"></div>
+      <div class="row" id="ctl"><button class="btn c" id="chk">檢查答案</button><button class="btn ghost" id="clr">全部清除</button></div></div></div>`;
+    const paint=()=>{
+      $('#slot').innerHTML=ans.map((p,j)=>`<button class="tile" data-a="${j}">${esc(p.w)}</button>`).join('');
+      $('#pool').innerHTML=pool.map((p,j)=>`<button class="tile" data-p="${j}">${esc(p.w)}</button>`).join('');
+      if(done)return;
+      app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ans.push(pool.splice(+b.dataset.p,1)[0]);$('#slot').className='slot';paint()});
+      app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);$('#slot').className='slot';paint()});
+    };
+    paint();
+    $('#clr').onclick=()=>{if(done)return;pool=pool.concat(ans);ans=[];$('#slot').className='slot';paint()};
+    $('#chk').onclick=()=>{
+      if(done)return;
+      if(pool.length){$('#fb').innerHTML='<p class="hint">還有單字沒用到喔。</p>';return}
+      const ok=ans.map(p=>p.w).join(' ')===it.s;
+      const slot=$('#slot');
+      if(ok||tries>=1){
+        done=true; slot.className='slot '+(ok?'ok':'no');
+        $('#fb').innerHTML=`<div class="why ${ok?'ok':'no'}"><b>${ok?'完全正確！':'正確答案：'}</b> ${esc(it.s)} ${canSpeak?`<button class="say" data-say="${esc(it.s)}" aria-label="唸出句子">🔊</button>`:''}</div>`;
+        $('#ctl').innerHTML=`<button class="btn c" id="nx">${i+1<items.length?'下一句':'完成'}</button>`;
+        $('#nx').onclick=()=>{i++;draw()}; $('#nx').focus();
+        paint();
+      } else {
+        tries++; slot.className='slot'; void slot.offsetWidth; slot.className='slot no';
+        $('#fb').innerHTML=`<p class="hint">順序不太對，再試一次。提示：第一個字是「${esc(words[0])}」。</p>`;
+      }
+    };
+  };
+  draw();
+}
+
+/* ---------- rush ---------- */
+function renderRush(){
+  app.innerHTML=`<div class="gshell"><div class="gtop"><a href="#/games">← 遊戲站</a></div>
+    <div class="qbox result"><div class="bigstar">⚡</div><h2>限時快答</h2>
+    <p class="sub">60 秒內從 9 站隨機出題。答對 +10 分，連續答對再加分；答錯會把連擊歸零。</p>
+    <p><b>最高分：${S.rush}</b></p><div class="row"><button class="btn" id="go">開始計時</button></div></div></div>`;
+  $('#go').onclick=playRush; $('#go').focus();
+}
+function playRush(){
+  const pool=shuffle(U.flatMap(u=>u.quiz.map(q=>({...q,u}))));
+  let idx=0, score=0, combo=0, left=60, right=0, total=0, lock=false;
+  app.innerHTML=`<div class="gshell"><div class="gtop"><a href="#/games">← 遊戲站</a></div>
+    <div class="hud"><div><b id="tm">60</b><span>秒</span></div><div><b id="sc">0</b><span>分數</span></div><div><b id="cb">0</b><span>連擊</span></div></div>
+    <div class="qbox" id="rq"></div></div>`;
+  const next=()=>{
+    const q=pool[idx++%pool.length];
+    const opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
+    const box=$('#rq'); box.style.setProperty('--c',q.u.c); box.setAttribute('data-u','');
+    box.innerHTML=`<span class="tag">第 ${q.u.id} 站 ${q.u.short}</span><p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`;
+    lock=false;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(lock)return; lock=true; total++;
+      const k=+b.dataset.k, ok=opts[k].ok;
+      box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right');else if(j===k)x.classList.add('wrong')});
+      if(ok){combo++;right++;score+=10+Math.min(combo-1,5)*2}else combo=0;
+      $('#sc').textContent=score;$('#cb').textContent=combo;
+      box.classList.remove('flash-ok','flash-no');void box.offsetWidth;box.classList.add(ok?'flash-ok':'flash-no');
+      setTimeout(()=>{if(timer)next()},ok?450:1100);
+    });
+  };
+  next();
+  timer=setInterval(()=>{
+    left--; const t=$('#tm'); if(t)t.textContent=left;
+    if(left<=0){
+      stopTimer(); const nb=score>S.rush; if(nb){S.rush=score;save()}
+      app.innerHTML=`<div class="gshell"><div class="qbox result"><div class="bigstar">⚡</div>
+        <h2>${score} 分</h2><p class="sub">答對 ${right} ／ ${total} 題${nb?'，刷新最高分！':`，最高分是 ${S.rush}。`}</p>
+        <div class="row"><button class="btn" id="go">再玩一次</button><a class="btn ghost" href="#/games">回遊戲站</a></div></div></div>`;
+      $('#go').onclick=playRush;
+    }
+  },1000);
+}
+
+/* ---------- match ---------- */
+function renderMatch(){
+  const pairs=shuffle(PAIRS).slice(0,6);
+  const cards=shuffle(pairs.flatMap((p,k)=>[{k,t:p[0]},{k,t:p[1]}]));
+  let open=[], got=0, moves=0, lock=false;
+  app.innerHTML=`<div class="gshell"><div class="gtop"><a href="#/games">← 遊戲站</a><span class="tag" style="--c:#0070BD">圖示翻牌</span></div>
+    <div class="hud"><div><b id="mv">0</b><span>步數</span></div><div><b id="gt">0 / 6</b><span>配對</span></div><div><b>${S.match||'—'}</b><span>最少步數</span></div></div>
+    <p class="sub">翻開兩張牌，把「圖示例子」和「文法名稱」配成一對。</p>
+    <div class="mgrid">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="蓋著的牌"><span class="back">🚇</span></button>`).join('')}</div>
+    <div id="fb"></div></div>`;
+  app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(lock||b.classList.contains('up')||b.classList.contains('got'))return;
+    b.classList.add('up');b.innerHTML=esc(cards[i].t);b.setAttribute('aria-label',cards[i].t);
+    open.push(b);
+    if(open.length===2){
+      moves++;$('#mv').textContent=moves;
+      const [a,c]=open;
+      if(cards[+a.dataset.i].k===cards[+c.dataset.i].k){
+        a.classList.add('got');c.classList.add('got');open=[];got++;$('#gt').textContent=got+' / 6';
+        if(got===6){
+          const nb=!S.match||moves<S.match; if(nb){S.match=moves;save()}
+          $('#fb').innerHTML=`<div class="qbox result" style="margin-top:16px"><h2>${moves} 步完成！</h2><p class="sub">${nb?'刷新最少步數紀錄！':'每次題目都不一樣，再挑戰看看。'}</p><div class="row"><button class="btn" id="again">換一組牌</button></div></div>`;
+          $('#again').onclick=renderMatch;
+        }
+      } else {
+        lock=true;
+        setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove('up');x.innerHTML='<span class="back">🚇</span>';x.setAttribute('aria-label','蓋著的牌')});open=[];lock=false},900);
+      }
+    }
+  });
+}
+
+route();
+</script>
+</body>
+</html>
